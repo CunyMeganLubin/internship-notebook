@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+  /* Supabase - paste your Project URL and anon key from
+     Supabase dashboard > Project Settings > Data API.
+     The anon key is meant to be public: it only grants what your
+     row-level security policies allow. */
+  window.SB_URL = 'PASTE_YOUR_PROJECT_URL';
+  window.SB_KEY = 'PASTE_YOUR_ANON_KEY';
+  window.sb = (window.SB_URL.indexOf('http') === 0 && window.supabase)
+    ? window.supabase.createClient(window.SB_URL, window.SB_KEY)
+    : null;
+</script>
 </head>
 <body>
 <x-dc>
@@ -221,7 +233,7 @@
                     <textarea rows="3" placeholder="say something nice..." value="{{ draftText }}" onInput="{{ onText }}" style="width:100%;box-sizing:border-box;font-family:'Nunito',sans-serif;font-size:15px;color:#5C4A55;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #E4C9D6;padding:8px 9px;resize:vertical;"></textarea>
                     <div style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
                       <button onClick="{{ postComment }}" style="{{ postBtnStyle }}">post it ♥</button>
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9739E;">comments are stored on this computer only</span>
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9739E;">{{ commentStatus }}</span>
                     </div>
                   </div>
                 </div>
@@ -437,7 +449,34 @@
 class Component extends DCLogic {
   state = { view: 'index', sel: 0, loading: false, loadPct: 0, loadingLabel: '', loadingView: '',
     draftName: '', draftText: '',
-    comments: [] };
+    comments: [], commentStatus: '', posting: false, loadedComments: false };
+
+  /* ---- comments, stored in Supabase ---- */
+  stamp(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase()
+      + ' \u00b7 ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  }
+  shape(rows) {
+    return (rows || []).map(r => ({
+      name: r.name || 'anonymous',
+      when: this.stamp(r.created_at),
+      text: r.text,
+      avatar: "url('assets/ui/pixel-heart.png')"
+    }));
+  }
+  loadComments() {
+    if (this.state.loadedComments) return;
+    this.setState({ loadedComments: true });
+    if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+    window.sb.from('comments').select('name,text,created_at')
+      .order('created_at', { ascending: false }).limit(200)
+      .then(({ data, error }) => {
+        if (error) { this.setState({ commentStatus: 'could not load comments' }); return; }
+        this.setState({ comments: this.shape(data), commentStatus: '' });
+      })
+      .catch(() => this.setState({ commentStatus: 'could not load comments' }));
+  }
   goView(view, after) {
     if (this.state.view === view) return;
     const labels = { index: 'all_entries.exe', journal: 'journal.txt', log: 'timelog.log' };
@@ -623,6 +662,7 @@ class Component extends DCLogic {
 
     const postBtnStyle = { fontFamily: "'Silkscreen',monospace", fontSize: 10.5, padding: '8px 18px', cursor: 'pointer', color: '#7A3B5C', background: '#FBB1D4', border: '2.5px solid #2B1B33', borderRadius: 0, boxShadow: 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.35)' };
 
+    this.loadComments();
     return {
       weeks, sel,
       comments: this.state.comments,
@@ -634,13 +674,24 @@ class Component extends DCLogic {
       onName: (e) => this.setState({ draftName: e.target.value }),
       onText: (e) => this.setState({ draftText: e.target.value }),
       postBtnStyle,
+      commentStatus: this.state.commentStatus,
       postComment: () => {
-        const name = this.state.draftName.trim() || 'anonymous';
-        const text = this.state.draftText.trim();
+        if (this.state.posting) return;
+        const name = this.state.draftName.trim().slice(0, 40) || 'anonymous';
+        const text = this.state.draftText.trim().slice(0, 1000);
         if (!text) return;
-        const d = new Date();
-        const when = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase() + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
-        this.setState({ comments: [{ name, when, text, avatar: "url('assets/ui/pixel-heart.png')" }, ...this.state.comments], draftName: '', draftText: '' });
+        if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+        this.setState({ posting: true, commentStatus: 'posting...' });
+        window.sb.from('comments').insert({ name, text })
+          .then(({ error }) => {
+            if (error) { this.setState({ posting: false, commentStatus: 'could not post, try again' }); return; }
+            this.setState({
+              comments: [{ name, when: this.stamp(), text, avatar: "url('assets/ui/pixel-heart.png')" },
+                         ...this.state.comments],
+              draftName: '', draftText: '', posting: false, commentStatus: ''
+            });
+          })
+          .catch(() => this.setState({ posting: false, commentStatus: 'could not post, try again' }));
       },
       targetPos: (target/scaleH*100).toFixed(1) + '%',
       isJournal: this.state.view === 'journal',
