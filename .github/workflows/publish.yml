@@ -37,9 +37,16 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p _site
-          cp index.html support.js _site/
-          cp -r assets _site/
+          # everything except the repo's own bookkeeping and docs
+          rsync -a ./ _site/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '_site' \
+            --exclude 'deliverables' \
+            --exclude 'supabase' \
+            --exclude '*.md'
           touch _site/.nojekyll
+          echo "staged:" && ls -1 _site
 
       - uses: actions/upload-pages-artifact@v3
         with:
