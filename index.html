@@ -10,8 +10,8 @@
      Supabase dashboard > Project Settings > Data API.
      The anon key is meant to be public: it only grants what your
      row-level security policies allow. */
-  window.SB_URL = 'https://fhyznkpvhzcqklanazxp.supabase.co';
-  window.SB_KEY = 'sb_publishable_HmFBuLjvVFqvQwUWkdJZLg_56gcsv7V';
+  window.SB_URL = 'PASTE_YOUR_PROJECT_URL';
+  window.SB_KEY = 'PASTE_YOUR_ANON_KEY';
   window.sb = (window.SB_URL.indexOf('http') === 0 && window.supabase)
     ? window.supabase.createClient(window.SB_URL, window.SB_KEY)
     : null;
@@ -477,6 +477,33 @@ class Component extends DCLogic {
       })
       .catch(() => this.setState({ commentStatus: 'could not load comments' }));
   }
+  /* ---- URL routing: every view and every entry gets its own link ---- */
+  _views = ['index', 'journal', 'log', 'assignments', 'work'];
+  setHash(view) {
+    const url = (view === 'index') ? location.pathname + location.search : '#' + view;
+    history.replaceState(null, '', url);
+  }
+  scrollToAnchor(id, smooth) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }, 90);
+  }
+  applyHash(initial) {
+    const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+    if (!raw) { if (!initial && this.state.view !== 'index') this.setState({ view: 'index', loading: false }); return; }
+    if (this._views.indexOf(raw) >= 0) {
+      if (this.state.view !== raw) this.setState({ view: raw, loading: false });
+      return;
+    }
+    /* anything else is treated as an entry anchor, e.g. #september-13 */
+    if (this.state.view !== 'journal') {
+      this.setState({ view: 'journal', loading: false });
+      this.scrollToAnchor(raw, !initial);
+    } else {
+      this.scrollToAnchor(raw, !initial);
+    }
+  }
   goView(view, after) {
     if (this.state.view === view) return;
     const labels = { index: 'all_entries.exe', journal: 'journal.txt', log: 'timelog.log' };
@@ -488,14 +515,21 @@ class Component extends DCLogic {
       if (pct >= 100) {
         clearInterval(this._loadTimer);
         this.setState({ loading: false, loadPct: 100, view });
-        if (after) after();
+        if (after) { after(); } else { this.setHash(view); }
       } else {
         this.setState({ loadPct: pct });
       }
     }, 170);
   }
-  componentWillUnmount() { clearInterval(this._loadTimer); document.removeEventListener('click', this._burst, true); }
+  componentWillUnmount() {
+    clearInterval(this._loadTimer);
+    document.removeEventListener('click', this._burst, true);
+    window.removeEventListener('hashchange', this._onHash);
+  }
   componentDidMount() {
+    this._onHash = () => this.applyHash(false);
+    window.addEventListener('hashchange', this._onHash);
+    this.applyHash(true);
     this._burst = (e) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const img = document.createElement('div');
