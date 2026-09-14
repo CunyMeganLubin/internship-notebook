@@ -5,19 +5,18 @@ The semester record for a college internship course: a reflective **journal**, a
 **work log**. Data center operations, four sites across NY and NJ, starting
 September 28, 2026.
 
-Y2K pixel aesthetic inside a CRT monitor shell.
+**Live:** https://cunymeganlubin.github.io/internship-notebook/
 
-## Run it
+## Run it locally
 
-Serve the folder rather than opening the file directly:
+Double-click `index.html`. It opens in the browser and works as-is.
+
+If it ever shows template placeholders like `{{ post.week }}`, the runtime did not
+load — serve the folder over http instead:
 
 ```sh
-python3 -m http.server 8000     # then visit http://localhost:8000
+python -m http.server 8000     # then visit http://localhost:8000
 ```
-
-Double-clicking `index.html` may leave template placeholders like `{{ post.week }}`
-on screen, because browsers restrict how the runtime loads over `file://`. Serving
-over http fixes it, and so does GitHub Pages.
 
 ## Structure
 
@@ -33,6 +32,9 @@ assets/
 deliverables/         slide decks, peer evaluations, course submissions
 supabase/             comment storage: schema and setup guide
 ```
+
+Comments are stored in Supabase, not in this repository. The project URL and
+publishable key sit near the top of `index.html`; both are meant to be public.
 
 | Doc | What it covers |
 |---|---|
@@ -50,7 +52,7 @@ All content lives in `index.html`, in the logic class at the bottom:
 |---|---|
 | Journal entries | `posts: [...]` — `week`, `anchor`, `range`, `hours`, `sections` |
 | All-entries index | `buildMonths()` |
-| Time log | `hoursByWeek`, `weekData` |
+| Time log | `hoursByWeek`, and the `week0` / `week1` objects |
 | Assignments | `assignments: [...]` |
 | Weekly target | `weekTarget`, default 15 |
 
@@ -106,9 +108,15 @@ git push
 happened across the semester rather than the week before grades are due. That
 evidence is only as good as the habit.
 
-## Before publishing
+## Publishing
 
-- `CREDITS.md` lists sprites that cannot go on a public site. Settle those first.
+The site is live. Pushing to `main` redeploys it within about a minute, via
+`.github/workflows/publish.yml`.
+
+The repository is private; the published site is not. Anyone with the URL can read
+every entry. Two things follow from that:
+
 - Entries about the internship stay generalized: no hostnames, no customer names,
-  no internal tooling. See `REDACTION.md`.
-- A GitHub Pages site is public even when the repository is private.
+  no internal tooling, no ticket numbers. See `REDACTION.md`.
+- `CREDITS.md` lists sprites whose licensing is unresolved. They are on a public
+  page now, so that list is worth working through.
