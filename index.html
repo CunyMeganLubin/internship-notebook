@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;}
+  body{font-family:'VT323',monospace;color:#5C4A55;background:radial-gradient(ellipse 120% 100% at 50% 0%, #8FDCD6 0%, #6BC4BD 55%, #4FA8A1 100%);min-height:100vh;font-size:14px;}
+  a{color:#E7418F;text-decoration:underline;}
+  a:hover{color:#9B7BD8;}
+  button{font-family:'VT323',monospace;}
+  button:focus-visible, a:focus-visible{outline:2px solid #E7418F;outline-offset:2px;border-radius:4px;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.25;transform:scale(0.6);}}
+  @keyframes loadblink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  @keyframes wingflap{0%,100%{transform:scaleX(1) translateY(0);}50%{transform:scaleX(0.82) translateY(-7px);}}
+  @keyframes hgflip{0%,40%{transform:rotate(0deg);}60%,100%{transform:rotate(180deg);}}
+  @keyframes offerglow{0%,100%{filter:none;}50%{filter:drop-shadow(0 0 8px rgba(245,194,75,0.95));}}
+  button, a{transition:transform 0.08s steps(2), box-shadow 0.08s steps(2), filter 0.08s steps(2);}
+  button:hover, a:hover{transform:translate(-1px,-1px);filter:brightness(1.06);}
+  button:active, a:active{transform:translate(2px,2px);filter:brightness(0.92);box-shadow:none !important;}
+  @keyframes clickburst{0%{transform:scale(0.4);opacity:1;}100%{transform:scale(1.5);opacity:0;}}
+  ::-webkit-scrollbar{width:20px;height:20px;}
+  ::-webkit-scrollbar-track{background:#FFE3F0;background-image:repeating-conic-gradient(#FFD9EA 0% 25%, #FFE3F0 0% 50%);background-size:4px 4px;border-left:2px solid #2B1B33;}
+  ::-webkit-scrollbar-thumb{background:#F999C2;border:2px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFD9EA, inset 4px 4px 0 rgba(255,255,255,0.35), inset -2px -2px 0 #B4487E, inset -4px -4px 0 #E45A9E;}
+  ::-webkit-scrollbar-button:single-button{display:block;background:#F999C2;border:2px solid #2B1B33;border-radius:0;height:20px;width:20px;box-shadow:inset 2px 2px 0 #FFD9EA, inset -2px -2px 0 #B4487E;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;}
+  ::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'><path d='M4 0 h1 v1 h-1 z M3 1 h3 v1 h-3 z M2 2 h5 v1 h-5 z M1 3 h7 v1 h-7 z M0 4 h9 v1 h-9 z' fill='%232B1B33'/></svg>");}
+  ::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'><path d='M0 0 h9 v1 h-9 z M1 1 h7 v1 h-7 z M2 2 h5 v1 h-5 z M3 3 h3 v1 h-3 z M4 4 h1 v1 h-1 z' fill='%232B1B33'/></svg>");}
+  ::-webkit-scrollbar-corner{background:#FFE3F0;border-left:2px solid #2B1B33;}
+  body{cursor:url("assets/cursors/cursor-arrow-dark.png") 0 0, auto;}
+  button, a, [role="button"], [style*="cursor:pointer"], button *, a *{cursor:url("assets/cursors/cursor-hand-dark.png") 12 2, pointer !important;}
+</style>
+</helmet>
+<div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="position:relative;flex:1;min-height:0;background:#FFF2F8;overflow:hidden;display:flex;flex-direction:column;">
+        <sc-for list="{{ sparkles }}" as="s" hint-placeholder-count="0">
+          <div style="{{ s.style }}"></div>
+        </sc-for>
+
+        <nav style="position:relative;z-index:1;background:#FFE3F0;border-bottom:2px solid #2B1B33;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">* internship notebook *</span>
+          <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button onClick="{{ showIndex }}" style="{{ indexTabStyle }}">all entries</button>
+            <button onClick="{{ showJournal }}" style="{{ journalTabStyle }}">journal</button>
+            <button onClick="{{ showLog }}" style="{{ logTabStyle }}">time log</button>
+            <button onClick="{{ showAssignments }}" style="{{ assignmentsTabStyle }}">assignments</button>
+            <button onClick="{{ showWork }}" style="{{ workTabStyle }}">work</button>
+          </span>
+        </nav>
+
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FFF2F8;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#E7418F;letter-spacing:2px;">loading {{ loadingLabel }}... <span style="display:inline-block;animation:loadblink 0.8s steps(1) infinite;">▌</span></div>
+            <div style="width:min(300px,70%);border:2px solid #2B1B33;background:#FFF7FB;padding:3px;">
+              <div style="height:16px;background:repeating-linear-gradient(90deg,#F999C2 0 12px,#E7418F 12px 24px);width:{{ loadPct }};transition:width 0.12s steps(3);"></div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;">{{ loadPct }} complete ♥</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px;">
+              <img src="assets/sprites/pinkwing-left.png" alt="" style="width:110px;flex:0 0 110px;image-rendering:pixelated;animation:wingflap 0.9s ease-in-out infinite;">
+              <span style="flex:0 0 120px;height:120px;display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ loadingIsAssignments }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/rolling-cat.gif" alt="" style="width:120px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsJournal }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/journal-book.gif" alt="" style="width:120px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsWork }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/retro-pc.gif" alt="" style="width:110px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsIndex }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/beating-heart.gif" alt="" style="width:104px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsOther }}" hint-placeholder-val="{{ true }}">
+                <img src="assets/sprites/hourglass.gif" alt="" style="width:58px;image-rendering:pixelated;animation:hgflip 1.1s ease-in-out infinite;">
+              </sc-if>
+              </span>
+              <img src="assets/sprites/pinkwing-right.png" alt="" style="width:110px;flex:0 0 110px;image-rendering:pixelated;animation:wingflap 0.9s ease-in-out infinite;">
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;overflow-y:auto;overflow-x:hidden;padding:30px clamp(14px,3.5vw,44px) 46px;min-width:0;position:relative;background-image:{{ patternBg }};background-size:800px 800px;background-repeat:repeat;image-rendering:pixelated;">
+
+          <header style="text-align:center;margin-bottom:32px;position:relative;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.25);padding:16px 18px 18px;max-width:640px;margin-left:auto;margin-right:auto;">
+            
+            <h1 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(18px,3.2vw,30px);color:#E7418F;margin:0 0 8px;text-shadow:3px 3px 0 #C9B6F2;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;position:relative;z-index:21;"><span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-left.png') no-repeat center / contain;image-rendering:pixelated;"></span>{{ pageTitle }}<span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-right.png') no-repeat center / contain;image-rendering:pixelated;"></span></h1><sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9B7BD8;position:relative;">Fall 2026</div></sc-if><sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><img src="assets/sprites/usagi-shades.png" alt="" style="position: absolute; left: 0px; top: -1px; height: 81px; width: 113px; image-rendering: pixelated; z-index: 20; pointer-events: none"><img src="assets/sprites/usagi-shades.png" alt="" style="position: absolute; top: 0px; height: 80px; width: 108px; image-rendering: pixelated; z-index: 20; pointer-events: none; transform: scaleX(-1); left: 568px"></sc-if>
+          </header>
+
+          <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:26px;">
+              <sc-for list="{{ posts }}" as="post" hint-placeholder-count="1">
+                <article id="{{ post.anchor }}" style="scroll-margin-top:24px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);min-width:0;overflow:hidden;">
+                  <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> {{ post.anchor }}.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                    <span style="margin-left:auto;display:flex;gap:4px;">
+                      <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                      <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                    </span>
+                  </div>
+                  <div style="padding:18px 22px 20px;">
+                    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9B7BD8;">{{ post.range }}</span>
+                      <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#2E7D54;background:#C9F2DC;border-radius:0;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.7), inset -1px -1px 0 rgba(43,27,51,0.2);padding:2px 10px;">♥ {{ post.hours }} logged</span>
+                    </div>
+                    <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:17px;color:#E7418F;margin:8px 0 2px;">{{ post.week }}</h2>
+                    <sc-for list="{{ post.sections }}" as="sec" hint-placeholder-count="3">
+                      <section style="margin-top:14px;min-width:0;">
+                        <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
+                        <sc-if value="{{ sec.hasBullets }}" hint-placeholder-val="{{ false }}">
+                          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;">
+                            <sc-for list="{{ sec.bullets }}" as="b" hint-placeholder-count="2">
+                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;">{{ b }}</li>
+                            </sc-for>
+                          </ul>
+                        </sc-if>
+                        <sc-for list="{{ sec.paras }}" as="p" hint-placeholder-count="1">
+                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ p }}</p>
+                        </sc-for>
+                        <sc-if value="{{ sec.diagram }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin-top:12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:16px 14px;">
+                            <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2px solid #2B1B33;padding:4px 10px;margin:-16px -14px 14px;">★ homelab.dia</div>
+                            <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:34px;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#E7418F;background:#FFE9F3;border:2px solid #2B1B33;padding:4px 8px;margin-right:12px;">public route</span>
+                              <div style="border:2px solid #2B1B33;background:#FFE9F3;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">👤 USER</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#D6F5F2;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">🌐 INTERNET</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#DCEBFF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">ROUTE 53</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="position:relative;border:2px solid #2B1B33;background:#FFE9F3;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">CLOUDFRONT
+                                <div style="position:absolute;top:100%;left:50%;height:52px;border-left:3px dashed #2B1B33;"></div>
+                                <div style="position:absolute;top:100%;left:50%;margin:14px 0 0 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;white-space:nowrap;">origin ↓ lb</div>
+                              </div>
+                            </div>
+                            <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#7A5BC0;background:#F3E8FF;border:2px solid #2B1B33;padding:4px 8px;margin-right:12px;">management route</span>
+                              <div style="border:2px solid #2B1B33;background:#FFE6CF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">💻 MAC</div>
+                              <div style="width:30px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#F3E8FF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">ROUTER<br><span style="color:#9B7BD8;">unifi</span></div>
+                              <div style="display:flex;flex-direction:column;align-items:center;">
+                                <span style="font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;">vpn</span>
+                                <div style="width:44px;height:0;border-top:3px dashed #2B1B33;"></div>
+                              </div>
+                              <div style="border:2px dashed #2B1B33;background:#FFF6D8;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:10px 12px;text-align:center;">
+                                <div style="font-family:'Silkscreen',monospace;font-size:9px;color:#B8912E;margin-bottom:6px;">☁ AWS VPC</div>
+                                <div style="border:2px dotted #B8912E;background:rgba(255,255,255,0.5);padding:6px 8px;margin-bottom:0;">
+                                  <div style="font-family:'Silkscreen',monospace;font-size:8px;color:#B8912E;margin-bottom:4px;">subnet</div>
+                                  <div style="display:flex;gap:0;justify-content:center;align-items:center;flex-wrap:wrap;">
+                                    <div style="border:2px solid #2B1B33;background:#DCEBFF;padding:4px 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#5C4A55;">LOAD<br>BALANCER</div>
+                                    <div style="width:22px;height:3px;background:#2B1B33;"></div>
+                                    <div style="border:2px solid #2B1B33;background:#D6F5F2;padding:4px 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#5C4A55;">ENI</div>
+                                  </div>
+                                </div>
+                                <div style="display:flex;justify-content:center;"><div style="height:16px;border-left:3px dashed #2B1B33;"></div></div>
+                                <div style="display:flex;gap:10px;align-items:stretch;justify-content:center;flex-wrap:wrap;">
+                                  <div style="border:2px solid #2B1B33;background:#E8FBF0;padding:6px 10px;font-family:'Silkscreen',monospace;font-size:9px;color:#5C4A55;">EC2<br><span style="color:#9B7BD8;">k8s cluster</span><br><span style="color:#C9739E;">1 node</span>
+                                    <div style="display:flex;gap:3px;justify-content:center;margin-top:5px;">
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;" title="pod"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                    </div>
+                                    <span style="color:#2E7D54;">5 pods · nginx</span>
+                                  </div>
+                                  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;">iam role</span>
+                                    <div style="width:34px;height:0;border-top:3px dashed #2B1B33;"></div>
+                                  </div>
+                                  <div style="border:2px solid #2B1B33;background:#FFFFFF;padding:6px 10px;font-family:'Silkscreen',monospace;font-size:9px;color:#5C4A55;display:flex;flex-direction:column;justify-content:center;">🪣<br>S3<br><span style="color:#9B7BD8;">bucket</span></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </sc-if>
+                      </section>
+                    </sc-for>
+                  </div>
+                </article>
+              </sc-for>
+
+              <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> comments.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                  <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;">{{ commentCount }} guest{{ commentPlural }}</span>
+                </div>
+                <div style="padding:18px 22px 20px;">
+                  <sc-if value="{{ noComments }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:2px dashed #F4A9C9;padding:20px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;">no comments yet ~ be the first ♥</div>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
+                      <div style="display:flex;gap:12px;align-items:flex-start;border-bottom:1.5px dotted #F4D3E3;padding-bottom:12px;">
+                        <span style="flex:0 0 34px;width:34px;height:34px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
+                        <div style="flex:1 1 auto;min-width:0;">
+                          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+                            <span style="font-family:'Silkscreen',monospace;font-size:11px;color:#E7418F;">{{ c.name }}</span>
+                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9A9B9;">{{ c.when }}</span>
+                          </div>
+                          <p style="font-size:16px;line-height:1.55;color:#5C4A55;margin:4px 0 0;">{{ c.text }}</p>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="margin-top:18px;background:#FFE9F3;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4;padding:14px 16px;">
+                    <div style="font-family:'Silkscreen',monospace;font-size:10.5px;color:#9B7BD8;margin-bottom:8px;">leave a note ~</div>
+                    <input type="text" placeholder="your name" value="{{ draftName }}" onInput="{{ onName }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C4A55;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #E4C9D6;padding:7px 9px;margin-bottom:8px;">
+                    <textarea rows="3" placeholder="say something nice..." value="{{ draftText }}" onInput="{{ onText }}" style="width:100%;box-sizing:border-box;font-family:'Nunito',sans-serif;font-size:15px;color:#5C4A55;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #E4C9D6;padding:8px 9px;resize:vertical;"></textarea>
+                    <div style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
+                      <button onClick="{{ postComment }}" style="{{ postBtnStyle }}">post it ♥</button>
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9739E;">comments are stored on this computer only</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isAssignments }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> assignments.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <div style="padding:22px;">
+                <p style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;text-align:center;">coursework and deliverables for the internship course ~ ♥</p>
+                <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span> deliverables <span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span></h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <sc-for list="{{ assignments }}" as="a" hint-placeholder-count="3">
+                    <div>
+                      <div style="display:flex;align-items:baseline;gap:10px;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);color:#fff;padding:4px 10px;flex-wrap:wrap;">
+                        <span style="font-family:'Silkscreen',monospace;font-size:11px;">{{ a.title }}</span>
+                        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;">{{ a.due }}</span>
+                      </div>
+                      <div style="padding:10px 12px 12px;border-bottom:2px dotted #F4A9C9;">
+                        <div style="font-size:13.5px;line-height:1.7;color:#5C4A55;">{{ a.note }}</div>
+                        <div style="margin-top:8px;font-family:'Silkscreen',monospace;font-size:9px;color:#2E7D54;background:#C9F2DC;border:2px solid #2B1B33;box-shadow:2px 2px 0 rgba(43,27,51,0.25);display:inline-block;padding:3px 9px;">{{ a.status }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              
+              <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> work.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <div style="padding:40px 24px;text-align:center;">
+                <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;">
+                  <img src="assets/sprites/pinkwing-left.png" alt="" style="width:74px;image-rendering:pixelated;">
+                  <img src="assets/sprites/hourglass.gif" alt="" style="width:44px;image-rendering:pixelated;">
+                  <img src="assets/sprites/pinkwing-right.png" alt="" style="width:74px;image-rendering:pixelated;">
+                </div>
+                <div style="font-family:'Silkscreen',monospace;font-size:16px;color:#9B7BD8;margin-bottom:10px;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> coming soon <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.8;color:#C9739E;margin:0 auto;max-width:44ch;">onsite work begins monday, september 28. data center operations notes will land here ~ ♥</p>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> all_entries.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <div style="padding:18px 22px;">
+                <p style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;text-align:center;">every journal entry this semester, newest first ~</p>
+                <sc-for list="{{ months }}" as="mo" hint-placeholder-count="2">
+                  <section style="margin-bottom:20px;">
+                    <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:12px;margin:0 0 6px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-radius:0;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25), 3px 3px 0 rgba(43,27,51,0.3);padding:4px 12px;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> {{ mo.name }} <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></h2>
+                    <div style="display:flex;flex-direction:column;">
+                      <sc-for list="{{ mo.items }}" as="it" hint-placeholder-count="4">
+                        <button onClick="{{ it.open }}" style="display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1.5px dotted #F4D3E3;padding:7px 6px;cursor:pointer;font-size:17px;color:#5C4A55;border-radius:0;" style-hover="background:#FFE9F3;">
+                          <span style="color:#E7418F;font-size:17px;">♡ {{ it.week }}</span>
+                          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8A6E80;">{{ it.teaser }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </section>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding-top: 42px; position: relative">
+
+              <div data-b="w" style="position:relative;flex:1 1 250px;min-width:240px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> weeks.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
+                <div style="padding:8px;">
+                  <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+                    <button onClick="{{ w.onSelect }}" style="{{ w.rowStyle }}">
+                      <span style="display:flex;align-items:baseline;gap:8px;width:100%;">
+                        <span style="font-weight:400;font-size:16px;min-width:52px;text-align:left;">{{ w.label }}</span>
+                        <sc-if value="{{ w.isStart }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;background:#C9F2DC;color:#2E7D54;padding:1px 6px;border-radius:0;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.7), inset -1px -1px 0 rgba(43,27,51,0.2);letter-spacing:0.5px;">ONSITE</span>
+                        </sc-if>
+                        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;">{{ w.hoursLabel }}</span>
+                      </span>
+                      <span style="display:block;position:relative;height:16px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(43,27,51,0.15);margin-top:5px;width:100%;box-sizing:border-box;">
+                        <span style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#E7418F 0 8px,transparent 8px 11px);width:{{ w.barWidth }};"></span>
+                        <span style="position:absolute;top:-4px;bottom:-4px;width:3px;background:#9B7BD8;border:1px solid #2B1B33;box-sizing:border-box;left:{{ targetPos }};"></span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div data-b="t" style="position:relative;flex:2 1 380px;min-width:300px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                
+                <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> timelog_{{ sel.week }}.log <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                  <span style="margin-left:auto;display:flex;gap:4px;">
+                    <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                    <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                  </span>
+                </div>
+                <div style="padding:18px 22px;">
+                <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
+                  <div>
+                    <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:15px;margin:0;color:#E7418F;">week of {{ sel.week }}</h2>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:3px;">{{ sel.range }}</div>
+                  </div>
+                  <div style="margin-left:auto;text-align:right;">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;line-height:1;color:#E7418F;">{{ sel.total }}</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B7BD8;margin-top:3px;">of 15:00 target</div>
+                  </div>
+                </div>
+
+                <sc-if value="{{ sel.shortfall }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;background:#FFE9F3;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 4px 4px 0 rgba(43,27,51,0.25);padding:12px 14px;text-align:center;">
+                    <img src="assets/sprites/caution.png" alt="" style="width:26px;flex:0 0 auto;image-rendering:pixelated;">
+                    <span style="font-family:'Silkscreen',monospace;font-size:10px;line-height:1.7;color:#C2185B;">{{ sel.shortfallNote }}</span>
+                    <img src="assets/sprites/caution.png" alt="" style="width:26px;flex:0 0 auto;image-rendering:pixelated;">
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ sel.empty }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:24px;border:2px dashed #F4A9C9;border-radius:0;padding:24px 30px;text-align:center;color:#C9739E;font-family:'IBM Plex Mono',monospace;font-size:12px;"><img src="assets/sprites/sleepy-cat.png" alt="" style="width:130px;display:block;margin:0 auto 10px;image-rendering:pixelated;">nothing logged this week ~ ♥</div>
+                </sc-if>
+
+                <sc-if value="{{ sel.hasData }}" hint-placeholder-val="{{ true }}">
+                  <section style="margin-top:22px;">
+                    <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span> by task <span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span></h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <sc-for list="{{ sel.projects }}" as="p" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                          <span style="flex:0 0 128px;font-size:16px;font-weight:400;color:#5C4A55;">{{ p.name }}</span>
+                          <span style="flex:1;position:relative;height:18px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(43,27,51,0.15);min-width:60px;box-sizing:border-box;">
+                            <span style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#9B7BD8 0 8px,transparent 8px 11px);width:{{ p.w }};"></span>
+                          </span>
+                          <span style="flex:0 0 44px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;">{{ p.hours }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </section>
+
+                  <section style="margin-top:24px;">
+                    <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 6px;color:#9B7BD8;"><span style="display:inline-block;width:24px;height:24px;background:url('assets/sprites/calendar.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-6px;"></span> by day <span style="display:inline-block;width:24px;height:24px;background:url('assets/sprites/calendar.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-6px;"></span></h3>
+                    <sc-for list="{{ sel.days }}" as="d" hint-placeholder-count="4">
+                      <div style="margin-top:14px;">
+                        <div style="display:flex;align-items:baseline;gap:10px;background:linear-gradient(90deg,#E7418F,#9B7BD8);color:#fff;padding:5px 10px;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(43,27,51,0.3), 3px 3px 0 rgba(43,27,51,0.25);">
+                          <span style="font-family:'Silkscreen',monospace;font-weight:700;font-size:11px;">{{ d.name }}</span>
+                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;opacity:0.9;">{{ d.date }}</span>
+                          <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;">{{ d.total }}</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;">
+                          <sc-for list="{{ d.entries }}" as="e" hint-placeholder-count="2">
+                            <div style="{{ e.rowStyle }}">
+                              <sc-if value="{{ e.special }}" hint-placeholder-val="{{ false }}">
+                                <span style="position:absolute;top:-10px;left:-8px;width:22px;height:22px;background:url('assets/sparkles/sparkle-yellow.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.1s steps(2) infinite;"></span>
+                                <span style="position:absolute;top:-12px;right:14%;width:18px;height:18px;background:url('assets/sparkles/sparkle-pink.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.4s steps(2) infinite 0.3s;"></span>
+                                <span style="position:absolute;bottom:-9px;right:-8px;width:22px;height:22px;background:url('assets/sparkles/sparkle-purple.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.2s steps(2) infinite 0.6s;"></span>
+                                <span style="position:absolute;bottom:-10px;left:22%;width:16px;height:16px;background:url('assets/sparkles/sparkle-yellow.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.5s steps(2) infinite 0.9s;"></span>
+                              </sc-if>
+                              <span style="flex:0 0 44px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">{{ e.dur }}</span>
+                              <span style="flex:0 0 118px;font-size:16px;font-weight:400;color:#9B7BD8;">{{ e.project }}</span>
+                              <span style="flex:1 1 220px;min-width:200px;">
+                                <span style="display:block;font-size:16.5px;font-weight:400;color:#5C4A55;">{{ e.task }}</span>
+                                <span style="display:block;font-size:16px;line-height:1.45;color:#8A6E80;margin-top:2px;">{{ e.notes }}</span>
+                                <span style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;">
+                                  <sc-for list="{{ e.tags }}" as="t" hint-placeholder-count="1">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:9px;color:#2E7D54;background:#C9F2DC;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #E8FBF0, 2px 2px 0 rgba(43,27,51,0.25);padding:2px 8px;">♥ {{ t }} ♥</span>
+                                  </sc-for>
+                                </span>
+                              </span>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </section>
+                </sc-if>
+                </div>
+              </div>
+            <img src="assets/sprites/bongo-cat.gif" alt="" style="position: absolute; width: 138px; image-rendering: pixelated; margin-bottom: -74px; z-index: 20; pointer-events: none; left: 1131px; top: -54px"></div>
+          </sc-if>
+        </div>
+        </sc-if><footer style="position:relative;z-index:1;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-top:2px solid #2B1B33;padding:10px 20px;text-align:center;flex:0 0 auto;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;">~*+ internship notebook +*~ © 2026</div>
+        </footer>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200},&quot;weekTarget&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:15,&quot;min&quot;:5,&quot;max&quot;:40,&quot;unit&quot;:&quot;h&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { view: 'index', sel: 0, loading: false, loadPct: 0, loadingLabel: '', loadingView: '',
+    draftName: '', draftText: '',
+    comments: [] };
+  goView(view, after) {
+    if (this.state.view === view) return;
+    const labels = { index: 'all_entries.exe', journal: 'journal.txt', log: 'timelog.log' };
+    clearInterval(this._loadTimer);
+    this.setState({ loading: true, loadPct: 0, loadingLabel: labels[view] || view, loadingView: view });
+    let pct = 0;
+    this._loadTimer = setInterval(() => {
+      pct += 5 + Math.floor(Math.random() * 8);
+      if (pct >= 100) {
+        clearInterval(this._loadTimer);
+        this.setState({ loading: false, loadPct: 100, view });
+        if (after) after();
+      } else {
+        this.setState({ loadPct: pct });
+      }
+    }, 170);
+  }
+  componentWillUnmount() { clearInterval(this._loadTimer); document.removeEventListener('click', this._burst, true); }
+  componentDidMount() {
+    this._burst = (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const img = document.createElement('div');
+      const s = img.style;
+      const picks = ['click-sparkles'];
+      this._bowIdx = ((this._bowIdx ?? -1) + 1) % picks.length;
+      const pick = picks[this._bowIdx];
+      s.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:60px;height:60px;image-rendering:pixelated;background:url(assets/sprites/' + pick + '.png) no-repeat center / contain;animation:clickburst 0.45s steps(4) forwards;';
+      s.left = (e.clientX - 30) + 'px'; s.top = (e.clientY - 30) + 'px';
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 500);
+    };
+    document.addEventListener('click', this._burst, true);
+
+  }
+  getSparkles() {
+    if (this._sparkles) return this._sparkles;
+    const srcs = ['assets/sparkles/sparkle-pink.png','assets/sparkles/sparkle-purple.png','assets/sparkles/sparkle-yellow.png'];
+    const rnd = (a,b) => a + Math.random() * (b - a);
+    const out = [];
+    const slotsPerSide = 8, slotH = 100 / slotsPerSide;
+    for (let i = 0; i < 0; i++) {
+      const onLeft = i % 2 === 0;
+      const isSprite = i % 2 === 1;
+      const slot = Math.floor(i / 2);
+      const w = Math.round(isSprite ? rnd(46, 54) : rnd(22, 32));
+      const style = {
+        position: 'absolute', zIndex: 0, pointerEvents: 'none', imageRendering: 'pixelated',
+        width: w + 'px', height: Math.round(w * 33 / 39) + 'px',
+        backgroundImage: "url('" + (isSprite ? ['assets/sprites/twin-hearts.png','assets/sprites/pink-bow.png','assets/sprites/purple-bow.png','assets/sprites/teacup.png','assets/sprites/big-pink-bow.png','assets/sprites/cake.png','assets/sprites/pusheen.png'][i % 7] : srcs[i % 3]) + "')",
+        backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center',
+        top: Math.min(slot * slotH + rnd(1, slotH - 9), 88).toFixed(1) + '%',
+        transform: 'rotate(' + Math.round(rnd(-20, 20)) + 'deg)',
+        animation: 'twinkle ' + rnd(1.8, 3.8).toFixed(2) + 's ease-in-out ' + rnd(0, 2.5).toFixed(2) + 's infinite'
+      };
+      style[onLeft ? 'left' : 'right'] = (isSprite ? rnd(0.2, 1.2) : rnd(1, 4)).toFixed(1) + '%';
+      if (isSprite) style.animation = 'twinkle ' + rnd(3.5, 6).toFixed(2) + 's ease-in-out ' + rnd(0, 3).toFixed(2) + 's infinite';
+      out.push({ style });
+    }
+    this._sparkles = out;
+    return out;
+  }
+  buildMonths() {
+    const mk = (week, anchor, teaser, hours) => ({ week, teaser, hours, open: () => {
+      this.goView('journal', () => setTimeout(() => { if (location.hash === '#' + anchor) location.hash = ''; location.hash = anchor; }, 60));
+    }});
+    return [
+      { name: 'september 2026', items: [
+        mk('September 13', 'september-13', 'Building my own repository', '7:00'),
+        mk('September 11', 'september-11', 'Slides, continued', '1:00'),
+        mk('September 10', 'september-10', 'Pivoting the coursework', '1:00'),
+        mk('September 9', 'september-9', '⭒ I got the job ⭒', '1:00'),
+        mk('September 8', 'september-8', 'Second round at Uncommon Goods', '1:00'),
+        mk('September 7', 'september-7', 'On-site at Williamsburg', '2:30'),
+        mk('September 6', 'september-6', 'Prep day', '2:30'),
+        mk('September 4', 'september-4', 'An on-site, and managing expectations', '3:00'),
+        mk('September 3', 'september-3', 'Three interviews, three temperatures', '4:30'),
+        mk('September 2', 'september-2', 'A plan with a built-in exit', '3:30'),
+        mk('September 1', 'september-1', 'Homework on three fronts', '4:15')
+      ]},
+      { name: 'august 2026', items: [
+        mk('August 31', 'august-31', 'Starting the sprint', '5:45')
+      ]}
+    ];
+  }
+  renderVals() {
+    const target = this.props.weekTarget ?? 15;
+    const scaleH = 20;
+    const tabOn = { fontSize: 11, fontWeight: 700, padding: '7px 16px', cursor: 'pointer', color: '#7A3B5C', border: '2px solid #2B1B33', borderRadius: 0, fontFamily: "'Silkscreen',monospace", background: '#FFE3F0', backgroundImage: 'repeating-conic-gradient(#FFD9EA 0% 25%, #FFE3F0 0% 50%)', backgroundSize: '4px 4px', boxShadow: 'inset 2px 2px 0 #B4487E, inset -2px -2px 0 #FFF7FB' };
+    const tabOff = { fontSize: 11, fontWeight: 700, padding: '7px 16px', cursor: 'pointer', background: '#F999C2', color: '#7A3B5C', border: '2px solid #2B1B33', borderRadius: 0, fontFamily: "'Silkscreen',monospace", boxShadow: 'inset 2px 2px 0 #FFD9EA, inset 4px 4px 0 rgba(255,255,255,0.35), inset -2px -2px 0 #B4487E, inset -4px -4px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.4)' };
+
+    const labels = ['Aug 31','Sep 7','Sep 14','Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14'];
+    const ranges = ['August 31 to September 6, 2026','September 7 to 13, 2026','September 14 to 20, 2026','September 21 to 27, 2026','September 28 to October 4, 2026','October 5 to 11, 2026','October 12 to 18, 2026','October 19 to 25, 2026','October 26 to November 1, 2026','November 2 to 8, 2026','November 9 to 15, 2026','November 16 to 22, 2026','November 23 to 29, 2026','November 30 to December 6, 2026','December 7 to 13, 2026','December 14 to 20, 2026'];
+    const hoursByWeek = { 0: 23.5, 1: 13.5 };
+    const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
+
+    const weeks = labels.map((label, i) => {
+      const h = hoursByWeek[i];
+      const has = h != null;
+      const seld = this.state.sel === i;
+      return {
+        label, isStart: i === 4,
+        hoursLabel: has ? fmt(h) : '—',
+        barWidth: has ? Math.min(h/scaleH*100,100).toFixed(1)+'%' : '0%',
+        onSelect: () => this.setState({ sel: i }),
+        rowStyle: {
+          display:'block', width:'100%', textAlign:'left', cursor:'pointer',
+          padding:'7px 10px', borderRadius:8,
+          border: seld ? '1.5px solid #E7418F' : '1.5px solid transparent',
+          background: seld ? '#FFE9F3' : 'transparent',
+          color: has ? '#5C4A55' : '#C9A9B9', opacity: has || seld ? 1 : 0.75
+        }
+      };
+    });
+
+    const projects = [['Interview prep',17],['Interviews',4.5],['Advising',2]];
+    const week0 = {
+      week: labels[0], range: ranges[0], total: '23:30', hasData: true, empty: false,
+      shortfall: false, shortfallNote: '',
+      projects: projects.map(([name,h]) => ({ name, hours: fmt(h), w: (h/17*100).toFixed(1)+'%' })),
+      days: [
+        { name:'Monday', date:'Aug 31', total:'5:45', entries:[
+          { dur:'3:00', project:'Bloomberg', task:'Prep interview questions based on job posting + my resume', tags:['Interview prep'], notes:'Mock interview questions researching similar role' },
+          { dur:'2:45', project:'Uncommon Goods', task:'Prep interview questions based on job posting + my resume', tags:['Interview prep'], notes:'Mock interview questions researching similar role' }]},
+        { name:'Tuesday', date:'Sep 1', total:'4:15', entries:[
+          { dur:'1:30', project:'Bloomberg', task:'Linux practice based on job description', tags:['Interview prep'], notes:'Started reviewing Linux (troubleshooting); will review OSI model' },
+          { dur:'0:45', project:'Uncommon Goods', task:'Company research for interview', tags:['Interview prep'], notes:'Looked up company information / searched interviewer on LinkedIn' },
+          { dur:'2:00', project:'NRI', task:'Company research for interview', tags:['Interview prep'], notes:'Role is unrelated to network engineering (more IT focused)' }]},
+        { name:'Wednesday', date:'Sep 2', total:'3:30', entries:[
+          { dur:'1:30', project:'Advising (Prof. Samantha)', task:'Discussed project + potential employment', tags:['Advising'], notes:'Agreed on a hands-off approach + potential biweekly meetings. If I receive an offer, I will focus on employment instead of a project. I still have my project proposal ready, so it will be an easy transition.' },
+          { dur:'2:00', project:'Bloomberg', task:'More interview practice', tags:['Interview prep'], notes:'The recruiter provided me with questions to look over from previous candidates' }]},
+        { name:'Thursday', date:'Sep 3', total:'4:30', entries:[
+          { dur:'3:00', project:'Bloomberg', task:'Superday interview', tags:['Interview'], notes:'1 technical, 3 behavioral interviews in 1 sitting. Felt like I needed to work on some of my technical answers. Overall, the behavioral interviews felt good, though.' },
+          { dur:'0:30', project:'Uncommon Goods', task:'1st round interview', tags:['Interview'], notes:'Much different from the Bloomberg interview. It felt more casual, which makes sense because it is a more entry-level position for an e-commerce company. They highlighted that they really want someone trainable with no experience.' },
+          { dur:'1:00', project:'NRI', task:'1st round interview', tags:['Interview'], notes:'Introduction interview was essentially a "vibe check", with no technical questions and no prompt for my questions. Just introducing the potential client + work location. They wanted to confirm with the client whether I would be a good fit, so I am not that invested in this role.' }]},
+        { name:'Friday', date:'Sep 4', total:'3:00', entries:[
+          { dur:'2:30', project:'Apple Specialist', task:'Interview prep', tags:['Interview prep'], notes:'Received an invitation for an on-site interview at the Williamsburg location for 9/7/2026. Focused on preparing for potential interview questions. Plan to do 1 more review on Sunday.' },
+          { dur:'0:30', project:'Advising (Prof. Chuang)', task:'Discussed time log', tags:['Advising'], notes:'Similar to the discussion with Professor Priyanka, but in less detail. Wanted to give a heads-up that my time log will be a bit different this week and half of next week, given the volume of interviews scheduled.' }]},
+        { name:'Sunday', date:'Sep 6', total:'2:30', entries:[
+          { dur:'1:30', project:'Apple Specialist', task:'Interview prep', tags:['Interview prep'], notes:'Found questions online about the same role. Focused on the STAR method. The majority, if not all, of the questions are available on Glassdoor. I did mock interview questions with Claude as well.' },
+          { dur:'1:00', project:'Uncommon Goods', task:'Interview prep', tags:['Interview prep'], notes:'2nd round scheduled for 9/8/2026. Looked up the interviewer and what they specialize in, plus their time at the company. They focus on Cisco devices, so they will most likely ask me about that, given that my resume highlights my CCNA.' }]}
+      ]
+    };
+    const week1 = {
+      week: labels[1], range: ranges[1], total: '13:30', hasData: true, empty: false,
+      shortfall: true, shortfallNote: '1:30 short of the 15:00 target this week.',
+      projects: [['Coursework',9.5],['Interviews',3],['Offer review',1]].map(([name,h2]) => ({ name, hours: fmt(h2), w: (h2/9.5*100).toFixed(1)+'%' })),
+      days: [
+        { name:'Monday', date:'Sep 7', total:'2:30', entries:[
+          { dur:'2:00', project:'Apple Specialist', task:'On-site interview in Williamsburg', tags:['Interview'], notes:'Interview at the Williamsburg location for the support tech specialist role.' },
+          { dur:'0:30', project:'4900 Assignment', task:'Tweaked resume and time logs', tags:['Coursework'], notes:'Updated resume and cleaned up time log entries.' }]},
+        { name:'Tuesday', date:'Sep 8', total:'1:00', entries:[
+          { dur:'1:00', project:'Uncommon Goods', task:'2nd round interview', tags:['Interview'], notes:'Second round interview.' }]},
+        { name:'Wednesday', date:'Sep 9', total:'1:00', entries:[
+          { dur:'1:00', project:'Bloomberg', task:'⭒ Went over contract offer ⭒', tags:['Offer ♥ got the job!!'], notes:'Reviewed the offer for the Data Center Technician contract role. I GOT A JOB!! ⭒♥⭒', special: true }]},
+        { name:'Thursday', date:'Sep 10', total:'1:00', entries:[
+          { dur:'1:00', project:'4900 Assignment', task:'Slides on potential job tasks + coursework pivot', tags:['Coursework'], notes:'Worked on slides detailing potential tasks related to my job and how I plan on pivoting my coursework to focus on my position.' }]},
+        { name:'Friday', date:'Sep 11', total:'1:00', entries:[
+          { dur:'1:00', project:'4900 Assignment', task:'Slides on potential job tasks + coursework pivot', tags:['Coursework'], notes:'Continued the slides on potential tasks related to my job and the coursework pivot toward the new role.' }]},
+        { name:'Sunday', date:'Sep 13', total:'7:00', entries:[
+          { dur:'3:00', project:'4900 Assignment', task:'Researched building a website / blog', tags:['Coursework'], notes:'Researched how to make a website / blog to document my assignments and work-related updates. This will essentially act as my own repository for the class.' },
+          { dur:'4:00', project:'4900 Assignment', task:'Designed website layout + gathered resources', tags:['Coursework'], notes:'Designed the layout for the website and found resources so I could create the aesthetic I want.' }]}
+      ]
+    };
+    const selIdx = this.state.sel;
+    const h = hoursByWeek[selIdx];
+    const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : {
+      week: labels[selIdx], range: ranges[selIdx],
+      total: h != null ? fmt(h) : '0:00',
+      hasData: false, empty: true,
+      shortfall: h != null && h < target,
+      shortfallNote: h != null ? (target - h).toFixed(1).replace('.5',':30').replace('.0',':00') + ' short of the ' + target + ':00 target this week.' : '',
+      projects: [], days: []
+    };
+    sel.days = (sel.days || []).map(d => ({ ...d, entries: d.entries.map((e, i) => ({ ...e,
+      rowStyle: Object.assign({
+        display:'flex', gap:12, flexWrap:'wrap', padding:'9px 10px', borderBottom:'1.5px dotted #F4D3E3',
+        background: i % 2 === 0 ? '#FFFFFF' : '#FDF7FB', borderRadius:6
+      }, e.special ? {
+        background:'linear-gradient(90deg,#FFF6D8,#FFE9F3,#F3E8FF)', border:'2px solid #2B1B33', borderRadius:0,
+        boxShadow:'inset 2px 2px 0 #FFFDF2, inset -2px -2px 0 rgba(43,27,51,0.2), 3px 3px 0 rgba(43,27,51,0.25)',
+        animation:'offerglow 1.6s ease-in-out infinite', margin:'6px 0', position:'relative'
+      } : {}) })) }));
+
+    const postBtnStyle = { fontFamily: "'Silkscreen',monospace", fontSize: 10.5, padding: '8px 18px', cursor: 'pointer', color: '#7A3B5C', background: '#FBB1D4', border: '2.5px solid #2B1B33', borderRadius: 0, boxShadow: 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.35)' };
+
+    return {
+      weeks, sel,
+      comments: this.state.comments,
+      commentCount: this.state.comments.length,
+      noComments: this.state.comments.length === 0,
+      commentPlural: this.state.comments.length === 1 ? '' : 's',
+      draftName: this.state.draftName,
+      draftText: this.state.draftText,
+      onName: (e) => this.setState({ draftName: e.target.value }),
+      onText: (e) => this.setState({ draftText: e.target.value }),
+      postBtnStyle,
+      postComment: () => {
+        const name = this.state.draftName.trim() || 'anonymous';
+        const text = this.state.draftText.trim();
+        if (!text) return;
+        const d = new Date();
+        const when = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase() + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+        this.setState({ comments: [{ name, when, text, avatar: "url('assets/ui/pixel-heart.png')" }, ...this.state.comments], draftName: '', draftText: '' });
+      },
+      targetPos: (target/scaleH*100).toFixed(1) + '%',
+      isJournal: this.state.view === 'journal',
+      isLog: this.state.view === 'log',
+      isIndex: this.state.view === 'index',
+      isAssignments: this.state.view === 'assignments',
+      isWork: this.state.view === 'work',
+      showAssignments: () => this.goView('assignments'),
+      showWork: () => this.goView('work'),
+      assignments: [
+        { title: 'Learning agreement', due: 'due Sep 11', status: 'submitted', note: 'Signed agreement covering hours, supervision, and the weekly log arrangement with Professor Chuang.' },
+        { title: 'Project proposal', due: 'due Sep 18', status: 'ready, on hold', note: 'Homelab build proposal, kept as the fallback in case employment replaces the project track.' },
+        { title: 'Midterm reflection', due: 'due Oct 23', status: 'not started', note: 'Short write-up on what the first half of the placement taught me and what I want to fix in the second.' },
+        { title: 'Final portfolio', due: 'due Dec 11', status: 'not started', note: 'Journal entries plus the full semester time log, handed in as one package.' }
+      ],
+      showJournal: () => this.goView('journal'),
+      showLog: () => this.goView('log'),
+      showIndex: () => this.goView('index'),
+      sparkles: this.getSparkles(),
+      loading: this.state.loading,
+      notLoading: !this.state.loading,
+      loadPct: Math.min(this.state.loadPct, 100) + '%',
+      loadingLabel: this.state.loadingLabel,
+      loadingIsAssignments: this.state.loadingView === 'assignments',
+      loadingIsJournal: this.state.loadingView === 'journal',
+      loadingIsWork: this.state.loadingView === 'work',
+      loadingIsIndex: this.state.loadingView === 'index',
+      pageTitle: { journal: 'journal', log: 'time log', assignments: 'assignments', work: 'work log' }[this.state.view] || 'internship notebook',
+      loadingIsOther: !['assignments','journal','work','index'].includes(this.state.loadingView),
+      journalTabStyle: this.state.view === 'journal' ? tabOn : tabOff,
+      logTabStyle: this.state.view === 'log' ? tabOn : tabOff,
+      indexTabStyle: this.state.view === 'index' ? tabOn : tabOff,
+      assignmentsTabStyle: this.state.view === 'assignments' ? tabOn : tabOff,
+      workTabStyle: this.state.view === 'work' ? tabOn : tabOff,
+      patternBg: "url('assets/patterns/pattern-" + (this.state.view === 'journal' || this.state.view === 'work' ? 'journal' : this.state.view === 'log' || this.state.view === 'assignments' ? 'log' : 'index') + ".png')",
+      months: this.buildMonths(),
+      posts: [
+        { week: 'September 13', anchor: 'september-13', range: 'sunday · week of september 7, 2026', hours: '7:00', sections: [
+          { title: 'Building my own repository', hasBullets: false, bullets: [], paras: [
+            "Spent the day on the website idea: researched how to build a site / blog to document my assignments and work-related updates, essentially my own repository for the class, then designed the layout and gathered resources to get the aesthetic I want."
+          ]}
+        ]},
+        { week: 'September 11', anchor: 'september-11', range: 'friday · week of september 7, 2026', hours: '1:00', sections: [
+          { title: 'Slides, continued', hasBullets: false, bullets: [], paras: [
+            "Finished the slides on potential tasks related to my job and how the coursework pivots toward the position. Shorter session, but the plan reads clean now."
+          ]}
+        ]},
+        { week: 'September 10', anchor: 'september-10', range: 'thursday · week of september 7, 2026', hours: '1:00', sections: [
+          { title: 'Pivoting the coursework', hasBullets: false, bullets: [], paras: [
+            "Started slides detailing the tasks I expect in the role and how I plan to pivot my coursework to focus on the position. Now that the offer is real, the semester has a spine.",
+            "Made a plan for the slides and worked on drafting an email to Professor Chuang for clarity on my future steps."
+          ]}
+        ]},
+        { week: 'September 9', anchor: 'september-9', range: 'wednesday · week of september 7, 2026', hours: '1:00', sections: [
+          { title: '⭒ I got the job ⭒', hasBullets: false, bullets: [], paras: [
+            "Went over the offer for the Bloomberg contract: Data Center Technician. I GOT A JOB!! All those prep hours in the log above suddenly look like an investment instead of a gamble.",
+            "The technical round I stumbled on during the superday clearly didn't sink me. Worth remembering the next time an interview feels like it went badly.",
+            "Although I got the job, I also found out I have a final-round in-person interview with Uncommon Goods on the 15th. I'm still going to go, because I think interviewing is a skill. Some might argue I'm wasting that company's time, but realistically, candidates like me are expendable to these companies.",
+            "In addition, even though I signed the offer, I still have to wait for my background check and professional references to clear, so there's a bit of paranoia."
+          ]}
+        ]},
+        { week: 'September 8', anchor: 'september-8', range: 'tuesday · week of september 7, 2026', hours: '1:00', sections: [
+          { title: 'Second round at Uncommon Goods', hasBullets: false, bullets: [], paras: [
+            "Second round with Uncommon Goods. As predicted, the interviewer's Cisco background steered the conversation straight at my CCNA. For once the prep matched the test exactly.",
+            "The surprise: this technical round actually felt more difficult than the Bloomberg interview, even though the job is half the compensation. The role is helpdesk, yet the System Admin interviewing me ran through the life of a packet, TCP vs UDP, MAC addresses vs IP addresses, switches vs routers, which protocol resolves IP to MAC addresses (ARP), and what layers 1–3 do.",
+            "Honestly, I was a bit burned out from all the prep I'd been doing, so I didn't feel as nervous as I did at the Bloomberg superday. Out of all the interviews, this one felt the most natural and the least rehearsed.",
+            "And then, later that day, I found out I got the Bloomberg job. ⭒"
+          ]}
+        ]},
+        { week: 'September 7', anchor: 'september-7', range: 'monday · week of september 7, 2026', hours: '2:30', sections: [
+          { title: 'On-site at Williamsburg', hasBullets: false, bullets: [], paras: [
+            "On-site with Apple at the Williamsburg location for the support tech specialist role. It turned out to be a group interview, which felt odd. I've never experienced that before. It was another candidate and me answering the same questions from the interviewer.",
+            "Something about it felt cheap; I pretty much lost interest the moment I came in. Without saying much, I don't think I'd be compatible with that environment LOL. Still, the Glassdoor STAR prep from Sunday meant no question caught me flat.",
+            "Also knocked out a 4900 assignment: tweaked my resume and cleaned up these time logs."
+          ]}
+        ]},
+        { week: 'September 6', anchor: 'september-6', range: 'sunday · week of august 31, 2026', hours: '2:30', sections: [
+          { title: 'Prep day', hasBullets: false, bullets: [], paras: [
+            "Quiet Sunday, all prep. For the Apple role I leaned on the STAR method, nearly every question for this position is sitting on Glassdoor, which feels almost like cheating, but the hard part isn't knowing the questions, it's having stories ready that don't sound rehearsed. I ran mock interviews with Claude to shake the stiffness out.",
+            "For the Uncommon Goods second round on Tuesday, I looked up the interviewer. They specialize in Cisco devices, and my resume highlights my CCNA, so I know exactly where this conversation is going. It's a strange comfort: for once I can predict the technical ground I'll be tested on."
+          ]}
+        ]},
+        { week: 'September 4', anchor: 'september-4', range: 'friday · week of august 31, 2026', hours: '3:00', sections: [
+          { title: 'An on-site, and managing expectations', hasBullets: false, bullets: [], paras: [
+            "Apple came back with an on-site invitation for the Williamsburg location on Monday. I spent most of today prepping for it, with one more review planned for Sunday.",
+            "I also had a short check-in with Professor Chuang about this log. I wanted to flag ahead of time that this week and half of next will look different from a normal week, the hours are real, but they're interview hours, not internship hours. Better to say that now than have a thin-looking log explain itself in December."
+          ]}
+        ]},
+        { week: 'September 3', anchor: 'september-3', range: 'thursday · week of august 31, 2026', hours: '4:30', sections: [
+          { title: 'Three interviews, three temperatures', hasBullets: false, bullets: [], paras: [
+            "The Bloomberg superday was four interviews back to back, one technical, three behavioral, and the split in how they went was clear. The behavioral rounds felt good. The technical round was where I came up short, and afterward I could name exactly which answers were thin rather than having a vague sense that it went badly. That's the useful part.",
+            "The other two interviews were a study in contrast. Uncommon Goods was casual, almost friendly, an entry-level role where they said outright they want someone trainable. NRI was essentially a vibe check: no technical questions, no chance for mine, just an introduction to the client and the location. They still need the client's sign-off, and honestly, I'm not that invested in it."
+          ]},
+          { title: 'What I got wrong', hasBullets: false, bullets: [], paras: [
+            'I underestimated the technical depth relative to the behavioral portion, and budgeted my prep time exactly the other way around. Noted for next time: prep for the round that can fail you, not the one that feels scariest.'
+          ]}
+        ]},
+        { week: 'September 2', anchor: 'september-2', range: 'wednesday · week of august 31, 2026', hours: '3:30', sections: [
+          { title: 'A plan with a built-in exit', hasBullets: false, bullets: [], paras: [
+            "Met with Professor Samantha about the semester. We agreed on a hands-off approach with potential biweekly meetings, and on the honest version of the plan: if I get an offer, employment replaces the project. The project proposal stays ready in a drawer, so either path is an easy transition. There's something calming about having the fallback written down.",
+            "The rest of the day was Bloomberg practice, the recruiter sent over questions from previous candidates, which is more generous than I expected the process to be."
+          ]}
+        ]},
+        { week: 'September 1', anchor: 'september-1', range: 'tuesday · week of august 31, 2026', hours: '4:15', sections: [
+          { title: 'Homework on three fronts', hasBullets: false, bullets: [], paras: [
+            "Split the day across three roles. For Bloomberg I drilled Linux troubleshooting from the job description, OSI model review is next on the list. For Uncommon Goods I did company research and found the interviewer on LinkedIn. NRI turned out to be more IT-focused than network engineering, which cooled my interest a little; I'm keeping it in the mix anyway.",
+            "Juggling three prep tracks at once is its own skill. The temptation is to give them equal hours; the smarter move is probably to weight them by how much I actually want each one."
+          ]}
+        ]},
+        { week: 'August 31', anchor: 'august-31', range: 'monday · week of august 31, 2026', hours: '5:45', sections: [
+          { title: 'Starting the sprint', hasBullets: false, bullets: [], paras: [
+            "First entry. The internship itself doesn't start until September 28, until then, this log is the story of getting hired. Today was the unglamorous part: pulling apart the Bloomberg and Uncommon Goods job postings line by line, mapping them against my resume, and writing out mock questions from postings for similar roles.",
+            "Nearly six hours of it, and none of it feels like progress the way an interview does. But every interview this week will stand on today. I am taking it a bit more seriously this time, as I failed my first technical interview over the summer. It really gave me a wake up call that this is no different than studying for an exam. You should know your resume like the back of your hand, and everything that's listed should be truthful. Also, it's okay not to know things. Try to be as honest as possible, there's no reason to lie about your qualifications.",
+            "My lack of hands-on experience showed in the past, hence why shortly after my failure I built a homelab to become somewhat familiar with the physical process of troubleshooting. Nothing ever happens in Packet Tracer.",
+          ], diagram: true },
+          { title: 'How it works, in simple terms', hasBullets: true, bullets: [
+            "When someone visits the site, Route 53 works like a phone book: it turns the website name into an address.",
+            "CloudFront is like a chain of local convenience stores: it keeps copies of the site close to visitors so pages load fast, and only goes back to my server when it needs something new.",
+            "The load balancer is the front desk: it receives visitors and hands them to my server through its network jack (the ENI).",
+            "The server itself is one machine running 5 little workers (pods) that all serve the website, if one gets busy or dies, the others keep going.",
+            "The server has a permission badge (IAM role) that lets it grab files from a storage locker (S3) without ever typing a password.",
+            "For maintenance, I connect only from my home router through a private tunnel (VPN), like a staff-only back door, the public internet never sees it."
+          ], paras: [] },
+          { title: 'Looking back', hasBullets: false, bullets: [], paras: [
+            "I never thought I'd have that many concurrent interviews. If you told me two months ago that the thing I taught myself during the summer (my CCNA) would be more fruitful than anything else in my four years of college, I wouldn't have believed you."
+          ]}
+        ]}
+      ]
+    };
+  }
+}
+</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#F676B8"/><rect x="30" y="34" width="40" height="30" fill="#FFF2F8" stroke="#2B1B33" stroke-width="3"/><rect x="30" y="34" width="40" height="8" fill="#E7418F"/><path d="M50 74 l-4-4 h8 z" fill="#2B1B33"/></svg></template>
+</body>
+</html>
