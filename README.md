@@ -31,6 +31,7 @@ assets/
   sprites/            pixel art: cats, bows, wings, loading GIFs
   ui/                 small hearts and stars used inline
 deliverables/         slide decks, peer evaluations, course submissions
+supabase/             comment storage: schema and setup guide
 ```
 
 | Doc | What it covers |
@@ -39,6 +40,7 @@ deliverables/         slide decks, peer evaluations, course submissions
 | `REDACTION.md` | What can and cannot be written down once onsite work begins. |
 | `CREDITS.md` | Where each image came from, and which ones cannot be published. |
 | `DESIGN-BRIEF.md` | The brief behind how the page looks. |
+| `supabase/README.md` | Wiring the comment box to a real database. |
 
 ## Editing content
 
@@ -54,6 +56,40 @@ All content lives in `index.html`, in the logic class at the bottom:
 
 Each entry's `sections` take a heading plus paragraphs or bullets. The `anchor`
 values are the in-page link targets used by the all-entries list.
+
+## Linking
+
+Each view and each entry has its own URL, so anything here can be linked to
+directly. Pasting one of these opens the site straight to that place, and the
+browser's back button moves between them.
+
+| View | Link |
+|---|---|
+| All entries | `https://cunymeganlubin.github.io/internship-notebook/` |
+| Journal | `https://cunymeganlubin.github.io/internship-notebook/#journal` |
+| Time log | `https://cunymeganlubin.github.io/internship-notebook/#log` |
+| Assignments | `https://cunymeganlubin.github.io/internship-notebook/#assignments` |
+| Work | `https://cunymeganlubin.github.io/internship-notebook/#work` |
+
+Individual entries use their `anchor` value:
+
+| Entry | Link |
+|---|---|
+| September 13 — Building my own repository | `https://cunymeganlubin.github.io/internship-notebook/#september-13` |
+| September 11 — Slides, continued | `https://cunymeganlubin.github.io/internship-notebook/#september-11` |
+| September 10 — Pivoting the coursework | `https://cunymeganlubin.github.io/internship-notebook/#september-10` |
+| September 9 — ⭒ I got the job ⭒ | `https://cunymeganlubin.github.io/internship-notebook/#september-9` |
+| September 8 — Second round at Uncommon Goods | `https://cunymeganlubin.github.io/internship-notebook/#september-8` |
+| September 7 — On-site at Williamsburg | `https://cunymeganlubin.github.io/internship-notebook/#september-7` |
+| September 6 — Prep day | `https://cunymeganlubin.github.io/internship-notebook/#september-6` |
+| September 4 — An on-site, and managing expectations | `https://cunymeganlubin.github.io/internship-notebook/#september-4` |
+| September 3 — Three interviews, three temperatures | `https://cunymeganlubin.github.io/internship-notebook/#september-3` |
+| September 2 — A plan with a built-in exit | `https://cunymeganlubin.github.io/internship-notebook/#september-2` |
+| September 1 — Homework on three fronts | `https://cunymeganlubin.github.io/internship-notebook/#september-1` |
+| August 31 — Starting the sprint | `https://cunymeganlubin.github.io/internship-notebook/#august-31` |
+
+When you add an entry, give it a new `anchor` and it becomes linkable with no
+further work.
 
 ## Adding a week
 
