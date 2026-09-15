@@ -149,7 +149,7 @@
                         </sc-for>
                         <sc-if value="{{ sec.diagram }}" hint-placeholder-val="{{ false }}">
                           <div style="margin-top:12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:16px 14px;">
-                            <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2px solid #2B1B33;padding:4px 10px;margin:-16px -14px 14px;">★ homelab.dia</div>
+                            <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2px solid #2B1B33;padding:4px 10px;margin:-16px -14px 14px;"><span style="display:inline-block;width:16px;height:15px;background:url('assets/sprites/lightbulb-mini.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-3px;margin-right:6px;"></span>homelab.dia</div>
                             <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:34px;">
                               <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#E7418F;background:#FFE9F3;border:2px solid #2B1B33;padding:4px 8px;margin-right:12px;">public route</span>
                               <div style="border:2px solid #2B1B33;background:#FFE9F3;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">👤 USER</div>
@@ -213,7 +213,7 @@
               <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
                 <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
                   <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> comments.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
-                  <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;">{{ commentCount }} guest{{ commentPlural }}</span>
+                  <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;">{{ commentCount }} comment{{ commentPlural }}</span>
                 </div>
                 <div style="padding:18px 22px 20px;">
                   <sc-if value="{{ noComments }}" hint-placeholder-val="{{ false }}">
