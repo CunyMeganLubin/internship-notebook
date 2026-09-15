@@ -606,7 +606,7 @@ class Component extends DCLogic {
 
     const labels = ['Aug 31','Sep 7','Sep 14','Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14'];
     const ranges = ['August 31 to September 6, 2026','September 7 to 13, 2026','September 14 to 20, 2026','September 21 to 27, 2026','September 28 to October 4, 2026','October 5 to 11, 2026','October 12 to 18, 2026','October 19 to 25, 2026','October 26 to November 1, 2026','November 2 to 8, 2026','November 9 to 15, 2026','November 16 to 22, 2026','November 23 to 29, 2026','November 30 to December 6, 2026','December 7 to 13, 2026','December 14 to 20, 2026'];
-    const hoursByWeek = { 0: 23.5, 1: 13.5 };
+    const hoursByWeek = { 0: 23.5, 1: 13.5, 2: 5 };
     const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
 
     const weeks = labels.map((label, i) => {
@@ -677,9 +677,19 @@ class Component extends DCLogic {
           { dur:'4:00', project:'4900 Assignment', task:'Designed website layout + gathered resources', tags:['Coursework'], notes:'Designed the layout for the website and found resources so I could create the aesthetic I want.' }]}
       ]
     };
+    const week2 = {
+      week: labels[2], range: ranges[2], total: '5:00', hasData: true, empty: false,
+      shortfall: true, shortfallNote: 'Week in progress — 10:00 to go to reach the 15:00 target.',
+      projects: [['Coursework',5]].map(([name,h2]) => ({ name, hours: fmt(h2), w: '100%' })),
+      days: [
+        { name:'Monday', date:'Sep 14', total:'5:00', entries:[
+          { dur:'2:00', project:'4900 Assignment', task:'Built the comments section', tags:['Coursework'], notes:'Worked on the website, getting the comments section functional. Researched third-party Postgres databases, settled on Supabase, and figured out how to implement it.' },
+          { dur:'3:00', project:'4900 Assignment', task:'Design pass and icons', tags:['Coursework'], notes:'Website design work: sourced and prepared icons for the comments section, tidied up the overall look, and mapped out future plans for the site.' }]}
+      ]
+    };
     const selIdx = this.state.sel;
     const h = hoursByWeek[selIdx];
-    const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : {
+    const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : selIdx === 2 ? week2 : {
       week: labels[selIdx], range: ranges[selIdx],
       total: h != null ? fmt(h) : '0:00',
       hasData: false, empty: true,
