@@ -246,8 +246,10 @@
                               <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#C9A9B9;">{{ c.when }}</span>
                             </div>
                             <p style="font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.6;color:#5C4A55;margin:7px 0 0;">{{ c.text }}</p>
-                            <sc-if value="{{ c.notReplying }}" hint-placeholder-val="{{ true }}">
-                              <button onClick="{{ c.startReply }}" style="{{ replyBtnStyle }}">reply</button>
+                            <sc-if value="{{ c.canReply }}" hint-placeholder-val="{{ true }}">
+                              <sc-if value="{{ c.notReplying }}" hint-placeholder-val="{{ true }}">
+                                <button onClick="{{ c.startReply }}" style="{{ replyBtnStyle }}">reply</button>
+                              </sc-if>
                             </sc-if>
                           </div>
                         </div>
@@ -511,7 +513,7 @@ class Component extends DCLogic {
   state = { view: 'index', sel: 0, loading: false, loadPct: 0, loadingLabel: '', loadingView: '',
     draftName: '', draftText: '',
     comments: [], commentStatus: '', posting: false, loadedComments: false,
-    replyTo: null, replyName: '', replyText: '' };
+    replyTo: null, replyParent: null, replyName: '', replyText: '' };
 
   /* ---- comments, stored in Supabase ---- */
   stamp(iso) {
@@ -533,25 +535,44 @@ class Component extends DCLogic {
   thread(list) {
     const tops = list.filter(c => !c.parentId);
     const kids = list.filter(c => c.parentId);
-    return tops.map((c, i) => Object.assign({}, c, {
-      avatar: this.avatarFor(),
-      isReplying: this.state.replyTo === c.id,
-      notReplying: this.state.replyTo !== c.id,
-      startReply: () => this.setState({ replyTo: c.id, replyName: '', replyText: '' }),
-      replies: kids.filter(k => k.parentId === c.id)
-                   .sort((a, b) => a.id - b.id)
-                   .map((k, j) => Object.assign({}, k, { avatar: this.avatarFor() })),
-      hasReplies: kids.some(k => k.parentId === c.id)
-    }));
+    return tops.map((c, i) => {
+      // key by id when there is one, otherwise by position, so two comments
+      // can never both match the open reply form
+      const key = (c.id != null) ? 'c' + c.id : 'i' + i;
+      const open = this.state.replyTo != null && this.state.replyTo === key;
+      return Object.assign({}, c, {
+        avatar: this.avatarFor(),
+        isReplying: open,
+        notReplying: !open,
+        canReply: c.id != null,
+        startReply: () => this.setState({
+          replyTo: key, replyParent: c.id, replyName: '', replyText: ''
+        }),
+        replies: kids.filter(k => k.parentId === c.id)
+                     .sort((a, b) => (a.id || 0) - (b.id || 0))
+                     .map(k => Object.assign({}, k, { avatar: this.avatarFor() })),
+        hasReplies: kids.some(k => k.parentId === c.id)
+      });
+    });
   }
   avatarFor() {
     return "url('assets/sprites/avatar.png')";
   }
   sendComment(text, name, parentId) {
-    return window.sb.from('comments')
+    const table = window.sb.from('comments');
+    const withParent = () => window.sb.from('comments')
       .insert({ name, text, parent_id: parentId })
-      .select('id,name,text,created_at,parent_id')
-      .single();
+      .select('id,name,text,created_at,parent_id').single();
+    const plain = () => window.sb.from('comments')
+      .insert({ name, text })
+      .select('id,name,text,created_at').single();
+    // A reply needs the column. A top-level comment does not, so if the
+    // database has not had parent_id added yet, post it without.
+    if (parentId != null) return withParent();
+    return withParent().then(res => {
+      const msg = res.error && (res.error.message || '');
+      return /parent_id|column/i.test(msg) ? plain() : res;
+    }).catch(() => plain());
   }
   loadComments() {
     if (this.state.loadedComments) return;
@@ -770,10 +791,10 @@ class Component extends DCLogic {
       replyText: this.state.replyText,
       onReplyName: (e) => this.setState({ replyName: e.target.value }),
       onReplyText: (e) => this.setState({ replyText: e.target.value }),
-      cancelReply: () => this.setState({ replyTo: null, replyName: '', replyText: '' }),
+      cancelReply: () => this.setState({ replyTo: null, replyParent: null, replyName: '', replyText: '' }),
       sendReply: () => {
         if (this.state.posting) return;
-        const parentId = this.state.replyTo;
+        const parentId = this.state.replyParent;
         const name = this.state.replyName.trim().slice(0, 40) || 'anonymous';
         const text = this.state.replyText.trim().slice(0, 1000);
         if (!text || parentId == null) return;
@@ -784,7 +805,7 @@ class Component extends DCLogic {
             if (error) { this.setState({ posting: false, commentStatus: 'could not reply, try again' }); return; }
             this.setState({
               comments: [...this.state.comments, ...this.shape([data])],
-              replyTo: null, replyName: '', replyText: '', posting: false, commentStatus: ''
+              replyTo: null, replyParent: null, replyName: '', replyText: '', posting: false, commentStatus: ''
             });
           })
           .catch(() => this.setState({ posting: false, commentStatus: 'could not reply, try again' }));
