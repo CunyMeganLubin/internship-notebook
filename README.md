@@ -6,6 +6,7 @@ The semester record for a college internship course: a reflective **journal**, a
 September 28, 2026.
 
 **Live:** https://cunymeganlubin.github.io/internship-notebook/
+**Feed:** https://cunymeganlubin.github.io/internship-notebook/feed.xml
 
 ## Run it locally
 
@@ -31,6 +32,7 @@ content/              all content, one flat folder
 template.html         the page itself: layout, styling, logic
 build.py              renders template.html + content/ into index.html
 index.html            GENERATED — do not edit, it gets overwritten
+feed.xml              GENERATED — the RSS feed
 support.js            the runtime that renders it
 assets/
   cursors/            custom arrow and hand cursors
@@ -153,6 +155,16 @@ Individual entries use their `anchor` value:
 
 When you add an entry, give it a new `anchor` and it becomes linkable with no
 further work.
+
+## Following along
+
+`feed.xml` is an RSS feed, rebuilt from the entries every time the site builds.
+Anyone can paste the feed URL into a reader — Feedly, NetNewsWire, Thunderbird,
+Inoreader — and new entries turn up without them having to check the site. The
+page advertises it, so most readers find it from the site URL alone.
+
+Worth sending to Professor Chuang alongside the repository link: it means she sees
+entries as they appear rather than remembering to look.
 
 ## Adding a week
 

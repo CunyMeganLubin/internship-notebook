@@ -20,10 +20,16 @@ import json
 import pathlib
 import re
 import sys
+from email.utils import format_datetime
+from xml.sax.saxutils import escape
 
 ROOT = pathlib.Path(__file__).parent
 FIRST_MONDAY = dt.date(2026, 8, 31)
 WEEK_COUNT = 16
+
+SITE = "https://cunymeganlubin.github.io/internship-notebook/"
+FEED_TITLE = "Internship Notebook"
+FEED_DESC = "A journal and time log for a data center operations internship, fall 2026."
 
 
 def js(value):
@@ -141,6 +147,45 @@ def render_selector(weeks):
     return chain
 
 
+def build_feed(posts):
+    """An RSS 2.0 feed so the journal can be followed in a reader."""
+    items = []
+    for date, p in posts:
+        # entries have no clock time; noon keeps them in the right day in any timezone
+        when = dt.datetime.combine(date, dt.time(12, 0), tzinfo=dt.timezone.utc)
+        body = []
+        for sec in p["sections"]:
+            body.append(f"<h3>{escape(sec['title'])}</h3>")
+            for para in sec.get("paras", []):
+                body.append(f"<p>{escape(para)}</p>")
+            if sec.get("bullets"):
+                body.append("<ul>" + "".join(f"<li>{escape(b)}</li>"
+                                             for b in sec["bullets"]) + "</ul>")
+        link = SITE + "#" + p["anchor"]
+        items.append(f"""    <item>
+      <title>{escape(p['week'])} — {escape(p['sections'][0]['title'])}</title>
+      <link>{escape(link)}</link>
+      <guid isPermaLink="false">{escape(p['anchor'])}</guid>
+      <pubDate>{format_datetime(when)}</pubDate>
+      <description>{escape(''.join(body))}</description>
+    </item>""")
+
+    built = format_datetime(dt.datetime.now(dt.timezone.utc))
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{escape(FEED_TITLE)}</title>
+    <link>{escape(SITE)}</link>
+    <description>{escape(FEED_DESC)}</description>
+    <language>en</language>
+    <lastBuildDate>{built}</lastBuildDate>
+    <atom:link href="{escape(SITE)}feed.xml" rel="self" type="application/rss+xml"/>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+
+
 def main():
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     posts = collect_posts()
@@ -162,9 +207,11 @@ def main():
         raise SystemExit(f"unfilled markers left in the template: {leftover}")
 
     (ROOT / "index.html").write_text(page, encoding="utf-8")
+    (ROOT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
     total = sum(hours.values())
     print(f"index.html built — {len(posts)} posts, {len(weeks)} logged weeks, "
           f"{total:g} hours total, {len(page):,} bytes")
+    print(f"feed.xml built — {len(posts)} items")
 
 
 if __name__ == "__main__":
