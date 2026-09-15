@@ -12,6 +12,15 @@ These are recognisable characters owned by companies that enforce their rights.
 Using them on a public site is copyright and trademark infringement, regardless of
 the site being non-commercial or academic.
 
+### `assets/sprites/avatar.png`
+
+- **Title:** Pixel person icon, used as the comment avatar
+- **Artist:** unknown
+- **Source:** **Not recorded.**
+- **Licence:** Unknown. A generic user glyph, about as close to uncopyrightable
+  as an icon gets, but the origin is still untraced.
+- **Status:** In use.
+
 ### `assets/sprites/pusheen.png`
 
 Pusheen the Cat, owned by Pusheen Corp. Registered trademark, actively enforced,
@@ -26,21 +35,6 @@ Usagi Tsukino from Sailor Moon, owned by Naoko Takeuchi, Kodansha and Toei
 Animation. Toei is known for issuing takedowns over fan use.
 
 **Options:** remove it, or replace with a non-character pixel sprite.
-
-### `assets/sprites/moon-cat.png`
-
-Artemis or Luna from Sailor Moon — the crescent on the forehead is the identifying
-mark. Same rights holders as the two Sailor Moon assets below. The source file was
-named `toppng_com-sailor-moon-luna-...`, so the origin is not ambiguous.
-
-**Options:** remove it, or recolour to a plain cat with the crescent taken off.
-
-### `assets/sprites/star-compact.png`
-
-The Crystal Star compact from Sailor Moon — same rights holders as the Usagi
-sprite above, and just as recognisable.
-
-**Options:** remove it, or replace with a generic pixel locket or star.
 
 ### `assets/sprites/thumbs-up.png`
 
@@ -69,8 +63,7 @@ have asked for credit and have restricted commercial use.
 - **Source:** https://lospec.com/gallery/alex-dev20/hourglass-sandglass
 - **Licence:** **Not established.** Lospec's gallery showcases work by individual
   artists and grants no reuse licence. The artist holds the rights.
-- **Status:** Permission not yet requested. Credited in the page footer as a
-  courtesy, which is not a substitute for permission.
+- **Status:** Permission not yet requested, and no longer credited on the page.
 
 ### `assets/sprites/caution.png`
 
@@ -81,9 +74,46 @@ have asked for credit and have restricted commercial use.
   **attribution required**
 - **Required credit:** Caution icon by Dooder — Flaticon
   (https://www.flaticon.com/free-icons/caution)
-- **Status:** In use, credited in the page footer. Licence satisfied.
+- **Status:** In use. **Attribution removed from the page**, so the licence
+  condition is currently unmet. Either put a visible credit back, or replace the
+  icon.
 
 ---
+
+### `assets/sprites/flip-phone.png`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`
+
+- **Title:** Pixel flip phone
+- **Artist:** unknown
+- **Source:** **Not recorded.** Downloaded from pngaaa.com, which aggregates
+  images without naming the artist or the licence, so the original is untraced.
+- **Licence:** Unknown.
+- **Status:** In use as the site favicon. Generic subject matter rather than a
+  protected character, but the origin still needs tracing. Redrawing it, or
+  swapping for something from a source with clear terms, would settle it.
+
+### `assets/sprites/lightbulb.png`, `lightbulb-sparkle.png`, `lightbulb-mini.png`
+
+- **Title:** Pixel light bulb — plain, sparkling, and a compact 16px version
+- **Artist:** drawn for this project
+- **Licence:** None needed — original work, use it however you like.
+- **Status:** Free and clear.
+
+### `assets/sprites/envelope-heart.png`
+
+- **Title:** Pixel envelope with a heart
+- **Artist:** unknown
+- **Source:** **Not recorded.**
+- **Licence:** Unknown.
+- **Status:** In use. Generic subject matter, untraced.
+
+### `assets/sprites/mailbox.gif` and `mailbox.png`
+
+- **Title:** Pixel mailbox, animated
+- **Artist:** unknown
+- **Source:** **Not recorded.** Saved from a GIF-sharing site with no artist
+  credit attached.
+- **Licence:** Unknown.
+- **Status:** In use. Generic subject matter, but untraced.
 
 ### `assets/sprites/speech-bubble.png`
 
@@ -96,9 +126,9 @@ have asked for credit and have restricted commercial use.
 
 ## Where credits appear
 
-The page footer carries the attributions that licences require, and links back to
-each source. Entries marked "not recorded" or "needs resolving" above are not
-covered by that footer — a credit line is not a licence.
+Nowhere on the page at present — the footer was removed. Anything above that
+requires visible attribution is therefore unsatisfied until a credit line goes
+back, or the asset is replaced.
 
 ## Source not recorded
 

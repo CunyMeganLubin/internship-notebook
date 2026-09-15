@@ -239,7 +239,7 @@
                     <sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
                       <div style="border-bottom:1.5px dotted #F4D3E3;padding-bottom:12px;">
                         <div style="display:flex;gap:12px;align-items:flex-start;">
-                          <span style="flex:0 0 34px;width:34px;height:34px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
+                          <span style="flex:0 0 34px;width:34px;height:40px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:34px 40px;image-rendering:pixelated;"></span>
                           <div style="flex:1 1 auto;min-width:0;">
                             <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
                               <span style="font-family:'Silkscreen',monospace;font-size:14px;color:#E7418F;">{{ c.name }}</span>
@@ -256,7 +256,7 @@
                           <div style="margin:12px 0 0 30px;border-left:3px solid #F4B4D4;padding-left:16px;display:flex;flex-direction:column;gap:12px;">
                             <sc-for list="{{ c.replies }}" as="r" hint-placeholder-count="1">
                               <div style="display:flex;gap:10px;align-items:flex-start;">
-                                <span style="flex:0 0 26px;width:26px;height:26px;background-image:{{ r.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
+                                <span style="flex:0 0 17px;width:17px;height:20px;background-image:{{ r.avatar }};background-repeat:no-repeat;background-position:center;background-size:17px 20px;image-rendering:pixelated;"></span>
                                 <div style="flex:1 1 auto;min-width:0;">
                                   <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;">
                                     <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#B4487E;">{{ r.name }}</span>
@@ -534,18 +534,18 @@ class Component extends DCLogic {
     const tops = list.filter(c => !c.parentId);
     const kids = list.filter(c => c.parentId);
     return tops.map((c, i) => Object.assign({}, c, {
-      avatar: this.avatarFor(i),
+      avatar: this.avatarFor(),
       isReplying: this.state.replyTo === c.id,
       notReplying: this.state.replyTo !== c.id,
       startReply: () => this.setState({ replyTo: c.id, replyName: '', replyText: '' }),
       replies: kids.filter(k => k.parentId === c.id)
                    .sort((a, b) => a.id - b.id)
-                   .map((k, j) => Object.assign({}, k, { avatar: this.avatarFor(i + j + 1) })),
+                   .map((k, j) => Object.assign({}, k, { avatar: this.avatarFor() })),
       hasReplies: kids.some(k => k.parentId === c.id)
     }));
   }
-  avatarFor(i) {
-    return "url('assets/sprites/" + (i % 2 === 0 ? 'moon-cat.png' : 'star-compact.png') + "')";
+  avatarFor() {
+    return "url('assets/sprites/avatar.png')";
   }
   sendComment(text, name, parentId) {
     return window.sb.from('comments')
