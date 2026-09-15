@@ -11,6 +11,7 @@ Everything lives in content/, told apart by extension:
   content/YYYY-MM-DD.md     a journal entry for that date
                             headings may carry flags: "## Title {diagram}"
                             screenshots: "![caption](assets/screenshots/x.png)"
+                            code: fenced with ``` , optionally ```sql
   content/YYYY-MM-DD.json   a week of hours, named for that week's MONDAY
   content/assignments.json  the assignments tracker
   template.html             the page itself: layout, styling, logic
@@ -59,20 +60,37 @@ def read_post(path):
     def add(kind, **kw):
         """Blocks keep paragraphs, lists and images in the order they were written."""
         blocks = current["blocks"]
+        base = {"isPara": False, "isList": False, "isShot": False, "isCode": False}
         if kind == "list" and blocks and blocks[-1]["isList"]:
             blocks[-1]["items"].append(kw["item"])            # continue the run
         elif kind == "list":
-            blocks.append({"isPara": False, "isList": True, "isShot": False,
-                           "items": [kw["item"]]})
+            blocks.append({**base, "isList": True, "items": [kw["item"]]})
         elif kind == "para":
-            blocks.append({"isPara": True, "isList": False, "isShot": False,
-                           "text": kw["text"]})
+            blocks.append({**base, "isPara": True, "text": kw["text"]})
+        elif kind == "code":
+            blocks.append({**base, "isCode": True,
+                           "code": kw["code"], "lang": kw["lang"] or "code"})
         else:
-            blocks.append({"isPara": False, "isList": False, "isShot": True,
+            blocks.append({**base, "isShot": True,
                            "src": kw["src"], "caption": kw["caption"]})
 
+    fence, buf, lang = False, [], ""
     for line in body.splitlines():
         line = line.rstrip()
+
+        if line.startswith("```"):
+            if fence:
+                add("code", code="\n".join(buf), lang=lang)
+                fence, buf, lang = False, [], ""
+            else:
+                if current is None:
+                    raise SystemExit(f"{path.name}: code block before any '## Section'")
+                fence, lang = True, line[3:].strip()
+            continue
+        if fence:
+            buf.append(line)
+            continue
+
         if line.startswith("## "):
             title = line[3:].strip()
             flags = set()
@@ -92,6 +110,9 @@ def read_post(path):
             add("list", item=line[2:].strip())
         elif line.strip() and current:
             add("para", text=line.strip())
+
+    if fence:
+        raise SystemExit(f"{path.name}: a ``` code block was never closed")
 
     if not sections:
         raise SystemExit(f"{path.name}: no '## Section' headings found")

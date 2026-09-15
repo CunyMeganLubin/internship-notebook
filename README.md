@@ -85,6 +85,19 @@ A paragraph. Write it on one line; blank lines separate paragraphs.
 Sections stack, each becoming a block in the entry.
 ```
 
+Inside a section you can also use:
+
+- **Code blocks** — fence them with three backticks, optionally naming the
+  language, which shows in the window's title bar:
+
+      ```sql
+      select * from public.comments order by created_at desc;
+      ```
+
+- **Screenshots** — `![caption](assets/screenshots/file.png)`, capped at 440px wide.
+
+Paragraphs, lists, code and images render in the order you write them.
+
 `anchor` is the permalink, so the entry can be linked as `.../#september-14`.
 Add `{diagram}` after a heading to flag it for special rendering.
 

@@ -150,6 +150,12 @@
                               </sc-for>
                             </ul>
                           </sc-if>
+                          <sc-if value="{{ blk.isCode }}" hint-placeholder-val="{{ false }}">
+                            <div style="margin:0 0 12px;border:2px solid #2B1B33;background:#241B2E;box-shadow:3px 3px 0 rgba(43,27,51,0.3);max-width:620px;overflow:hidden;">
+                              <div style="font-family:'Silkscreen',monospace;font-size:9px;color:#FFD9EA;background:linear-gradient(90deg,#8E6FB8,#C9739E);border-bottom:2px solid #2B1B33;padding:4px 10px;">{{ blk.lang }}</div>
+                              <pre style="margin:0;padding:12px 14px;overflow-x:auto;"><code style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;line-height:1.65;color:#F4D3E3;white-space:pre;">{{ blk.code }}</code></pre>
+                            </div>
+                          </sc-if>
                           <sc-if value="{{ blk.isShot }}" hint-placeholder-val="{{ false }}">
                             <figure style="margin:0 0 12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
                               <img src="{{ blk.src }}" alt="{{ blk.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
