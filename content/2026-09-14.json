@@ -1,0 +1,39 @@
+{
+ "hours": 5,
+ "total": "5:00",
+ "shortfall": true,
+ "shortfallNote": "Week in progress \u2014 10:00 to go to reach the 15:00 target.",
+ "projects": [
+  [
+   "Coursework",
+   5
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Sep 14",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Built the comments section",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Worked on the website, getting the comments section functional. Researched third-party Postgres databases, settled on Supabase, and figured out how to implement it."
+    },
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Design pass and icons",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Website design work: sourced and prepared icons for the comments section, tidied up the overall look, and mapped out future plans for the site."
+    }
+   ]
+  }
+ ]
+}

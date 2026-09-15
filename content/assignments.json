@@ -1,0 +1,26 @@
+[
+ {
+  "title": "Learning agreement",
+  "due": "due Sep 11",
+  "status": "submitted",
+  "note": "Signed agreement covering hours, supervision, and the weekly log arrangement with Professor Chuang."
+ },
+ {
+  "title": "Project proposal",
+  "due": "due Sep 18",
+  "status": "ready, on hold",
+  "note": "Homelab build proposal, kept as the fallback in case employment replaces the project track."
+ },
+ {
+  "title": "Midterm reflection",
+  "due": "due Oct 23",
+  "status": "not started",
+  "note": "Short write-up on what the first half of the placement taught me and what I want to fix in the second."
+ },
+ {
+  "title": "Final portfolio",
+  "due": "due Dec 11",
+  "status": "not started",
+  "note": "Journal entries plus the full semester time log, handed in as one package."
+ }
+]

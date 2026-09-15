@@ -1,0 +1,137 @@
+{
+ "hours": 13.5,
+ "total": "13:30",
+ "shortfall": true,
+ "shortfallNote": "1:30 short of the 15:00 target this week.",
+ "projects": [
+  [
+   "Coursework",
+   9.5
+  ],
+  [
+   "Interviews",
+   3
+  ],
+  [
+   "Offer review",
+   1
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Sep 7",
+   "total": "2:30",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "Apple Specialist",
+     "task": "On-site interview in Williamsburg",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Interview at the Williamsburg location for the support tech specialist role."
+    },
+    {
+     "dur": "0:30",
+     "project": "4900 Assignment",
+     "task": "Tweaked resume and time logs",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated resume and cleaned up time log entries."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Sep 8",
+   "total": "1:00",
+   "entries": [
+    {
+     "dur": "1:00",
+     "project": "Uncommon Goods",
+     "task": "2nd round interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Second round interview."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Sep 9",
+   "total": "1:00",
+   "entries": [
+    {
+     "dur": "1:00",
+     "project": "Bloomberg",
+     "task": "\u2b52 Went over contract offer \u2b52",
+     "tags": [
+      "Offer \u2665 got the job!!"
+     ],
+     "notes": "Reviewed the offer for the Data Center Technician contract role. I GOT A JOB!! \u2b52\u2665\u2b52",
+     "special": true
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Sep 10",
+   "total": "1:00",
+   "entries": [
+    {
+     "dur": "1:00",
+     "project": "4900 Assignment",
+     "task": "Slides on potential job tasks + coursework pivot",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Worked on slides detailing potential tasks related to my job and how I plan on pivoting my coursework to focus on my position."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Sep 11",
+   "total": "1:00",
+   "entries": [
+    {
+     "dur": "1:00",
+     "project": "4900 Assignment",
+     "task": "Slides on potential job tasks + coursework pivot",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Continued the slides on potential tasks related to my job and the coursework pivot toward the new role."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Sep 13",
+   "total": "7:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Researched building a website / blog",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Researched how to make a website / blog to document my assignments and work-related updates. This will essentially act as my own repository for the class."
+    },
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Designed website layout + gathered resources",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Designed the layout for the website and found resources so I could create the aesthetic I want."
+    }
+   ]
+  }
+ ]
+}

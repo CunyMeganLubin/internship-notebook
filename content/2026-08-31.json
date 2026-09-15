@@ -1,0 +1,190 @@
+{
+ "hours": 23.5,
+ "total": "23:30",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Interview prep",
+   17
+  ],
+  [
+   "Interviews",
+   4.5
+  ],
+  [
+   "Advising",
+   2
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Aug 31",
+   "total": "5:45",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "Bloomberg",
+     "task": "Prep interview questions based on job posting + my resume",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Mock interview questions researching similar role"
+    },
+    {
+     "dur": "2:45",
+     "project": "Uncommon Goods",
+     "task": "Prep interview questions based on job posting + my resume",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Mock interview questions researching similar role"
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Sep 1",
+   "total": "4:15",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "Bloomberg",
+     "task": "Linux practice based on job description",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Started reviewing Linux (troubleshooting); will review OSI model"
+    },
+    {
+     "dur": "0:45",
+     "project": "Uncommon Goods",
+     "task": "Company research for interview",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Looked up company information / searched interviewer on LinkedIn"
+    },
+    {
+     "dur": "2:00",
+     "project": "NRI",
+     "task": "Company research for interview",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Role is unrelated to network engineering (more IT focused)"
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Sep 2",
+   "total": "3:30",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "Advising (Prof. Samantha)",
+     "task": "Discussed project + potential employment",
+     "tags": [
+      "Advising"
+     ],
+     "notes": "Agreed on a hands-off approach + potential biweekly meetings. If I receive an offer, I will focus on employment instead of a project. I still have my project proposal ready, so it will be an easy transition."
+    },
+    {
+     "dur": "2:00",
+     "project": "Bloomberg",
+     "task": "More interview practice",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "The recruiter provided me with questions to look over from previous candidates"
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Sep 3",
+   "total": "4:30",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "Bloomberg",
+     "task": "Superday interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "1 technical, 3 behavioral interviews in 1 sitting. Felt like I needed to work on some of my technical answers. Overall, the behavioral interviews felt good, though."
+    },
+    {
+     "dur": "0:30",
+     "project": "Uncommon Goods",
+     "task": "1st round interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Much different from the Bloomberg interview. It felt more casual, which makes sense because it is a more entry-level position for an e-commerce company. They highlighted that they really want someone trainable with no experience."
+    },
+    {
+     "dur": "1:00",
+     "project": "NRI",
+     "task": "1st round interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Introduction interview was essentially a \"vibe check\", with no technical questions and no prompt for my questions. Just introducing the potential client + work location. They wanted to confirm with the client whether I would be a good fit, so I am not that invested in this role."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Sep 4",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "2:30",
+     "project": "Apple Specialist",
+     "task": "Interview prep",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Received an invitation for an on-site interview at the Williamsburg location for 9/7/2026. Focused on preparing for potential interview questions. Plan to do 1 more review on Sunday."
+    },
+    {
+     "dur": "0:30",
+     "project": "Advising (Prof. Chuang)",
+     "task": "Discussed time log",
+     "tags": [
+      "Advising"
+     ],
+     "notes": "Similar to the discussion with Professor Priyanka, but in less detail. Wanted to give a heads-up that my time log will be a bit different this week and half of next week, given the volume of interviews scheduled."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Sep 6",
+   "total": "2:30",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "Apple Specialist",
+     "task": "Interview prep",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Found questions online about the same role. Focused on the STAR method. The majority, if not all, of the questions are available on Glassdoor. I did mock interview questions with Claude as well."
+    },
+    {
+     "dur": "1:00",
+     "project": "Uncommon Goods",
+     "task": "Interview prep",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "2nd round scheduled for 9/8/2026. Looked up the interviewer and what they specialize in, plus their time at the company. They focus on Cisco devices, so they will most likely ask me about that, given that my resume highlights my CCNA."
+    }
+   ]
+  }
+ ]
+}
