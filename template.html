@@ -578,8 +578,14 @@ class Component extends DCLogic {
     if (this.state.loadedComments) return;
     this.setState({ loadedComments: true });
     if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
-    window.sb.from('comments').select('name,text,created_at')
-      .order('created_at', { ascending: false }).limit(400)
+    const load = (cols) => window.sb.from('comments').select(cols)
+      .order('created_at', { ascending: false }).limit(400);
+    load('id,name,text,created_at,parent_id')
+      .then(res => {
+        const msg = res.error && (res.error.message || '');
+        // no parent_id column yet? read without it, still keeping the id
+        return /parent_id|column/i.test(msg) ? load('id,name,text,created_at') : res;
+      })
       .then(({ data, error }) => {
         if (error) { this.setState({ commentStatus: 'could not load comments' }); return; }
         this.setState({ comments: this.shape(data), commentStatus: '' });
