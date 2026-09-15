@@ -1,7 +1,7 @@
 name: Publish
 
-# Publishes the site to GitHub Pages on every push to main.
-# There is no build step — index.html, support.js and assets/ are copied as-is.
+# Builds index.html from template.html + content/, then publishes to GitHub Pages.
+# Push your markdown and the site rebuilds itself — no need to run build.py first.
 
 on:
   push:
@@ -26,13 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build index.html from content/
+        run: python build.py
+
       - name: Check the site files exist
         run: |
           for f in index.html support.js; do
             [ -f "$f" ] || { echo "Missing $f"; exit 1; }
           done
           [ -d assets ] || { echo "Missing assets/"; exit 1; }
-          echo "index.html $(wc -c < index.html) bytes, support.js $(wc -c < support.js) bytes"
+          echo "index.html $(wc -c < index.html) bytes"
 
       - name: Stage the site
         run: |
@@ -44,6 +51,9 @@ jobs:
             --exclude '_site' \
             --exclude 'deliverables' \
             --exclude 'supabase' \
+            --exclude 'content' \
+            --exclude 'template.html' \
+            --exclude 'build.py' \
             --exclude '*.md'
           touch _site/.nojekyll
           echo "staged:" && ls -1 _site
