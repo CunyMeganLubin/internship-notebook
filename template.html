@@ -496,9 +496,16 @@
             <img src="assets/sprites/bongo-cat.gif" alt="" style="position: absolute; width: 138px; image-rendering: pixelated; margin-bottom: -74px; z-index: 20; pointer-events: none; left: 1131px; top: -54px"></div>
           </sc-if>
         
-            <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;gap:8px;pointer-events:none;margin-top:18px;">
-              <button onClick="{{ scrollUp }}" title="back to top" aria-label="Scroll to top" style="{{ scrollBtnStyle }}">&#9650;</button>
-              <button onClick="{{ scrollDown }}" title="jump to bottom" aria-label="Scroll to bottom" style="{{ scrollBtnStyle }}">&#9660;</button>
+            <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;pointer-events:none;margin-top:18px;height:0;">
+              <button id="scrollring" aria-label="Scroll" title="Scroll to top"
+                style="pointer-events:auto;opacity:0;transition:opacity .22s ease;transform:translateY(-52px);width:46px;height:46px;padding:0;cursor:pointer;background:none;border:0;display:block;">
+                <svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true" shape-rendering="crispEdges">
+                  <circle cx="23" cy="23" r="19" fill="#FFF3F8" stroke="#F4B4D4" stroke-width="4"/>
+                  <circle id="ringarc" cx="23" cy="23" r="19" fill="none" stroke="#E7418F" stroke-width="4"
+                          stroke-linecap="butt" transform="rotate(-90 23 23)" stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
+                  <g id="ringarrow" fill="#2B1B33"><rect x="20.6" y="13.4" width="4.8" height="2.4"/><rect x="18.2" y="15.8" width="9.6" height="2.4"/><rect x="15.8" y="18.2" width="14.399999999999999" height="2.4"/><rect x="13.4" y="20.6" width="19.2" height="2.4"/><rect x="20.6" y="23.0" width="4.8" height="2.4"/><rect x="20.6" y="25.4" width="4.8" height="2.4"/><rect x="20.6" y="27.799999999999997" width="4.8" height="2.4"/><rect x="20.6" y="30.200000000000003" width="4.8" height="2.4"/></g>
+                </svg>
+              </button>
             </div>
           </div>
         </sc-if>
@@ -637,6 +644,45 @@ class Component extends DCLogic {
       }
     }, 170);
   }
+  /* The ring shows how far down the pane you are. It appears while you scroll
+     and fades out once you stop, so it is not sitting on the page permanently. */
+  wireScrollRing() {
+    setTimeout(() => {
+      const pane = document.getElementById('scroller');
+      const ring = document.getElementById('scrollring');
+      if (!pane || !ring || pane.dataset.ringWired) return;
+      pane.dataset.ringWired = '1';
+
+      const arc = ring.querySelector('#ringarc');
+      const arrow = ring.querySelector('#ringarrow');
+      const LEN = 2 * Math.PI * 19;
+      let hideTimer;
+
+      const paint = (reveal) => {
+        const max = pane.scrollHeight - pane.clientHeight;
+        if (max < 60) { ring.style.opacity = '0'; return; }
+        const pct = Math.min(Math.max(pane.scrollTop / max, 0), 1);
+        arc.style.strokeDashoffset = String(LEN * (1 - pct));
+        // past halfway the useful move is upward, before that it is downward
+        const up = pct > 0.5;
+        arrow.setAttribute('transform', up ? '' : 'rotate(180 23 23)');
+        ring.dataset.dir = up ? 'up' : 'down';
+        ring.title = up ? 'Scroll to top' : 'Scroll to bottom';
+        if (reveal) {
+          ring.style.opacity = '1';
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { ring.style.opacity = '0'; }, 1500);
+        }
+      };
+
+      pane.addEventListener('scroll', () => paint(true), { passive: true });
+      ring.addEventListener('mouseenter', () => { clearTimeout(hideTimer); ring.style.opacity = '1'; });
+      ring.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => { ring.style.opacity = '0'; }, 900); });
+      ring.addEventListener('focus', () => { ring.style.opacity = '1'; });
+      ring.addEventListener('click', () => this.scrollPane(ring.dataset.dir === 'up' ? 0 : 1));
+      paint(false);
+    }, 80);
+  }
   scrollPane(toEnd) {
     const el = document.getElementById('scroller');
     if (!el) return;
@@ -763,6 +809,7 @@ class Component extends DCLogic {
     const postBtnStyle = { fontFamily: "'Silkscreen',monospace", fontSize: 15, padding: '14px 30px', cursor: 'pointer', color: '#7A3B5C', background: '#FBB1D4', border: '3px solid #2B1B33', borderRadius: 0, display: 'inline-flex', alignItems: 'center', boxShadow: 'inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #E45A9E, 4px 4px 0 rgba(43,27,51,0.35)' };
 
     this.loadComments();
+    this.wireScrollRing();
     return {
       weeks, sel,
       comments: this.thread(this.state.comments),
