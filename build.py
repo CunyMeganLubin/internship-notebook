@@ -28,10 +28,17 @@ from xml.sax.saxutils import escape
 ROOT = pathlib.Path(__file__).parent
 FIRST_MONDAY = dt.date(2026, 8, 31)
 WEEK_COUNT = 16
+TARGET_HOURS = 15      # weekly requirement for the course
 
 SITE = "https://cunymeganlubin.github.io/internship-notebook/"
 FEED_TITLE = "Internship Notebook"
 FEED_DESC = "A journal and time log for a data center operations internship, fall 2026."
+
+
+def fmt_hours(h):
+    """2.5 -> 2:30, for notes that sit next to H:MM totals."""
+    total = int(round(h * 60))
+    return f"{total // 60}:{total % 60:02d}"
 
 
 def js(value):
@@ -174,11 +181,21 @@ def render_weeks(weeks):
                     "].map(([name,h2]) => ({ name, hours: fmt(h2), "
                     "w: (h2/" + str(max(h for _, h in w["projects"])) +
                     "*100).toFixed(1)+'%' }))") if w["projects"] else "[]"
+        # a week that reaches the target says so, the same way a short one does
+        met = w["hours"] >= TARGET_HOURS
+        over = w["hours"] - TARGET_HOURS
+        if "metNote" in w:
+            met_note = w["metNote"]
+        elif over > 0:
+            met_note = f"{fmt_hours(w['hours'])} logged \u2014 {fmt_hours(over)} over the 15:00 target"
+        else:
+            met_note = "15:00 target met"
         out.append(
             f"const week{idx} = {{ week: labels[{idx}], range: ranges[{idx}], "
             f"total: {js(w['total'])}, hasData: true, empty: false, "
-            f"shortfall: {js(w['shortfall']).lower()}, "
+            f"shortfall: {js(w['shortfall'] and not met).lower()}, "
             f"shortfallNote: {js(w['shortfallNote'])}, "
+            f"met: {js(met).lower()}, metNote: {js(met_note)}, "
             f"projects: {projects}, days: {js(w['days'])} }};")
     return "\n    ".join(out)
 

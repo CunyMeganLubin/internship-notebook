@@ -435,6 +435,14 @@
                   </div>
                 </sc-if>
 
+                <sc-if value="{{ sel.met }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;background:#E9F6EE;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #A9CFBA, 4px 4px 0 rgba(43,27,51,0.25);padding:12px 14px;text-align:center;">
+                    <img src="assets/sprites/accepted.png" alt="" style="width:24px;flex:0 0 auto;image-rendering:pixelated;">
+                    <span style="font-family:'Silkscreen',monospace;font-size:10px;line-height:1.7;color:#2E7D55;">{{ sel.metNote }}</span>
+                    <img src="assets/sprites/accepted.png" alt="" style="width:24px;flex:0 0 auto;image-rendering:pixelated;">
+                  </div>
+                </sc-if>
+
                 <sc-if value="{{ sel.empty }}" hint-placeholder-val="{{ false }}">
                   <div style="margin-top:24px;border:2px dashed #F4A9C9;border-radius:0;padding:24px 30px;text-align:center;color:#C9739E;font-family:'IBM Plex Mono',monospace;font-size:12px;"><img src="assets/sprites/sleepy-cat.png" alt="" style="width:130px;display:block;margin:0 auto 10px;image-rendering:pixelated;">nothing logged this week ~ ♥</div>
                 </sc-if>
