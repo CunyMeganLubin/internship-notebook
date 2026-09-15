@@ -112,7 +112,7 @@
           </div>
         </sc-if>
         <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
-        <div style="flex:1;overflow-y:auto;overflow-x:hidden;padding:30px clamp(14px,3.5vw,44px) 46px;min-width:0;position:relative;background-image:{{ patternBg }};background-size:800px 800px;background-repeat:repeat;image-rendering:pixelated;">
+        <div id="scroller" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:30px clamp(14px,3.5vw,44px) 46px;min-width:0;position:relative;background-image:{{ patternBg }};background-size:800px 800px;background-repeat:repeat;image-rendering:pixelated;">
 
           <header style="text-align:center;margin-bottom:32px;position:relative;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.25);padding:16px 18px 18px;max-width:640px;margin-left:auto;margin-right:auto;">
             
@@ -458,7 +458,12 @@
             <img src="assets/sprites/bongo-cat.gif" alt="" style="position: absolute; width: 138px; image-rendering: pixelated; margin-bottom: -74px; z-index: 20; pointer-events: none; left: 1131px; top: -54px"></div>
           </sc-if>
         </div>
-        </sc-if>      </div>
+        </sc-if>
+        <div style="position:absolute;right:16px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:7px;">
+          <button onClick="{{ scrollUp }}" title="back to top" aria-label="Scroll to top" style="{{ scrollBtnStyle }}">&#9650;</button>
+          <button onClick="{{ scrollDown }}" title="jump to bottom" aria-label="Scroll to bottom" style="{{ scrollBtnStyle }}">&#9660;</button>
+        </div>
+      </div>
 
       </div>
     </div>
@@ -539,6 +544,12 @@ class Component extends DCLogic {
         this.setState({ loadPct: pct });
       }
     }, 170);
+  }
+  scrollPane(toEnd) {
+    const el = document.getElementById('scroller');
+    if (!el) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ top: toEnd ? el.scrollHeight : 0, behavior: smooth ? 'smooth' : 'auto' });
   }
   componentWillUnmount() {
     clearInterval(this._loadTimer);
@@ -651,6 +662,10 @@ class Component extends DCLogic {
         animation:'offerglow 1.6s ease-in-out infinite', margin:'6px 0', position:'relative'
       } : {}) })) }));
 
+    const scrollBtnStyle = { width: 38, height: 38, cursor: 'pointer', fontSize: 13, lineHeight: 1,
+      color: '#7A3B5C', background: '#FBB1D4', border: '2.5px solid #2B1B33', borderRadius: 0,
+      boxShadow: 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.35)' };
+
     const postBtnStyle = { fontFamily: "'Silkscreen',monospace", fontSize: 15, padding: '14px 30px', cursor: 'pointer', color: '#7A3B5C', background: '#FBB1D4', border: '3px solid #2B1B33', borderRadius: 0, display: 'inline-flex', alignItems: 'center', boxShadow: 'inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #E45A9E, 4px 4px 0 rgba(43,27,51,0.35)' };
 
     this.loadComments();
@@ -667,6 +682,9 @@ class Component extends DCLogic {
       onName: (e) => this.setState({ draftName: e.target.value }),
       onText: (e) => this.setState({ draftText: e.target.value }),
       postBtnStyle,
+      scrollBtnStyle,
+      scrollUp: () => this.scrollPane(0),
+      scrollDown: () => this.scrollPane(1),
       commentStatus: this.state.commentStatus,
       postComment: () => {
         if (this.state.posting) return;
