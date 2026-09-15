@@ -139,26 +139,24 @@
                     <sc-for list="{{ post.sections }}" as="sec" hint-placeholder-count="3">
                       <section style="margin-top:14px;min-width:0;">
                         <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
-                        <sc-if value="{{ sec.hasBullets }}" hint-placeholder-val="{{ false }}">
-                          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;">
-                            <sc-for list="{{ sec.bullets }}" as="b" hint-placeholder-count="2">
-                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;">{{ b }}</li>
-                            </sc-for>
-                          </ul>
-                        </sc-if>
-                        <sc-for list="{{ sec.paras }}" as="p" hint-placeholder-count="1">
-                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ p }}</p>
+                        <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
+                          <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
+                            <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                          </sc-if>
+                          <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+                            <ul style="margin:0 0 9px;padding-left:20px;display:flex;flex-direction:column;gap:5px;">
+                              <sc-for list="{{ blk.items }}" as="b" hint-placeholder-count="2">
+                                <li style="font-size:17px;line-height:1.5;color:#5C4A55;">{{ b }}</li>
+                              </sc-for>
+                            </ul>
+                          </sc-if>
+                          <sc-if value="{{ blk.isShot }}" hint-placeholder-val="{{ false }}">
+                            <figure style="margin:0 0 12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
+                              <img src="{{ blk.src }}" alt="{{ blk.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
+                              <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:9px;">{{ blk.caption }}</figcaption>
+                            </figure>
+                          </sc-if>
                         </sc-for>
-                        <sc-if value="{{ sec.hasShots }}" hint-placeholder-val="{{ false }}">
-                          <div style="display:flex;flex-direction:column;gap:14px;margin:12px 0 4px;">
-                            <sc-for list="{{ sec.shots }}" as="shot" hint-placeholder-count="2">
-                              <figure style="margin:0;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
-                                <img src="{{ shot.src }}" alt="{{ shot.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
-                                <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:9px;">{{ shot.caption }}</figcaption>
-                              </figure>
-                            </sc-for>
-                          </div>
-                        </sc-if>
                         <sc-if value="{{ sec.diagram }}" hint-placeholder-val="{{ false }}">
                           <div style="margin-top:12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:16px 14px;">
                             <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2px solid #2B1B33;padding:4px 10px;margin:-16px -14px 14px;"><span style="display:inline-block;width:26px;height:25px;background:url('assets/sprites/lightbulb-sparkle.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-right:6px;"></span>homelab.dia<span style="display:inline-block;width:26px;height:25px;background:url('assets/sprites/lightbulb-sparkle.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-left:6px;"></span></div>

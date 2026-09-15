@@ -55,6 +55,22 @@ def read_post(path):
             raise SystemExit(f"{path.name}: front matter is missing '{required}'")
 
     sections, current = [], None
+
+    def add(kind, **kw):
+        """Blocks keep paragraphs, lists and images in the order they were written."""
+        blocks = current["blocks"]
+        if kind == "list" and blocks and blocks[-1]["isList"]:
+            blocks[-1]["items"].append(kw["item"])            # continue the run
+        elif kind == "list":
+            blocks.append({"isPara": False, "isList": True, "isShot": False,
+                           "items": [kw["item"]]})
+        elif kind == "para":
+            blocks.append({"isPara": True, "isList": False, "isShot": False,
+                           "text": kw["text"]})
+        else:
+            blocks.append({"isPara": False, "isList": False, "isShot": True,
+                           "src": kw["src"], "caption": kw["caption"]})
+
     for line in body.splitlines():
         line = line.rstrip()
         if line.startswith("## "):
@@ -63,8 +79,7 @@ def read_post(path):
             if m := re.search(r"\{([\w,\s]+)\}$", title):
                 flags = {f.strip() for f in m.group(1).split(",")}
                 title = title[:m.start()].strip()
-            current = {"title": title, "hasBullets": False,
-                       "bullets": [], "paras": []}
+            current = {"title": title, "blocks": []}
             for f in flags:
                 current[f] = True
             sections.append(current)
@@ -72,14 +87,11 @@ def read_post(path):
             m = re.match(r"!\[(.*?)\]\((.*?)\)", line)
             if not m:
                 raise SystemExit(f"{path.name}: malformed image line: {line}")
-            current.setdefault("shots", []).append(
-                {"src": m.group(2).strip(), "caption": m.group(1).strip()})
-            current["hasShots"] = True
+            add("shot", src=m.group(2).strip(), caption=m.group(1).strip())
         elif line.startswith("- ") and current:
-            current["bullets"].append(line[2:].strip())
-            current["hasBullets"] = True
+            add("list", item=line[2:].strip())
         elif line.strip() and current:
-            current["paras"].append(line.strip())
+            add("para", text=line.strip())
 
     if not sections:
         raise SystemExit(f"{path.name}: no '## Section' headings found")
