@@ -239,7 +239,7 @@
                     <input type="text" placeholder="your name" value="{{ draftName }}" onInput="{{ onName }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C4A55;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #E4C9D6;padding:7px 9px;margin-bottom:8px;">
                     <textarea rows="3" placeholder="say something nice..." value="{{ draftText }}" onInput="{{ onText }}" style="width:100%;box-sizing:border-box;font-family:'Nunito',sans-serif;font-size:15px;color:#5C4A55;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #E4C9D6;padding:8px 9px;resize:vertical;"></textarea>
                     <div style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
-                      <button onClick="{{ postComment }}" style="{{ postBtnStyle }}">post it ♥</button>
+                      <button onClick="{{ postComment }}" style="{{ postBtnStyle }}"><span style="display:inline-block;width:18px;height:23px;background:url('assets/sprites/mailbox.gif') no-repeat center / contain;image-rendering:pixelated;vertical-align:-5px;margin-right:7px;"></span>post it</button>
                       <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9739E;">{{ commentStatus }}</span>
                     </div>
                   </div>
@@ -465,8 +465,7 @@ class Component extends DCLogic {
     return (rows || []).map(r => ({
       name: r.name || 'anonymous',
       when: this.stamp(r.created_at),
-      text: r.text,
-      avatar: "url('assets/ui/pixel-heart.png')"
+      text: r.text
     }));
   }
   loadComments() {
@@ -703,7 +702,9 @@ class Component extends DCLogic {
     this.loadComments();
     return {
       weeks, sel,
-      comments: this.state.comments,
+      comments: this.state.comments.map((c, i) => Object.assign({}, c, {
+        avatar: "url('assets/sprites/" + (i % 2 === 0 ? 'moon-cat.png' : 'star-compact.png') + "')"
+      })),
       commentCount: this.state.comments.length,
       noComments: this.state.comments.length === 0,
       commentPlural: this.state.comments.length === 1 ? '' : 's',
@@ -724,7 +725,7 @@ class Component extends DCLogic {
           .then(({ error }) => {
             if (error) { this.setState({ posting: false, commentStatus: 'could not post, try again' }); return; }
             this.setState({
-              comments: [{ name, when: this.stamp(), text, avatar: "url('assets/ui/pixel-heart.png')" },
+              comments: [{ name, when: this.stamp(), text },
                          ...this.state.comments],
               draftName: '', draftText: '', posting: false, commentStatus: ''
             });
