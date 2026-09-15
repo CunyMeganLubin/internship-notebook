@@ -197,11 +197,18 @@ def build_feed(posts):
         body = []
         for sec in p["sections"]:
             body.append(f"<h3>{escape(sec['title'])}</h3>")
-            for para in sec.get("paras", []):
-                body.append(f"<p>{escape(para)}</p>")
-            if sec.get("bullets"):
-                body.append("<ul>" + "".join(f"<li>{escape(b)}</li>"
-                                             for b in sec["bullets"]) + "</ul>")
+            for blk in sec.get("blocks", []):
+                if blk["isPara"]:
+                    body.append(f"<p>{escape(blk['text'])}</p>")
+                elif blk["isList"]:
+                    body.append("<ul>" + "".join(f"<li>{escape(i)}</li>"
+                                                 for i in blk["items"]) + "</ul>")
+                elif blk["isCode"]:
+                    body.append(f"<pre><code>{escape(blk['code'])}</code></pre>")
+                elif blk["isShot"]:
+                    src = SITE + blk["src"]
+                    body.append(f'<p><img src="{escape(src)}" alt="{escape(blk["caption"])}">'
+                                f'<br><em>{escape(blk["caption"])}</em></p>')
         link = SITE + "#" + p["anchor"]
         items.append(f"""    <item>
       <title>{escape(p['week'])} — {escape(p['sections'][0]['title'])}</title>
