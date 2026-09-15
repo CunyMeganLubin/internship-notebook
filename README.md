@@ -9,7 +9,10 @@ September 28, 2026.
 
 ## Run it locally
 
-Double-click `index.html`. It opens in the browser and works as-is.
+Run `python build.py`, then double-click `index.html`.
+
+Without Python installed you can skip the build and push instead — the GitHub
+Action builds it for you — but then you cannot preview before publishing.
 
 If it ever shows template placeholders like `{{ post.week }}`, the runtime did not
 load — serve the folder over http instead:
@@ -21,7 +24,13 @@ python -m http.server 8000     # then visit http://localhost:8000
 ## Structure
 
 ```
-index.html            the site — markup and content in one readable file
+content/              all content, one flat folder
+  YYYY-MM-DD.md       a journal entry for that date
+  YYYY-MM-DD.json     a week of hours, named for that week's Monday
+  assignments.json    the assignments tracker
+template.html         the page itself: layout, styling, logic
+build.py              renders template.html + content/ into index.html
+index.html            GENERATED — do not edit, it gets overwritten
 support.js            the runtime that renders it
 assets/
   cursors/            custom arrow and hand cursors
@@ -46,18 +55,70 @@ publishable key sit near the top of `index.html`; both are meant to be public.
 
 ## Editing content
 
-All content lives in `index.html`, in the logic class at the bottom:
+**Never edit `index.html`.** It is generated and will be overwritten. Edit the
+files in `content/`, then run `python build.py` — or just push, and the site
+rebuilds itself.
 
-| What | Where |
-|---|---|
-| Journal entries | `posts: [...]` — `week`, `anchor`, `range`, `hours`, `sections` |
-| All-entries index | `buildMonths()` |
-| Time log | `hoursByWeek`, and the `week0` / `week1` objects |
-| Assignments | `assignments: [...]` |
-| Weekly target | `weekTarget`, default 15 |
+### A journal entry
 
-Each entry's `sections` take a heading plus paragraphs or bullets. The `anchor`
-values are the in-page link targets used by the all-entries list.
+`content/2026-09-14.md`, named for the date:
+
+```markdown
+---
+week: September 14
+anchor: september-14
+range: monday · week of september 14, 2026
+hours: 5:00
+---
+
+## Heading for the first section
+
+A paragraph. Write it on one line; blank lines separate paragraphs.
+
+- a bullet
+- another bullet
+
+## A second section
+
+Sections stack, each becoming a block in the entry.
+```
+
+`anchor` is the permalink, so the entry can be linked as `.../#september-14`.
+Add `{diagram}` after a heading to flag it for special rendering.
+
+The all-entries index and the month grouping are generated from these files —
+nothing to update by hand.
+
+### A week of hours
+
+`content/2026-09-14.json`, named for that week's **Monday**. Same date as a
+markdown entry is fine — the extension tells them apart:
+
+```json
+{
+  "hours": 5,
+  "total": "5:00",
+  "shortfall": true,
+  "shortfallNote": "Week in progress — 10:00 to go to reach the 15:00 target.",
+  "projects": [["Coursework", 5]],
+  "days": [
+    { "name": "Monday", "date": "Sep 14", "total": "5:00", "entries": [
+      { "dur": "2:00", "project": "4900 Assignment", "task": "Built the comments section",
+        "tags": ["Coursework"], "notes": "What I actually did." }
+    ]}
+  ]
+}
+```
+
+Add `"special": true` to an entry to give it the celebration styling.
+
+### Assignments
+
+`content/assignments.json` — a list of `title`, `due`, `status`, `note`.
+
+### Everything else
+
+Layout, colours, sprites and the weekly target all live in `template.html`.
 
 ## Linking
 
@@ -95,8 +156,9 @@ further work.
 
 ## Adding a week
 
-1. Add the entries and hours in `index.html`.
-2. Commit and push. The site redeploys itself.
+1. Write the entries as markdown in `content/`.
+2. Add or update that week's `.json` file in `content/`.
+3. Commit and push. The site rebuilds and redeploys itself.
 
 ```sh
 git add .
