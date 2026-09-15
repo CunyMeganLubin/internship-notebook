@@ -237,15 +237,51 @@
                   </sc-if>
                   <div style="display:flex;flex-direction:column;gap:14px;">
                     <sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
-                      <div style="display:flex;gap:12px;align-items:flex-start;border-bottom:1.5px dotted #F4D3E3;padding-bottom:12px;">
-                        <span style="flex:0 0 34px;width:34px;height:34px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
-                        <div style="flex:1 1 auto;min-width:0;">
-                          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                            <span style="font-family:'Silkscreen',monospace;font-size:14px;color:#E7418F;">{{ c.name }}</span>
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#C9A9B9;">{{ c.when }}</span>
+                      <div style="border-bottom:1.5px dotted #F4D3E3;padding-bottom:12px;">
+                        <div style="display:flex;gap:12px;align-items:flex-start;">
+                          <span style="flex:0 0 34px;width:34px;height:34px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
+                          <div style="flex:1 1 auto;min-width:0;">
+                            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:14px;color:#E7418F;">{{ c.name }}</span>
+                              <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#C9A9B9;">{{ c.when }}</span>
+                            </div>
+                            <p style="font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.6;color:#5C4A55;margin:7px 0 0;">{{ c.text }}</p>
+                            <sc-if value="{{ c.notReplying }}" hint-placeholder-val="{{ true }}">
+                              <button onClick="{{ c.startReply }}" style="{{ replyBtnStyle }}">reply</button>
+                            </sc-if>
                           </div>
-                          <p style="font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.6;color:#5C4A55;margin:7px 0 0;">{{ c.text }}</p>
                         </div>
+
+                        <sc-if value="{{ c.hasReplies }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:12px 0 0 30px;border-left:3px solid #F4B4D4;padding-left:16px;display:flex;flex-direction:column;gap:12px;">
+                            <sc-for list="{{ c.replies }}" as="r" hint-placeholder-count="1">
+                              <div style="display:flex;gap:10px;align-items:flex-start;">
+                                <span style="flex:0 0 26px;width:26px;height:26px;background-image:{{ r.avatar }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;"></span>
+                                <div style="flex:1 1 auto;min-width:0;">
+                                  <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#B4487E;">{{ r.name }}</span>
+                                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9A9B9;">{{ r.when }}</span>
+                                  </div>
+                                  <p style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;line-height:1.6;color:#5C4A55;margin:5px 0 0;">{{ r.text }}</p>
+                                </div>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+
+                        <sc-if value="{{ c.isReplying }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:12px 0 0 30px;border-left:3px solid #F4B4D4;padding-left:16px;">
+                            <div style="background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF;padding:12px 14px;">
+                              <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#9B7BD8;margin-bottom:9px;">replying to {{ c.name }}</div>
+                              <input type="text" placeholder="your name" value="{{ replyName }}" onInput="{{ onReplyName }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#5C4A55;background:#FFFFFF;border:2px solid #2B1B33;padding:9px 11px;margin-bottom:9px;">
+                              <textarea rows="3" placeholder="say something back..." value="{{ replyText }}" onInput="{{ onReplyText }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.6;color:#5C4A55;background:#FFFFFF;border:2px solid #2B1B33;padding:10px 11px;resize:vertical;"></textarea>
+                              <div style="display:flex;gap:9px;margin-top:10px;">
+                                <button onClick="{{ sendReply }}" style="{{ replyBtnStyle }}">post reply</button>
+                                <button onClick="{{ cancelReply }}" style="{{ replyBtnStyle }}">cancel</button>
+                              </div>
+                            </div>
+                          </div>
+                        </sc-if>
                       </div>
                     </sc-for>
                   </div>
@@ -474,7 +510,8 @@
 class Component extends DCLogic {
   state = { view: 'index', sel: 0, loading: false, loadPct: 0, loadingLabel: '', loadingView: '',
     draftName: '', draftText: '',
-    comments: [], commentStatus: '', posting: false, loadedComments: false };
+    comments: [], commentStatus: '', posting: false, loadedComments: false,
+    replyTo: null, replyName: '', replyText: '' };
 
   /* ---- comments, stored in Supabase ---- */
   stamp(iso) {
@@ -484,17 +521,44 @@ class Component extends DCLogic {
   }
   shape(rows) {
     return (rows || []).map(r => ({
+      id: r.id,
+      parentId: r.parent_id || null,
       name: r.name || 'anonymous',
       when: this.stamp(r.created_at),
       text: r.text
     }));
+  }
+  /* Top-level comments newest first, each with its replies oldest first
+     underneath, so a conversation reads downward the way it happened. */
+  thread(list) {
+    const tops = list.filter(c => !c.parentId);
+    const kids = list.filter(c => c.parentId);
+    return tops.map((c, i) => Object.assign({}, c, {
+      avatar: this.avatarFor(i),
+      isReplying: this.state.replyTo === c.id,
+      notReplying: this.state.replyTo !== c.id,
+      startReply: () => this.setState({ replyTo: c.id, replyName: '', replyText: '' }),
+      replies: kids.filter(k => k.parentId === c.id)
+                   .sort((a, b) => a.id - b.id)
+                   .map((k, j) => Object.assign({}, k, { avatar: this.avatarFor(i + j + 1) })),
+      hasReplies: kids.some(k => k.parentId === c.id)
+    }));
+  }
+  avatarFor(i) {
+    return "url('assets/sprites/" + (i % 2 === 0 ? 'moon-cat.png' : 'star-compact.png') + "')";
+  }
+  sendComment(text, name, parentId) {
+    return window.sb.from('comments')
+      .insert({ name, text, parent_id: parentId })
+      .select('id,name,text,created_at,parent_id')
+      .single();
   }
   loadComments() {
     if (this.state.loadedComments) return;
     this.setState({ loadedComments: true });
     if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
     window.sb.from('comments').select('name,text,created_at')
-      .order('created_at', { ascending: false }).limit(200)
+      .order('created_at', { ascending: false }).limit(400)
       .then(({ data, error }) => {
         if (error) { this.setState({ commentStatus: 'could not load comments' }); return; }
         this.setState({ comments: this.shape(data), commentStatus: '' });
@@ -671,12 +735,11 @@ class Component extends DCLogic {
     this.loadComments();
     return {
       weeks, sel,
-      comments: this.state.comments.map((c, i) => Object.assign({}, c, {
-        avatar: "url('assets/sprites/" + (i % 2 === 0 ? 'moon-cat.png' : 'star-compact.png') + "')"
-      })),
+      comments: this.thread(this.state.comments),
       commentCount: this.state.comments.length,
       noComments: this.state.comments.length === 0,
       commentPlural: this.state.comments.length === 1 ? '' : 's',
+      anyReplying: this.state.replyTo !== null,
       draftName: this.state.draftName,
       draftText: this.state.draftText,
       onName: (e) => this.setState({ draftName: e.target.value }),
@@ -693,17 +756,42 @@ class Component extends DCLogic {
         if (!text) return;
         if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
         this.setState({ posting: true, commentStatus: 'posting...' });
-        window.sb.from('comments').insert({ name, text })
-          .then(({ error }) => {
+        this.sendComment(text, name, null)
+          .then(({ data, error }) => {
             if (error) { this.setState({ posting: false, commentStatus: 'could not post, try again' }); return; }
             this.setState({
-              comments: [{ name, when: this.stamp(), text },
-                         ...this.state.comments],
+              comments: [...this.shape([data]), ...this.state.comments],
               draftName: '', draftText: '', posting: false, commentStatus: ''
             });
           })
           .catch(() => this.setState({ posting: false, commentStatus: 'could not post, try again' }));
       },
+      replyName: this.state.replyName,
+      replyText: this.state.replyText,
+      onReplyName: (e) => this.setState({ replyName: e.target.value }),
+      onReplyText: (e) => this.setState({ replyText: e.target.value }),
+      cancelReply: () => this.setState({ replyTo: null, replyName: '', replyText: '' }),
+      sendReply: () => {
+        if (this.state.posting) return;
+        const parentId = this.state.replyTo;
+        const name = this.state.replyName.trim().slice(0, 40) || 'anonymous';
+        const text = this.state.replyText.trim().slice(0, 1000);
+        if (!text || parentId == null) return;
+        if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+        this.setState({ posting: true, commentStatus: 'posting...' });
+        this.sendComment(text, name, parentId)
+          .then(({ data, error }) => {
+            if (error) { this.setState({ posting: false, commentStatus: 'could not reply, try again' }); return; }
+            this.setState({
+              comments: [...this.state.comments, ...this.shape([data])],
+              replyTo: null, replyName: '', replyText: '', posting: false, commentStatus: ''
+            });
+          })
+          .catch(() => this.setState({ posting: false, commentStatus: 'could not reply, try again' }));
+      },
+      replyBtnStyle: { fontFamily: "'Silkscreen',monospace", fontSize: 9, padding: '5px 11px',
+        cursor: 'pointer', color: '#7A3B5C', background: '#FFE3F0', border: '2px solid #2B1B33',
+        borderRadius: 0, boxShadow: '2px 2px 0 rgba(43,27,51,0.3)' },
       targetPos: (target/scaleH*100).toFixed(1) + '%',
       isJournal: this.state.view === 'journal',
       isLog: this.state.view === 'log',
