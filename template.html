@@ -152,8 +152,8 @@
                         <sc-if value="{{ sec.hasShots }}" hint-placeholder-val="{{ false }}">
                           <div style="display:flex;flex-direction:column;gap:14px;margin:12px 0 4px;">
                             <sc-for list="{{ sec.shots }}" as="shot" hint-placeholder-count="2">
-                              <figure style="margin:0;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:14px 12px 12px;">
-                                <img src="{{ shot.src }}" alt="{{ shot.caption }}" style="display:block;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
+                              <figure style="margin:0;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
+                                <img src="{{ shot.src }}" alt="{{ shot.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
                                 <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:9px;">{{ shot.caption }}</figcaption>
                               </figure>
                             </sc-for>
