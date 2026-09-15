@@ -10,6 +10,7 @@ Everything lives in content/, told apart by extension:
 
   content/YYYY-MM-DD.md     a journal entry for that date
                             headings may carry flags: "## Title {diagram}"
+                            screenshots: "![caption](assets/screenshots/x.png)"
   content/YYYY-MM-DD.json   a week of hours, named for that week's MONDAY
   content/assignments.json  the assignments tracker
   template.html             the page itself: layout, styling, logic
@@ -67,6 +68,13 @@ def read_post(path):
             for f in flags:
                 current[f] = True
             sections.append(current)
+        elif line.startswith("![") and current:
+            m = re.match(r"!\[(.*?)\]\((.*?)\)", line)
+            if not m:
+                raise SystemExit(f"{path.name}: malformed image line: {line}")
+            current.setdefault("shots", []).append(
+                {"src": m.group(2).strip(), "caption": m.group(1).strip()})
+            current["hasShots"] = True
         elif line.startswith("- ") and current:
             current["bullets"].append(line[2:].strip())
             current["hasBullets"] = True
