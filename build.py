@@ -262,21 +262,21 @@ def main():
     for a in assignments:
         st = a.get("status", "").lower()
         superseded = "supersed" in st or "withdraw" in st or "cancel" in st
+        icon = None
         if superseded:
             ink, bg = "#B4487E", "#F6E3EE"          # struck through, its own colour
-            icon, iw, ih = "clipboard.png", 21, 28
         elif "submit" in st or "done" in st or "complete" in st:
             ink, bg = "#2E7D54", "#C9F2DC"          # green
             icon, iw, ih = "check-fat.png", 26, 15
         elif "not started" in st:
             ink, bg = "#6E6577", "#E6E1EA"          # grey
-            icon, iw, ih = "clipboard.png", 21, 28
         else:
             ink, bg = "#96601C", "#FBE8C2"          # amber, anything in flight
             icon, iw, ih = "pencil.png", 28, 28
         a["statusInk"], a["statusBg"] = ink, bg
-        a["icon"] = f"url('assets/sprites/{icon}')"
-        a["iconW"], a["iconH"] = iw, ih
+        a["hasIcon"] = icon is not None
+        a["icon"] = f"url('assets/sprites/{icon}')" if icon else "none"
+        a["iconW"], a["iconH"] = (iw, ih) if icon else (0, 0)
         a["isSuperseded"] = superseded
         a["notSuperseded"] = not superseded
 
