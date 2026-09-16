@@ -54,6 +54,15 @@ have asked for credit and have restricted commercial use.
 
 ---
 
+### `assets/sprites/music-note.png`
+
+- **Title:** Pixel music notes with sparkles, used as the sound toggle icon
+- **Artist:** unknown
+- **Source:** **Not recorded.** Looks like a Flaticon-style pixel icon; snapped
+  from a 512×512 download to its native 17×17 grid.
+- **Licence:** Unknown. If it is Flaticon Free, a visible attribution is required.
+- **Status:** In use (nav sound tab).
+
 ## Known source, licence recorded
 
 ### `assets/sprites/hourglass.gif`
