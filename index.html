@@ -49,12 +49,11 @@
   button:active, a:active{transform:translate(2px,2px);filter:brightness(0.92);box-shadow:none !important;}
   @keyframes clickburst{0%{transform:scale(0.4);opacity:1;}100%{transform:scale(1.5);opacity:0;}}
   @keyframes strikeout{0%{width:0;}100%{width:100%;}}
-  .struck{position:relative;display:inline-block;color:#8A3E68;}
+  .struck{position:relative;display:inline-block;}
   /* a blocky bar drawn in 4px steps, so it ticks across like pixel art */
-  .struck::after{content:"";position:absolute;left:0;top:46%;height:4px;
-    background:repeating-linear-gradient(90deg,#E7418F 0 4px,#B4487E 4px 8px);
-    outline:1px solid #2B1B33;
-    animation:strikeout 0.8s steps(12,end) 0.4s both;}
+  .struck::after{content:"";position:absolute;left:0;top:52%;height:2px;
+    background:repeating-linear-gradient(90deg,#B4487E 0 3px,transparent 3px 5px);
+    animation:strikeout 2.6s steps(20,end) 0.6s both;}
   @media (prefers-reduced-motion: reduce){ .struck::after{animation:none;width:100%;} }
   ::-webkit-scrollbar{width:20px;height:20px;}
   ::-webkit-scrollbar-track{background:#FFE3F0;background-image:repeating-conic-gradient(#FFD9EA 0% 25%, #FFE3F0 0% 50%);background-size:4px 4px;border-left:2px solid #2B1B33;}
@@ -86,6 +85,7 @@
             <button onClick="{{ showLog }}" style="{{ logTabStyle }}">time log</button>
             <button onClick="{{ showAssignments }}" style="{{ assignmentsTabStyle }}">assignments</button>
             <button onClick="{{ showWork }}" style="{{ workTabStyle }}">work</button>
+            <button id="soundtoggle" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="{{ soundTabStyle }}">&#9834; on</button>
           </span>
         </nav>
 
@@ -521,7 +521,7 @@
             <img src="assets/sprites/bongo-cat.gif" alt="" style="position: absolute; width: 138px; image-rendering: pixelated; margin-bottom: -74px; z-index: 20; pointer-events: none; left: 1131px; top: -54px"></div>
           </sc-if>
         
-            <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;pointer-events:none;margin-top:18px;height:0;">
+            <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;align-items:center;gap:9px;pointer-events:none;margin-top:18px;height:0;">
               <button id="scrollring" aria-label="Scroll" title="Scroll to top"
                 style="pointer-events:auto;opacity:0;transition:opacity .22s ease;transform:translateY(-52px);width:46px;height:46px;padding:0;cursor:pointer;background:none;border:0;display:block;">
                 <svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true" shape-rendering="crispEdges">
@@ -671,7 +671,73 @@ class Component extends DCLogic {
   }
   /* The ring shows how far down the pane you are. It appears while you scroll
      and fades out once you stop, so it is not sitting on the page permanently. */
+  /* ---- sound: square-wave blips, synthesised, no audio files ----
+     The context can only start after a real click, so it is created lazily.
+     Muted state is remembered per visitor. */
+  audio() {
+    if (this._ac === undefined) {
+      try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { this._ac = null; }
+    }
+    if (this._ac && this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  muted() {
+    if (this._muted === undefined) {
+      try { this._muted = localStorage.getItem('nb-muted') === '1'; }
+      catch (e) { this._muted = false; }
+    }
+    return this._muted;
+  }
+  setMuted(v) {
+    this._muted = v;
+    try { localStorage.setItem('nb-muted', v ? '1' : '0'); } catch (e) {}
+    const b = document.getElementById('soundtoggle');
+    if (b) b.textContent = v ? '\u266A off' : '\u266A on';
+  }
+  /* one short square-wave tone */
+  tone(from, to, ms, vol, delay) {
+    const ac = this.audio();
+    if (!ac || this.muted()) return;
+    const t0 = ac.currentTime + (delay || 0);
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(from, t0);
+    osc.frequency.linearRampToValueAtTime(to, t0 + ms / 1000);
+    // a quick attack and decay keeps it clicky rather than beepy
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t0);
+    osc.stop(t0 + ms / 1000 + 0.02);
+  }
+  sfx(kind) {
+    if (kind === 'clunk')      this.tone(190, 95, 90, 0.07);           // heavy button
+    else if (kind === 'blip')  this.tone(540, 800, 55, 0.05);          // tab / nav
+    else if (kind === 'tick')  this.tone(880, 880, 28, 0.035);         // small control
+    else if (kind === 'post') { this.tone(440, 460, 70, 0.06);
+                                this.tone(660, 700, 110, 0.06, 0.07); } // two-note confirm
+    else if (kind === 'thunk') this.tone(150, 70, 120, 0.06);          // heavy / negative
+  }
+  wireSound() {
+    if (this._soundWired) return;
+    this._soundWired = true;
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('button, a, [role="tab"]');
+      if (!el || el.id === 'soundtoggle') return;
+      const label = (el.textContent || '').toLowerCase();
+      if (el.id === 'scrollring')            this.sfx('tick');
+      else if (/post it|post reply/.test(label)) this.sfx('post');
+      else if (/cancel/.test(label))         this.sfx('thunk');
+      else if (/reply/.test(label))          this.sfx('blip');
+      else if (el.tagName === 'BUTTON')      this.sfx('clunk');
+      else                                   this.sfx('blip');
+    }, true);
+  }
   wireScrollRing() {
+    this.wireSound();
     setTimeout(() => {
       const pane = document.getElementById('scroller');
       const ring = document.getElementById('scrollring');
@@ -705,6 +771,8 @@ class Component extends DCLogic {
       ring.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => { ring.style.opacity = '0'; }, 900); });
       ring.addEventListener('focus', () => { ring.style.opacity = '1'; });
       ring.addEventListener('click', () => this.scrollPane(ring.dataset.dir === 'up' ? 0 : 1));
+
+      this.setMuted(this.muted());                   // paint the saved state
       paint(false);
     }, 80);
   }
@@ -921,6 +989,13 @@ class Component extends DCLogic {
       loadingIsOther: !['assignments','journal','work','index'].includes(this.state.loadingView),
       journalTabStyle: this.state.view === 'journal' ? tabOn : tabOff,
       logTabStyle: this.state.view === 'log' ? tabOn : tabOff,
+      soundTabStyle: this.muted() ? tabOff : tabOn,
+      toggleSound: () => {
+        const next = !this.muted();
+        this.setMuted(next);
+        if (!next) this.sfx('blip');
+        this.setState({ soundTick: (this.state.soundTick || 0) + 1 });
+      },
       indexTabStyle: this.state.view === 'index' ? tabOn : tabOff,
       assignmentsTabStyle: this.state.view === 'assignments' ? tabOn : tabOff,
       workTabStyle: this.state.view === 'work' ? tabOn : tabOff,
