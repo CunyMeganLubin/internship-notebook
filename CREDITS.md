@@ -98,6 +98,30 @@ have asked for credit and have restricted commercial use.
 - **Licence:** None needed — original work, use it however you like.
 - **Status:** Free and clear.
 
+### `assets/sprites/check.png`, `check-box.png`, `check-fat.png`
+
+- **Title:** Pixel check marks, three weights
+- **Artist:** drawn for this project
+- **Licence:** None needed — original work.
+- **Status:** `check.png` is in use beside the submitted status.
+
+### `assets/sprites/pencil.png`, `truck.png`, `clipboard.png`
+
+- **Title:** Pixel pencil, delivery truck, clipboard with notes
+- **Artist:** unknown; the clipboard came from a Vecteezy download
+  (`vecteezy_clipboard-with-document-notes-illustration_72639250`)
+- **Licence:** Vecteezy free downloads require attribution — confirm which licence
+  applied to that file. The pencil and truck are untraced.
+- **Status:** In use as assignment status icons.
+
+### `assets/sprites/accepted.png`
+
+- **Title:** Pixel clipboard with a tick
+- **Artist:** unknown
+- **Source:** **Not recorded.**
+- **Licence:** Unknown.
+- **Status:** In use on the time log when a week reaches its target.
+
 ### `assets/sprites/envelope-heart.png`
 
 - **Title:** Pixel envelope with a heart

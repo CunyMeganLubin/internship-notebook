@@ -261,15 +261,24 @@ def main():
     # done / in progress / not started, so the list is scannable at a glance
     for a in assignments:
         st = a.get("status", "").lower()
-        if "submit" in st or "done" in st or "complete" in st:
+        superseded = "supersed" in st or "withdraw" in st or "cancel" in st
+        if superseded:
+            ink, bg = "#B4487E", "#F6E3EE"          # struck through, its own colour
+            icon, iw, ih = "clipboard.png", 21, 28
+        elif "submit" in st or "done" in st or "complete" in st:
             ink, bg = "#2E7D54", "#C9F2DC"          # green
+            icon, iw, ih = "check-fat.png", 26, 15
         elif "not started" in st:
             ink, bg = "#6E6577", "#E6E1EA"          # grey
-        elif "supersed" in st or "withdraw" in st or "cancel" in st:
-            ink, bg = "#8A7A93", "#EFE7F3"          # faded
+            icon, iw, ih = "clipboard.png", 21, 28
         else:
             ink, bg = "#96601C", "#FBE8C2"          # amber, anything in flight
+            icon, iw, ih = "pencil.png", 28, 28
         a["statusInk"], a["statusBg"] = ink, bg
+        a["icon"] = f"url('assets/sprites/{icon}')"
+        a["iconW"], a["iconH"] = iw, ih
+        a["isSuperseded"] = superseded
+        a["notSuperseded"] = not superseded
 
     page = template
     page = page.replace("/*__POSTS__*/", js([p for _, p in posts]))
