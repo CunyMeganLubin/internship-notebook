@@ -7,9 +7,27 @@
  },
  {
   "title": "Project proposal",
-  "due": "due Sep 18",
-  "status": "ready, on hold",
-  "note": "Homelab build proposal, kept as the fallback in case employment replaces the project track."
+  "due": "was due Sep 18",
+  "status": "superseded",
+  "note": "The homelab build was the fallback if employment did not come through. It did, so the project track was replaced by this notebook and the Bloomberg placement."
+ },
+ {
+  "title": "Project report — first draft",
+  "due": "submitted Sep 11",
+  "status": "submitted, gaps marked",
+  "note": "11 slides: stakeholders, abstract, tooling, three technical sketches, scenarios, outcomes, schedule. Manager name, supervisor email and assigned site are marked FILL IN until onboarding."
+ },
+ {
+  "title": "Project report — full draft",
+  "due": "15-20 slides, date TBC",
+  "status": "not started",
+  "note": "Expands the first draft once onsite. Needs the site assignment filled in, real scenarios in place of representative ones, and the log-parse script underway."
+ },
+ {
+  "title": "Project report — final draft",
+  "due": "30-35 slides, date TBC",
+  "status": "not started",
+  "note": "Final version with measured outcomes: actual durations against the estimates, the system architecture diagram, and the completed scripting work."
  },
  {
   "title": "Midterm reflection",

@@ -258,6 +258,18 @@ def main():
     posts = collect_posts()
     weeks, hours = collect_weeks()
     assignments = json.loads((ROOT / "content" / "assignments.json").read_text(encoding="utf-8"))
+    # done / in progress / not started, so the list is scannable at a glance
+    for a in assignments:
+        st = a.get("status", "").lower()
+        if "submit" in st or "done" in st or "complete" in st:
+            ink, bg = "#2E7D54", "#C9F2DC"          # green
+        elif "not started" in st:
+            ink, bg = "#6E6577", "#E6E1EA"          # grey
+        elif "supersed" in st or "withdraw" in st or "cancel" in st:
+            ink, bg = "#8A7A93", "#EFE7F3"          # faded
+        else:
+            ink, bg = "#96601C", "#FBE8C2"          # amber, anything in flight
+        a["statusInk"], a["statusBg"] = ink, bg
 
     page = template
     page = page.replace("/*__POSTS__*/", js([p for _, p in posts]))
