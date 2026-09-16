@@ -122,13 +122,6 @@
         <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
         <div id="scroller" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:30px clamp(14px,3.5vw,44px) 46px;min-width:0;position:relative;background-image:{{ patternBg }};background-size:800px 800px;background-repeat:repeat;image-rendering:pixelated;">
 
-          <div style="position:sticky;top:0;z-index:45;display:flex;justify-content:flex-end;height:0;pointer-events:none;">
-            <button id="soundtoggle" aria-label="Toggle sound"
-              style="pointer-events:auto;font-family:'Silkscreen',monospace;font-size:9px;
-                     padding:7px 10px;cursor:pointer;color:#7A3B5C;background:#FFE3F0;border:2.5px solid #2B1B33;
-                     border-radius:0;box-shadow:2px 2px 0 rgba(43,27,51,0.35);">&#9834; on</button>
-          </div>
-
           <header style="text-align:center;margin-bottom:32px;position:relative;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.25);padding:16px 18px 18px;max-width:640px;margin-left:auto;margin-right:auto;">
             
             <h1 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(18px,3.2vw,30px);color:#E7418F;margin:0 0 8px;text-shadow:3px 3px 0 #C9B6F2;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;position:relative;z-index:21;"><span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-left.png') no-repeat center / contain;image-rendering:pixelated;"></span>{{ pageTitle }}<span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-right.png') no-repeat center / contain;image-rendering:pixelated;"></span></h1><sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9B7BD8;position:relative;">Fall 2026</div></sc-if><sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><img src="assets/sprites/usagi-shades.png" alt="" style="position: absolute; left: 0px; top: -1px; height: 81px; width: 113px; image-rendering: pixelated; z-index: 20; pointer-events: none"><img src="assets/sprites/usagi-shades.png" alt="" style="position: absolute; top: 0px; height: 80px; width: 108px; image-rendering: pixelated; z-index: 20; pointer-events: none; transform: scaleX(-1); left: 568px"></sc-if>
@@ -529,6 +522,10 @@
           </sc-if>
         
             <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;align-items:center;gap:9px;pointer-events:none;margin-top:18px;height:0;">
+              <button id="soundtoggle" aria-label="Toggle sound"
+                style="pointer-events:auto;transform:translateY(-52px);font-family:'Silkscreen',monospace;font-size:9px;
+                       padding:7px 10px;cursor:pointer;color:#7A3B5C;background:#FFE3F0;border:2.5px solid #2B1B33;
+                       border-radius:0;box-shadow:2px 2px 0 rgba(43,27,51,0.35);">&#9834; on</button>
               <button id="scrollring" aria-label="Scroll" title="Scroll to top"
                 style="pointer-events:auto;opacity:0;transition:opacity .22s ease;transform:translateY(-52px);width:46px;height:46px;padding:0;cursor:pointer;background:none;border:0;display:block;">
                 <svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true" shape-rendering="crispEdges">
