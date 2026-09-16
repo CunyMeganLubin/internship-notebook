@@ -1,12 +1,16 @@
 {
- "hours": 5,
- "total": "5:00",
+ "hours": 7.5,
+ "total": "7:30",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 10:00 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 7:30 to go to reach the 15:00 target.",
  "projects": [
   [
    "Coursework",
-   5
+   5.5
+  ],
+  [
+   "Interview",
+   2
   ]
  ],
  "days": [
@@ -32,6 +36,31 @@
       "Coursework"
      ],
      "notes": "Website design work: sourced and prepared icons for the comments section, tidied up the overall look, and mapped out future plans for the site."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Sep 15",
+   "total": "2:30",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "Uncommon Goods",
+     "task": "Third round interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Met the CTO, the Director of Infrastructure and several other members of the team."
+    },
+    {
+     "dur": "0:30",
+     "project": "4900 Assignment",
+     "task": "Journal and time log upkeep",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote up the day's entry and updated the time log on the website."
     }
    ]
   }
