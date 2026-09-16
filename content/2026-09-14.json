@@ -1,8 +1,8 @@
 {
- "hours": 7.5,
- "total": "7:30",
+ "hours": 7.75,
+ "total": "7:45",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 7:30 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 7:15 to go to reach the 15:00 target.",
  "projects": [
   [
    "Coursework",
@@ -10,7 +10,7 @@
   ],
   [
    "Interview",
-   2
+   2.25
   ]
  ],
  "days": [
@@ -61,6 +61,22 @@
       "Coursework"
      ],
      "notes": "Wrote up the day's entry and updated the time log on the website."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Sep 16",
+   "total": "0:15",
+   "entries": [
+    {
+     "dur": "0:15",
+     "project": "Uncommon Goods",
+     "task": "Final round interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "Fifteen minute Zoom with the hiring manager."
     }
    ]
   }
