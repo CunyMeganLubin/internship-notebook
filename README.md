@@ -1,108 +1,214 @@
-# Comments
+# Internship Notebook — Fall 2026
 
-The comment box on the site writes to a Supabase table, so comments persist and
-everyone sees the same ones. Before it is configured, the box still renders and
-says "comments are not configured yet" instead of pretending to work.
+The semester record for a college internship course: a reflective **journal**, a
+**time log** against a 15-hour weekly target, an **assignments** tracker, and a
+**work log**. Data center operations, four sites across NY and NJ, starting
+September 28, 2026.
 
-## Setup, about ten minutes
+**Live:** https://cunymeganlubin.github.io/internship-notebook/
+**Feed:** https://cunymeganlubin.github.io/internship-notebook/feed.xml
 
-### 1. Create the project
+## Run it locally
 
-Sign up at [supabase.com](https://supabase.com) — the free tier is enough — and
-create a new project. Save the database password somewhere; you will not need it
-for this, but you will if you ever want direct database access.
+Run `python build.py`, then double-click `index.html`.
 
-Give it a minute to finish provisioning.
+Without Python installed you can skip the build and push instead — the GitHub
+Action builds it for you — but then you cannot preview before publishing.
 
-### 2. Create the table
+If it ever shows template placeholders like `{{ post.week }}`, the runtime did not
+load — serve the folder over http instead:
 
-In the dashboard, open **SQL Editor** → **New query**. Paste the entire contents of
-`schema.sql` from this folder and click **Run**. It should report success.
-
-This creates the table, switches on row-level security, and adds two policies:
-anyone can read, anyone can post, nobody can edit or delete. Length limits are
-enforced by the database itself, so they hold even against something posting
-directly to the API.
-
-### 3. Get your keys
-
-**Project Settings** → **Data API**. Copy two values:
-
-- **Project URL** — looks like `https://abcdefgh.supabase.co`
-- **anon public** key — a long string starting `eyJ...`
-
-### 4. Paste them into the page
-
-Open `index.html` and find this near the top:
-
-```js
-window.SB_URL = 'PASTE_YOUR_PROJECT_URL';
-window.SB_KEY = 'PASTE_YOUR_ANON_KEY';
+```sh
+python -m http.server 8000     # then visit http://localhost:8000
 ```
 
-Replace both placeholders, keeping the quote marks. Save, commit, push.
+## Structure
 
-That is everything. Open the site and post a comment; refresh and it should still
-be there. You can watch rows appear under **Table Editor** → **comments**.
-
-## Is it safe to put the anon key in public code?
-
-Yes — it is designed for exactly this. The anon key identifies your project but
-grants no permissions on its own. Everything it can do is defined by the policies
-in `schema.sql`: read comments, insert comments, nothing else. It cannot read other
-tables, change anything, or see your account.
-
-The key to never publish is the **service_role** key, on the same settings page.
-That one bypasses row-level security entirely. Do not put it in `index.html`, and
-do not commit it anywhere.
-
-## Replies
-
-Comments can be replied to. A reply is a normal row with `parent_id` pointing at
-the comment it answers; a top-level comment has `parent_id` null.
-
-If your table was created before this existed, run `add-threading.sql` once in the
-SQL Editor to add the column. `schema.sql` already includes it for a fresh setup.
-
-Deleting a parent deletes its replies, because the foreign key is declared
-`on delete cascade`. No orphaned replies pointing at comments that no longer exist.
-
-To see a conversation in SQL:
-
-```sql
-select id, parent_id, name, text, created_at
-from public.comments
-order by coalesce(parent_id, id), id;
+```
+content/              all content, one flat folder
+  YYYY-MM-DD.md       a journal entry for that date
+  YYYY-MM-DD.json     a week of hours, named for that week's Monday
+  assignments.json    the assignments tracker
+template.html         the page itself: layout, styling, logic
+build.py              renders template.html + content/ into index.html
+index.html            GENERATED — do not edit, it gets overwritten
+feed.xml              GENERATED — the RSS feed
+support.js            the runtime that renders it
+assets/
+  cursors/            custom arrow and hand cursors
+  patterns/           tiled pixel wallpaper, one per view
+  sparkles/           twinkle layer sprites
+  sprites/            pixel art: cats, bows, wings, loading GIFs
+  ui/                 small hearts and stars used inline
+deliverables/         slide decks, peer evaluations, course submissions
+supabase/             comment storage: schema and setup guide
 ```
 
-That groups each reply under its parent rather than sorting everything by time.
+Comments are stored in Supabase, not in this repository. The project URL and
+publishable key sit near the top of `index.html`; both are meant to be public.
 
-## Moderating
+| Doc | What it covers |
+|---|---|
+| `SETUP.md` | **Start here.** Getting this onto GitHub and online. |
+| `REDACTION.md` | What can and cannot be written down once onsite work begins. |
+| `CREDITS.md` | Where each image came from, and which ones cannot be published. |
+| `DESIGN-BRIEF.md` | The brief behind how the page looks. |
+| `supabase/README.md` | Wiring the comment box to a real database. |
 
-**Table Editor** → **comments** shows every row. Delete anything unwanted with the
-row menu.
+## Editing content
 
-To turn comments off completely while keeping existing ones, run this in the SQL
-Editor:
+**Never edit `index.html`.** It is generated and will be overwritten. Edit the
+files in `content/`, then run `python build.py` — or just push, and the site
+rebuilds itself.
 
-```sql
-drop policy "post comments" on public.comments;
+### A journal entry
+
+`content/2026-09-14.md`, named for the date:
+
+```markdown
+---
+week: September 14
+anchor: september-14
+hours: 5:00
+---
+
+## Heading for the first section
+
+A paragraph. Write it on one line; blank lines separate paragraphs.
+
+- a bullet
+- another bullet
+
+## A second section
+
+Sections stack, each becoming a block in the entry.
 ```
 
-Posting then fails and the box shows an error. Re-run the `create policy` block
-from `schema.sql` to reopen.
+Inside a section you can also use:
 
-## Worth knowing
+- **Code blocks** — fence them with three backticks, optionally naming the
+  language, which shows in the window's title bar:
 
-**Anyone who finds the site can comment.** There is no login and no CAPTCHA. That
-is fine for a site nobody has linked to, and becomes a spam problem the moment it
-gets indexed. If that happens, close posting with the SQL above and either add
-Supabase Auth or switch to giscus, which requires a GitHub account to comment.
+      ```sql
+      select * from public.comments order by created_at desc;
+      ```
 
-**Free projects pause after a week of inactivity.** They wake on the next request,
-but the first load afterwards can take a few seconds. Posting anything once a week
-keeps it warm.
+- **Screenshots** — `![caption](assets/screenshots/file.png)`, capped at 440px wide.
 
-**Comments are not in the repository.** They live in Supabase, so they are not part
-of the git history and are not backed up by pushing. If they matter, export the
-table occasionally from the Table Editor.
+Paragraphs, lists, code and images render in the order you write them.
+
+`anchor` is the permalink, so the entry can be linked as `.../#september-14`. The
+displayed date — "Monday, September 14, 2026" — is generated from the filename, so
+there is no `range` field to keep in step.
+Add `{diagram}` after a heading to flag it for special rendering.
+
+The all-entries index and the month grouping are generated from these files —
+nothing to update by hand.
+
+### A week of hours
+
+`content/2026-09-14.json`, named for that week's **Monday**. Same date as a
+markdown entry is fine — the extension tells them apart:
+
+```json
+{
+  "hours": 5,
+  "total": "5:00",
+  "shortfall": true,
+  "shortfallNote": "Week in progress — 10:00 to go to reach the 15:00 target.",
+  "projects": [["Coursework", 5]],
+  "days": [
+    { "name": "Monday", "date": "Sep 14", "total": "5:00", "entries": [
+      { "dur": "2:00", "project": "4900 Assignment", "task": "Built the comments section",
+        "tags": ["Coursework"], "notes": "What I actually did." }
+    ]}
+  ]
+}
+```
+
+Add `"special": true` to an entry to give it the celebration styling.
+
+`shortfall` and `shortfallNote` show the caution banner on a short week. The
+matching "target met" banner appears automatically once `hours` reaches 15 — the
+wording is generated, or you can override it with a `"metNote"` field.
+
+### Assignments
+
+`content/assignments.json` — a list of `title`, `due`, `status`, `note`.
+
+### Everything else
+
+Layout, colours, sprites and the weekly target all live in `template.html`.
+
+## Linking
+
+Each view and each entry has its own URL, so anything here can be linked to
+directly. Pasting one of these opens the site straight to that place, and the
+browser's back button moves between them.
+
+| View | Link |
+|---|---|
+| All entries | `https://cunymeganlubin.github.io/internship-notebook/` |
+| Journal | `https://cunymeganlubin.github.io/internship-notebook/#journal` |
+| Time log | `https://cunymeganlubin.github.io/internship-notebook/#log` |
+| Assignments | `https://cunymeganlubin.github.io/internship-notebook/#assignments` |
+| Work | `https://cunymeganlubin.github.io/internship-notebook/#work` |
+
+Individual entries use their `anchor` value:
+
+| Entry | Link |
+|---|---|
+| September 13 — Building my own repository | `https://cunymeganlubin.github.io/internship-notebook/#september-13` |
+| September 11 — Slides, continued | `https://cunymeganlubin.github.io/internship-notebook/#september-11` |
+| September 10 — Pivoting the coursework | `https://cunymeganlubin.github.io/internship-notebook/#september-10` |
+| September 9 — ⭒ I got the job ⭒ | `https://cunymeganlubin.github.io/internship-notebook/#september-9` |
+| September 8 — Second round at Uncommon Goods | `https://cunymeganlubin.github.io/internship-notebook/#september-8` |
+| September 7 — On-site at Williamsburg | `https://cunymeganlubin.github.io/internship-notebook/#september-7` |
+| September 6 — Prep day | `https://cunymeganlubin.github.io/internship-notebook/#september-6` |
+| September 4 — An on-site, and managing expectations | `https://cunymeganlubin.github.io/internship-notebook/#september-4` |
+| September 3 — Three interviews, three temperatures | `https://cunymeganlubin.github.io/internship-notebook/#september-3` |
+| September 2 — A plan with a built-in exit | `https://cunymeganlubin.github.io/internship-notebook/#september-2` |
+| September 1 — Homework on three fronts | `https://cunymeganlubin.github.io/internship-notebook/#september-1` |
+| August 31 — Starting the sprint | `https://cunymeganlubin.github.io/internship-notebook/#august-31` |
+
+When you add an entry, give it a new `anchor` and it becomes linkable with no
+further work.
+
+## Following along
+
+`feed.xml` is an RSS feed, rebuilt from the entries every time the site builds.
+Anyone can paste the feed URL into a reader — Feedly, NetNewsWire, Thunderbird,
+Inoreader — and new entries turn up without them having to check the site. The
+page advertises it, so most readers find it from the site URL alone.
+
+Worth sending to Professor Chuang alongside the repository link: it means she sees
+entries as they appear rather than remembering to look.
+
+## Adding a week
+
+1. Write the entries as markdown in `content/`.
+2. Add or update that week's `.json` file in `content/`.
+3. Commit and push. The site rebuilds and redeploys itself.
+
+```sh
+git add .
+git commit -m "Week of October 5"
+git push
+```
+
+**Commit weekly, not in batches.** The dates in `git log` are what show the work
+happened across the semester rather than the week before grades are due. That
+evidence is only as good as the habit.
+
+## Publishing
+
+The site is live. Pushing to `main` redeploys it within about a minute, via
+`.github/workflows/publish.yml`.
+
+The repository is private; the published site is not. Anyone with the URL can read
+every entry. Two things follow from that:
+
+- Entries about the internship stay generalized: no hostnames, no customer names,
+  no internal tooling, no ticket numbers. See `REDACTION.md`.
+- `CREDITS.md` lists sprites whose licensing is unresolved. They are on a public
+  page now, so that list is worth working through.

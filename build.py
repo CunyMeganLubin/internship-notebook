@@ -58,9 +58,11 @@ def read_post(path):
         if ":" in line:
             k, v = line.split(":", 1)
             meta[k.strip()] = v.strip()
-    for required in ("week", "anchor", "range", "hours"):
+    for required in ("week", "anchor", "hours"):
         if required not in meta:
             raise SystemExit(f"{path.name}: front matter is missing '{required}'")
+    # the displayed date is derived from the filename, so it is always right
+    meta["range"] = dt.date.fromisoformat(path.stem).strftime("%A, %B %-d, %Y")
 
     sections, current = [], None
 
