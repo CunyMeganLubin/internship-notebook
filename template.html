@@ -78,6 +78,13 @@
   /* work view: the cat peeks in from the bottom-left corner of the screen, at 3x its 100px art */
   .cat-peek{position:fixed;left:0;bottom:0;width:300px;height:300px;image-rendering:pixelated;pointer-events:none;z-index:30;}
   @media (max-width:760px){.cat-peek{width:200px;height:200px;}}
+  /* week rows in the time log: square corners and a hard one-step jump on hover and select,
+     instead of the smooth slide the other buttons use */
+  .week-row{transition:none !important;}
+  .week-row:hover{transform:translate(-2px,-2px) !important;filter:none !important;
+    border-color:#E7418F !important;background:#FFF2F8 !important;
+    box-shadow:2px 2px 0 rgba(43,27,51,0.35) !important;}
+  .week-row:active{transform:translate(1px,1px) !important;box-shadow:none !important;}
 </style>
 </helmet>
 <div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
@@ -425,7 +432,7 @@
                 <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> weeks.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
                 <div style="padding:8px;">
                   <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
-                    <button onClick="{{ w.onSelect }}" style="{{ w.rowStyle }}">
+                    <button class="week-row" onClick="{{ w.onSelect }}" style="{{ w.rowStyle }}">
                       <span style="display:flex;align-items:baseline;gap:8px;width:100%;">
                         <span style="font-weight:400;font-size:16px;min-width:52px;text-align:left;">{{ w.label }}</span>
                         <sc-if value="{{ w.isStart }}" hint-placeholder-val="{{ false }}">
@@ -518,7 +525,7 @@
                                 <span style="position:absolute;bottom:-10px;left:22%;width:16px;height:16px;background:url('assets/sparkles/sparkle-yellow.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.5s steps(2) infinite 0.9s;"></span>
                               </sc-if>
                               <span style="flex:0 0 44px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">{{ e.dur }}</span>
-                              <span style="flex:0 0 118px;font-size:16px;font-weight:400;color:#9B7BD8;">{{ e.project }}</span>
+                              <span style="flex:0 0 118px;font-size:16px;font-weight:400;color:#9B7BD8;">{{ e.project }}<sc-if value="{{ e.hasSprite }}" hint-placeholder-val="{{ false }}"><img src="{{ e.sprite }}" alt="" style="display:block;width:92px;height:80px;image-rendering:pixelated;margin-top:6px;"></sc-if></span>
                               <span style="flex:1 1 220px;min-width:200px;">
                                 <span style="display:block;font-size:16.5px;font-weight:400;color:#5C4A55;">{{ e.task }}</span>
                                 <span style="display:block;font-size:16px;line-height:1.45;color:#8A6E80;margin-top:2px;">{{ e.notes }}</span>
@@ -881,9 +888,10 @@ class Component extends DCLogic {
         onSelect: () => this.setState({ sel: i }),
         rowStyle: {
           display:'block', width:'100%', textAlign:'left', cursor:'pointer',
-          padding:'7px 10px', borderRadius:8,
-          border: seld ? '1.5px solid #E7418F' : '1.5px solid transparent',
+          padding:'6px 9px', borderRadius:0,
+          border: seld ? '2px solid #2B1B33' : '2px solid transparent',
           background: seld ? '#FFE9F3' : 'transparent',
+          boxShadow: seld ? 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 3px 3px 0 rgba(43,27,51,0.35)' : 'none',
           color: has ? '#5C4A55' : '#C9A9B9', opacity: has || seld ? 1 : 0.75
         }
       };

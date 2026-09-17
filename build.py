@@ -184,6 +184,11 @@ def collect_weeks():
             raise SystemExit(f"{path.name}: {monday} is a "
                              f"{monday.strftime('%A')}, not a Monday")
         weeks[idx] = json.loads(path.read_text(encoding="utf-8"))
+        # an entry may name a sprite to sit under its project name
+        for day in weeks[idx]["days"]:
+            for entry in day["entries"]:
+                entry["sprite"] = entry.get("sprite", "")
+                entry["hasSprite"] = bool(entry["sprite"])
         hours[idx] = weeks[idx]["hours"]
     return weeks, hours
 

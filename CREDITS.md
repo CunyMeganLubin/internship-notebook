@@ -29,10 +29,12 @@ derivative of a protected character.
 
 **Options:** remove it, or replace it with a generic grey tabby that is not Pusheen.
 
-### `assets/sprites/usagi-shades.png`
+### `assets/sprites/usagi-hearts.gif`
 
 Usagi Tsukino from Sailor Moon, owned by Naoko Takeuchi, Kodansha and Toei
-Animation. Toei is known for issuing takedowns over fan use.
+Animation. Toei is known for issuing takedowns over fan use. Replaced
+`usagi-shades.png` in the work header; swapping one piece of fan art for another
+does not change the rights position.
 
 **Options:** remove it, or replace with a non-character pixel sprite.
 
@@ -87,6 +89,17 @@ have asked for credit and have restricted commercial use.
   **Credit must be visible on the site itself**, since this file is not published.
 - **Status:** In use (work view, bottom-left corner, shown at 3×). Visible credit
   still to be added.
+
+### `assets/sprites/money-hand.png`
+
+- **Title:** Animated pixel hand waving a stack of cash
+- **Artist:** unknown
+- **Source:** **Not recorded.** Saved from Pinterest
+  (`i.pinimg.com/originals/b2/b2/fb/b2b2fbcbc18fe7d9a409444f56b270ef.gif`), which
+  is a re-upload site, so the original artist is unknown. Rebuilt on its native
+  23×20 pixel grid as an animated PNG, background removed.
+- **Licence:** Unknown.
+- **Status:** In use (time log, beside the Bloomberg contract offer entry, at 4×).
 
 ## Known source, licence recorded
 
