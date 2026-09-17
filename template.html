@@ -68,7 +68,9 @@
      The stage has no height, so it sits exactly on that window's top edge; the window is
      layered above the paws, so their arms tuck behind it. */
   .paw-stage{position:relative;height:0;}
-  .paw{position:absolute;top:-140px;width:195px;height:231px;image-rendering:pixelated;pointer-events:none;z-index:0;}
+  /* the paws stand behind the top entry's title bar; as they open and close they dip down behind it */
+  .paw{position:absolute;top:-125px;width:146px;height:173px;pointer-events:none;z-index:0;}
+  .paw img{display:block;width:146px;height:173px;image-rendering:pixelated;}
   .paw-left{right:calc(50% + 370px);transform:scaleX(-1);}
   .paw-right{left:calc(50% + 370px);}
   .paw-entries{position:relative;z-index:1;}
@@ -138,8 +140,8 @@
 
           <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
             <div class="paw-stage">
-              <img class="paw paw-left" src="assets/sprites/paw-upright.gif" alt="" width="195" height="231">
-              <img class="paw paw-right" src="assets/sprites/paw-upright.gif" alt="" width="195" height="231">
+              <div class="paw paw-left"><img src="assets/sprites/paw-small.gif" alt="" width="146" height="173"></div>
+              <div class="paw paw-right"><img src="assets/sprites/paw-small.gif" alt="" width="146" height="173"></div>
             </div>
             <div class="paw-entries" style="display:flex;flex-direction:column;gap:26px;">
               <sc-for list="{{ posts }}" as="post" hint-placeholder-count="1">
