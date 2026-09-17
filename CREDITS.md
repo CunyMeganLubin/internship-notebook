@@ -63,15 +63,30 @@ have asked for credit and have restricted commercial use.
 - **Licence:** Unknown. If it is Flaticon Free, a visible attribution is required.
 - **Status:** In use (nav sound tab).
 
-### `assets/sprites/paw.gif`
+### `assets/sprites/paw-small.gif`
 
 - **Title:** Animated pixel cat paws, used on the journal view
 - **Artist:** watermarked "nekonohun" on the original
-- **Source:** **Not recorded.** Split from a two-paw 500×250 GIF: the right paw
-  (the one carrying the watermark) was cropped and rotated, and the page mirrors
-  it for the left side. The watermark is on the arm, which sits off-screen.
+- **Source:** **Not recorded.** Cropped from a two-paw 500×250 GIF, keeping
+  the right paw (the one carrying the watermark), then scaled to 75%. The page
+  mirrors it for the left side. The watermark is on the arm, which is hidden
+  behind the entry window.
 - **Licence:** Unknown. Check the artist's terms before the site is shared widely.
-- **Status:** In use (journal view, both screen edges).
+- **Status:** In use (journal view, behind the top entry's title bar).
+
+### `assets/sprites/cat-peek.png`
+
+- **Title:** Animated pixel cat with heart eyes, peeking from a corner
+- **Artist:** Tofu, on Tumblr (profile name "Tofu (washed up edition)"; also
+  making a game as @UntitledCatGame). Profile URL still to be recorded.
+- **Source:** Downloaded from the artist's Tumblr as a 1000×1000 animated WebP
+  (file `tumblr_25e24cda3a4f2c25a2586cb2eccfc223_77834671_1280.webp`).
+  Converted to a 100×100 animated PNG at its native pixel grid, background removed.
+- **Licence:** The artist's profile says their work can be used with credit,
+  except commissions, and must not be sold. This site is non-commercial.
+  **Credit must be visible on the site itself**, since this file is not published.
+- **Status:** In use (work view, bottom-left corner, shown at 3×). Visible credit
+  still to be added.
 
 ## Known source, licence recorded
 

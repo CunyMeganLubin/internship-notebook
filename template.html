@@ -75,6 +75,9 @@
   .paw-right{left:calc(50% + 370px);}
   .paw-entries{position:relative;z-index:1;}
   @media (max-width:1180px){.paw{display:none;}}
+  /* work view: the cat peeks in from the bottom-left corner of the screen, at 3x its 100px art */
+  .cat-peek{position:fixed;left:0;bottom:0;width:300px;height:300px;image-rendering:pixelated;pointer-events:none;z-index:30;}
+  @media (max-width:760px){.cat-peek{width:200px;height:200px;}}
 </style>
 </helmet>
 <div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
@@ -365,6 +368,7 @@
           </sc-if>
 
           <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
+            <img class="cat-peek" src="assets/sprites/cat-peek.png" alt="" width="300" height="300">
             <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
               
               <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
