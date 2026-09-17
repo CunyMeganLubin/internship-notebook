@@ -1,12 +1,12 @@
 {
- "hours": 7.75,
- "total": "7:45",
+ "hours": 9.75,
+ "total": "9:45",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 7:15 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 5:15 to go to reach the 15:00 target.",
  "projects": [
   [
    "Coursework",
-   5.5
+   7.5
   ],
   [
    "Interview",
@@ -77,6 +77,22 @@
       "Interview"
      ],
      "notes": "Fifteen minute Zoom with the hiring manager."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Sep 17",
+   "total": "2:00",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Site visuals, artist credits and an about section",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Added new pixel art to the site (a sound toggle icon, animated paws on the journal and a cat on the work tab), tracked down the cat artist's terms and recorded credits, and wrote an about section so a first-time visitor knows what the site is and how to read it."
     }
    ]
   }
