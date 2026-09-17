@@ -64,11 +64,15 @@
   ::-webkit-scrollbar-corner{background:#FFE3F0;border-left:2px solid #2B1B33;}
   body{cursor:url("assets/cursors/cursor-arrow-dark.png") 0 0, auto;}
   button, a, [role="button"], [style*="cursor:pointer"], button *, a *{cursor:url("assets/cursors/cursor-hand-dark.png") 12 2, pointer !important;}
-  /* journal paws: one sprite, mirrored, so both sides match exactly and animate in step */
-  .paw{position:fixed;top:calc(50% - 72px);width:231px;height:195px;image-rendering:pixelated;pointer-events:none;z-index:30;}
-  .paw-right{right:-110px;}
-  .paw-left{left:-110px;transform:scaleX(-1);}
-  @media (max-width:760px){.paw{display:none;}}
+  /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
+     The stage has no height, so it sits exactly on that window's top edge; the window is
+     layered above the paws, so their arms tuck behind it. */
+  .paw-stage{position:relative;height:0;}
+  .paw{position:absolute;top:-100px;width:195px;height:231px;image-rendering:pixelated;pointer-events:none;z-index:0;}
+  .paw-left{right:calc(50% + 370px);transform:scaleX(-1);}
+  .paw-right{left:calc(50% + 370px);}
+  .paw-entries{position:relative;z-index:1;}
+  @media (max-width:1180px){.paw{display:none;}}
 </style>
 </helmet>
 <div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
@@ -133,9 +137,11 @@
           </header>
 
           <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
-            <img class="paw paw-left" src="assets/sprites/paw.gif" alt="" width="231" height="195">
-            <img class="paw paw-right" src="assets/sprites/paw.gif" alt="" width="231" height="195">
-            <div style="display:flex;flex-direction:column;gap:26px;">
+            <div class="paw-stage">
+              <img class="paw paw-left" src="assets/sprites/paw.gif" alt="" width="195" height="231">
+              <img class="paw paw-right" src="assets/sprites/paw.gif" alt="" width="195" height="231">
+            </div>
+            <div class="paw-entries" style="display:flex;flex-direction:column;gap:26px;">
               <sc-for list="{{ posts }}" as="post" hint-placeholder-count="1">
                 <article id="{{ post.anchor }}" style="scroll-margin-top:24px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);min-width:0;overflow:hidden;">
                   <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">

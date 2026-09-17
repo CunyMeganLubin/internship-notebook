@@ -41,6 +41,20 @@ def fmt_hours(h):
     return f"{total // 60}:{total % 60:02d}"
 
 
+def updated_stamp():
+    """When this build ran, in New York time, e.g. "sep 16, 2026 \u00b7 7:42 pm et".
+
+    The GitHub Action builds on every push, so this is when the site last changed."""
+    try:
+        from zoneinfo import ZoneInfo
+        now, zone = dt.datetime.now(ZoneInfo("America/New_York")), "et"
+    except Exception:                       # no timezone data: fall back to UTC
+        now, zone = dt.datetime.now(dt.timezone.utc), "utc"
+    hour = now.hour % 12 or 12
+    return (f"{now.strftime('%b')} {now.day}, {now.year} \u00b7 "
+            f"{hour}:{now.minute:02d} {'am' if now.hour < 12 else 'pm'} {zone}").lower()
+
+
 def js(value):
     """JSON is valid JavaScript, so this is all the escaping we need."""
     return json.dumps(value, ensure_ascii=False)
@@ -287,6 +301,7 @@ def main():
     page = page.replace("/*__HOURS__*/",
                         "const hoursByWeek = " + js({str(k): v for k, v in sorted(hours.items())}) + ";")
     page = page.replace("/*__WEEKS__*/", render_weeks(weeks))
+    page = page.replace("/*__UPDATED__*/", js(updated_stamp()))
     page = page.replace("const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : selIdx === 2 ? week2 : {",
                         "const sel = " + render_selector(weeks) + "{")
 
