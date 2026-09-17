@@ -63,6 +63,16 @@ have asked for credit and have restricted commercial use.
 - **Licence:** Unknown. If it is Flaticon Free, a visible attribution is required.
 - **Status:** In use (nav sound tab).
 
+### `assets/sprites/paw.gif`
+
+- **Title:** Animated pixel cat paws, used on the journal view
+- **Artist:** watermarked "nekonohun" on the original
+- **Source:** **Not recorded.** Split from a two-paw 500×250 GIF: the right paw
+  (the one carrying the watermark) was cropped and rotated, and the page mirrors
+  it for the left side. The watermark is on the arm, which sits off-screen.
+- **Licence:** Unknown. Check the artist's terms before the site is shared widely.
+- **Status:** In use (journal view, both screen edges).
+
 ## Known source, licence recorded
 
 ### `assets/sprites/hourglass.gif`
