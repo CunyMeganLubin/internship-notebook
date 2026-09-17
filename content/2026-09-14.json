@@ -1,12 +1,12 @@
 {
- "hours": 9.75,
- "total": "9:45",
+ "hours": 10.75,
+ "total": "10:45",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 5:15 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 4:15 to go to reach the 15:00 target.",
  "projects": [
   [
    "Coursework",
-   7.5
+   8.5
   ],
   [
    "Interview",
@@ -83,10 +83,10 @@
   {
    "name": "Thursday",
    "date": "Sep 17",
-   "total": "2:00",
+   "total": "3:00",
    "entries": [
     {
-     "dur": "2:00",
+     "dur": "3:00",
      "project": "4900 Assignment",
      "task": "Site visuals, artist credits and an about section",
      "tags": [
