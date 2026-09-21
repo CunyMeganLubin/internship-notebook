@@ -17,17 +17,9 @@
   {
    "name": "Monday",
    "date": "Sep 21",
-   "total": "4:00",
+   "total": "1:00",
    "entries": [
-    {
-     "dur": "3:00",
-     "project": "4900 Assignment",
-     "task": "Site visuals, artist credits and an about section",
-     "tags": [
-      "Coursework"
-     ],
-     "notes": "Added new pixel art to the site (a sound toggle icon, animated paws on the journal and a cat on the work tab), tracked down the cat artist's terms and recorded credits, and wrote an about section so a first-time visitor knows what the site is and how to read it."
-    },
+    
     {
      "dur": "1:00",
      "project": "NYPL",
