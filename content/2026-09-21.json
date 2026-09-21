@@ -1,13 +1,9 @@
 {
- "hours": 4.0,
- "total": "4:00",
+ "hours": 1.0,
+ "total": "1:00",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 11:00 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 14:00 to go to reach the 15:00 target.",
  "projects": [
-  [
-   "Coursework",
-   3.0
-  ],
   [
    "Interview",
    1.0
@@ -19,7 +15,6 @@
    "date": "Sep 21",
    "total": "1:00",
    "entries": [
-    
     {
      "dur": "1:00",
      "project": "NYPL",
