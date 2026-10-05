@@ -385,6 +385,28 @@
                   <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
                 </span>
               </div>
+              <sc-if value="{{ hasWork }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:22px 26px 26px;">
+                  <sc-for list="{{ workSections }}" as="sec" hint-placeholder-count="2">
+                    <section style="margin-top:14px;min-width:0;">
+                      <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
+                      <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
+                        <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
+                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                        </sc-if>
+                        <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+                          <ul style="margin:0 0 10px;padding-left:18px;">
+                            <sc-for list="{{ blk.items }}" as="item" hint-placeholder-count="2">
+                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
+                            </sc-for>
+                          </ul>
+                        </sc-if>
+                      </sc-for>
+                    </section>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noWork }}" hint-placeholder-val="{{ true }}">
               <div style="padding:40px 24px;text-align:center;">
                 <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;">
                   <img src="assets/sprites/pinkwing-left.png" alt="" style="width:74px;image-rendering:pixelated;">
@@ -394,6 +416,7 @@
                 <div style="font-family:'Silkscreen',monospace;font-size:16px;color:#9B7BD8;margin-bottom:10px;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> coming soon <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
                 <p style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.8;color:#C9739E;margin:0 auto;max-width:44ch;">onsite work begins monday, september 28. data center operations notes will land here ~ ♥</p>
               </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -874,6 +897,7 @@ class Component extends DCLogic {
 
     const labels = ['Aug 31','Sep 7','Sep 14','Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14'];
     const ranges = ['August 31 to September 6, 2026','September 7 to 13, 2026','September 14 to 20, 2026','September 21 to 27, 2026','September 28 to October 4, 2026','October 5 to 11, 2026','October 12 to 18, 2026','October 19 to 25, 2026','October 26 to November 1, 2026','November 2 to 8, 2026','November 9 to 15, 2026','November 16 to 22, 2026','November 23 to 29, 2026','November 30 to December 6, 2026','December 7 to 13, 2026','December 14 to 20, 2026'];
+    const workSections = /*__WORK__*/;
     /*__HOURS__*/
     const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
 
@@ -997,6 +1021,9 @@ class Component extends DCLogic {
       lastUpdated: /*__UPDATED__*/,
       isAssignments: this.state.view === 'assignments',
       isWork: this.state.view === 'work',
+      workSections: workSections,
+      hasWork: workSections.length > 0,
+      noWork: workSections.length === 0,
       showAssignments: () => this.goView('assignments'),
       showWork: () => this.goView('work'),
       assignments: /*__ASSIGNMENTS__*/,

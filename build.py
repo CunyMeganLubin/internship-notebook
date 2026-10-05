@@ -60,24 +60,8 @@ def js(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-def read_post(path):
-    """Parse `--- key: value ---` front matter, then ## sections of paras and bullets."""
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---"):
-        raise SystemExit(f"{path.name}: missing the --- front matter block at the top")
-    _, fm, body = text.split("---", 2)
-
-    meta = {}
-    for line in fm.strip().splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
-    for required in ("week", "anchor", "hours"):
-        if required not in meta:
-            raise SystemExit(f"{path.name}: front matter is missing '{required}'")
-    # the displayed date is derived from the filename, so it is always right
-    meta["range"] = dt.date.fromisoformat(path.stem).strftime("%A, %B %-d, %Y")
-
+def parse_sections(body, name):
+    """## headings, each holding paragraphs, bullets, code blocks and images."""
     sections, current = [], None
 
     def add(kind, **kw):
@@ -107,7 +91,7 @@ def read_post(path):
                 fence, buf, lang = False, [], ""
             else:
                 if current is None:
-                    raise SystemExit(f"{path.name}: code block before any '## Section'")
+                    raise SystemExit(f"{name}: code block before any '## Section'")
                 fence, lang = True, line[3:].strip()
             continue
         if fence:
@@ -127,7 +111,7 @@ def read_post(path):
         elif line.startswith("![") and current:
             m = re.match(r"!\[(.*?)\]\((.*?)\)", line)
             if not m:
-                raise SystemExit(f"{path.name}: malformed image line: {line}")
+                raise SystemExit(f"{name}: malformed image line: {line}")
             add("shot", src=m.group(2).strip(), caption=m.group(1).strip())
         elif line.startswith("- ") and current:
             add("list", item=line[2:].strip())
@@ -135,13 +119,47 @@ def read_post(path):
             add("para", text=line.strip())
 
     if fence:
-        raise SystemExit(f"{path.name}: a ``` code block was never closed")
+        raise SystemExit(f"{name}: a ``` code block was never closed")
 
     if not sections:
-        raise SystemExit(f"{path.name}: no '## Section' headings found")
+        raise SystemExit(f"{name}: no '## Section' headings found")
+
+    return sections
+
+
+def read_post(path):
+    """Parse `--- key: value ---` front matter, then ## sections of paras and bullets."""
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        raise SystemExit(f"{path.name}: missing the --- front matter block at the top")
+    _, fm, body = text.split("---", 2)
+
+    meta = {}
+    for line in fm.strip().splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    for required in ("week", "anchor", "hours"):
+        if required not in meta:
+            raise SystemExit(f"{path.name}: front matter is missing '{required}'")
+    # the displayed date is derived from the filename, so it is always right
+    meta["range"] = dt.date.fromisoformat(path.stem).strftime("%A, %B %-d, %Y")
+
+    sections = parse_sections(body, path.name)
 
     return {"week": meta["week"], "anchor": meta["anchor"], "range": meta["range"],
             "hours": meta["hours"], "sections": sections}, path.stem
+
+
+def read_work():
+    """content/work.md holds the work log. No front matter; just ## sections."""
+    path = ROOT / "content" / "work.md"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    if text.startswith("---"):                 # tolerate front matter, ignore it
+        text = text.split("---", 2)[2]
+    return parse_sections(text, path.name)
 
 
 def collect_posts():
@@ -307,6 +325,8 @@ def main():
                         "const hoursByWeek = " + js({str(k): v for k, v in sorted(hours.items())}) + ";")
     page = page.replace("/*__WEEKS__*/", render_weeks(weeks))
     page = page.replace("/*__UPDATED__*/", js(updated_stamp()))
+    work = read_work()
+    page = page.replace("/*__WORK__*/", js(work))
     page = page.replace("const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : selIdx === 2 ? week2 : {",
                         "const sel = " + render_selector(weeks) + "{")
 
@@ -320,6 +340,7 @@ def main():
     print(f"index.html built — {len(posts)} posts, {len(weeks)} logged weeks, "
           f"{total:g} hours total, {len(page):,} bytes")
     print(f"feed.xml built — {len(posts)} items")
+    print(f"work page — {len(work)} sections" if work else "work page — empty, showing 'coming soon'")
 
 
 if __name__ == "__main__":
