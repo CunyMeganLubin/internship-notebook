@@ -399,12 +399,12 @@
                       </sc-if>
                       <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
                         <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
-                          <p style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
                         </sc-if>
                         <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
                           <ul style="margin:0 0 10px;padding-left:18px;">
                             <sc-for list="{{ blk.items }}" as="item" hint-placeholder-count="2">
-                              <li style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
+                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
                             </sc-for>
                           </ul>
                         </sc-if>
