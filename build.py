@@ -159,7 +159,15 @@ def read_work():
     text = path.read_text(encoding="utf-8")
     if text.startswith("---"):                 # tolerate front matter, ignore it
         text = text.split("---", 2)[2]
-    return parse_sections(text, path.name)
+    sections = parse_sections(text, path.name)
+    # a section may open with a "date | site | shift" line, shown as badges
+    for sec in sections:
+        sec["meta"], sec["hasMeta"] = [], False
+        blocks = sec["blocks"]
+        if blocks and blocks[0]["isPara"] and "|" in blocks[0]["text"]:
+            sec["meta"] = [f.strip() for f in blocks.pop(0)["text"].split("|") if f.strip()]
+            sec["hasMeta"] = True
+    return sections
 
 
 def collect_posts():

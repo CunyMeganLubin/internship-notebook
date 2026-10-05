@@ -1,11 +1,27 @@
-## September 28 — first day
+## september 28
 
-Nothing worked. My laptop would not take my credentials, and my badge had not been issued yet, so I got locked out of the lobby on my way back in. Standing outside a building I had just been hired into, on day one, after turning down another offer to be there, was not the start I had pictured.
+Mon Sep 28 | Piscataway | 7:30 – 4:30 | onboarding
 
-It knocked me more than I expected. I gave up a lot to take this, and the first few hours were a straight line of things not working.
+First day on the data center operations contract. Orientation and onboarding, no floor work.
 
-What turned it around was the people, and the food. There is unlimited food on site, which I was not prepared for. I spent most of the day talking to people from different teams and different shifts, and by the end of it I had a much better sense of how the place actually runs than any document would have given me.
+- Account provisioning and site access are separate systems, and neither is instant. My laptop credentials and my badge both came later than my start time.
+- Spent most of the day with people from other teams and other shifts rather than in documentation. Faster way to learn how the site actually runs.
+- Four sites rotate across day, afternoon, night and weekend shifts, so the staff on the floor changes with the clock.
 
-- Access and credentials are their own project, separate from the work itself.
-- Day one problems are normal and say nothing about whether you belong there.
-- The shift rotation means the building holds a different set of people depending on when you walk in.
+## september 29
+
+Tue Sep 29 | Piscataway | 7:30 – 4:30 | onboarding
+
+- Continued onboarding and access setup.
+
+## october 1
+
+Thu Oct 1 | Piscataway | 7:30 – 4:30 | onboarding
+
+- Continued onboarding.
+
+## october 2
+
+Fri Oct 2 | Piscataway | 7:30 – 4:30 | onboarding
+
+- Continued onboarding. First week closed out at 36 hours on site.

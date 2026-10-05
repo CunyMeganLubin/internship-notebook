@@ -388,16 +388,23 @@
               <sc-if value="{{ hasWork }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:22px 26px 26px;">
                   <sc-for list="{{ workSections }}" as="sec" hint-placeholder-count="2">
-                    <section style="margin-top:14px;min-width:0;">
-                      <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
+                    <section style="margin-top:18px;padding-top:16px;border-top:2px dashed #F4B4D4;min-width:0;">
+                      <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;margin:0 0 8px;color:#E7418F;">{{ sec.title }}</h3>
+                      <sc-if value="{{ sec.hasMeta }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;">
+                          <sc-for list="{{ sec.meta }}" as="field" hint-placeholder-count="3">
+                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5C4A55;background:#FFE3F0;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:2px 7px;">{{ field }}</span>
+                          </sc-for>
+                        </div>
+                      </sc-if>
                       <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
                         <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
-                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                          <p style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
                         </sc-if>
                         <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
                           <ul style="margin:0 0 10px;padding-left:18px;">
                             <sc-for list="{{ blk.items }}" as="item" hint-placeholder-count="2">
-                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
+                              <li style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
                             </sc-for>
                           </ul>
                         </sc-if>
