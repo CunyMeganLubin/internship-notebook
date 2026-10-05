@@ -1,0 +1,98 @@
+{
+ "hours": 37.0,
+ "total": "37:00",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Onsite",
+   36.0
+  ],
+  [
+   "Interview",
+   1.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Sep 28",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "First day on site. Orientation and onboarding for the data center operations contract."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Sep 29",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Onboarding, day two."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Sep 30",
+   "total": "1:00",
+   "entries": [
+    {
+     "dur": "1:00",
+     "project": "NYPL",
+     "task": "Hiring manager interview",
+     "tags": [
+      "Interview"
+     ],
+     "notes": "In-person interview in Manhattan with the network engineering leads for the junior network engineer role. Took the day off from the placement."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Oct 1",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Onboarding, day three."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Oct 2",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Onboarding, day four."
+    }
+   ]
+  }
+ ]
+}
