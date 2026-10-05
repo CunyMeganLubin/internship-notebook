@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship Notebook</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Internship Notebook" href="feed.xml">
+<script src="./support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+  /* Supabase - paste your Project URL and anon key from
+     Supabase dashboard > Project Settings > Data API.
+     The anon key is meant to be public: it only grants what your
+     row-level security policies allow. */
+  window.SB_URL = 'https://fhyznkpvhzcqklanazxp.supabase.co';
+  window.SB_KEY = 'sb_publishable_HmFBuLjvVFqvQwUWkdJZLg_56gcsv7V';
+  window.sb = (window.SB_URL.indexOf('http') === 0 && window.supabase)
+    ? window.supabase.createClient(window.SB_URL, window.SB_KEY)
+    : null;
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Internship Notebook" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;}
+  body{font-family:'VT323',monospace;color:#5C4A55;background:radial-gradient(ellipse 120% 100% at 50% 0%, #8FDCD6 0%, #6BC4BD 55%, #4FA8A1 100%);min-height:100vh;font-size:14px;}
+  a{color:#E7418F;text-decoration:underline;}
+  a:hover{color:#9B7BD8;}
+  button{font-family:'VT323',monospace;}
+  button:focus-visible, a:focus-visible{outline:2px solid #E7418F;outline-offset:2px;border-radius:4px;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.25;transform:scale(0.6);}}
+  @keyframes loadblink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  @keyframes wingflap{0%,100%{transform:scaleX(1) translateY(0);}50%{transform:scaleX(0.82) translateY(-7px);}}
+  @keyframes hgflip{0%,40%{transform:rotate(0deg);}60%,100%{transform:rotate(180deg);}}
+  @keyframes offerglow{0%,100%{filter:none;}50%{filter:drop-shadow(0 0 8px rgba(245,194,75,0.95));}}
+  button, a{transition:transform 0.08s steps(2), box-shadow 0.08s steps(2), filter 0.08s steps(2);}
+  button:hover, a:hover{transform:translate(-1px,-1px);filter:brightness(1.06);}
+  button:active, a:active{transform:translate(2px,2px);filter:brightness(0.92);box-shadow:none !important;}
+  @keyframes clickburst{0%{transform:scale(0.4);opacity:1;}100%{transform:scale(1.5);opacity:0;}}
+  @keyframes strikeout{0%{width:0;}100%{width:100%;}}
+  .struck{position:relative;display:inline-block;}
+  /* a blocky bar drawn in 4px steps, so it ticks across like pixel art */
+  .struck::after{content:"";position:absolute;left:0;top:52%;height:2px;
+    background:repeating-linear-gradient(90deg,#B4487E 0 3px,transparent 3px 5px);
+    animation:strikeout 2.6s steps(20,end) 0.6s both;}
+  @media (prefers-reduced-motion: reduce){ .struck::after{animation:none;width:100%;} }
+  ::-webkit-scrollbar{width:20px;height:20px;}
+  ::-webkit-scrollbar-track{background:#FFE3F0;background-image:repeating-conic-gradient(#FFD9EA 0% 25%, #FFE3F0 0% 50%);background-size:4px 4px;border-left:2px solid #2B1B33;}
+  ::-webkit-scrollbar-thumb{background:#F999C2;border:2px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFD9EA, inset 4px 4px 0 rgba(255,255,255,0.35), inset -2px -2px 0 #B4487E, inset -4px -4px 0 #E45A9E;}
+  ::-webkit-scrollbar-button:single-button{display:block;background:#F999C2;border:2px solid #2B1B33;border-radius:0;height:20px;width:20px;box-shadow:inset 2px 2px 0 #FFD9EA, inset -2px -2px 0 #B4487E;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;}
+  ::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'><path d='M4 0 h1 v1 h-1 z M3 1 h3 v1 h-3 z M2 2 h5 v1 h-5 z M1 3 h7 v1 h-7 z M0 4 h9 v1 h-9 z' fill='%232B1B33'/></svg>");}
+  ::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'><path d='M0 0 h9 v1 h-9 z M1 1 h7 v1 h-7 z M2 2 h5 v1 h-5 z M3 3 h3 v1 h-3 z M4 4 h1 v1 h-1 z' fill='%232B1B33'/></svg>");}
+  ::-webkit-scrollbar-corner{background:#FFE3F0;border-left:2px solid #2B1B33;}
+  body{cursor:url("assets/cursors/cursor-arrow-dark.png") 0 0, auto;}
+  button, a, [role="button"], [style*="cursor:pointer"], button *, a *{cursor:url("assets/cursors/cursor-hand-dark.png") 12 2, pointer !important;}
+  /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
+     The stage has no height, so it sits exactly on that window's top edge; the window is
+     layered above the paws, so their arms tuck behind it. */
+  .paw-stage{position:relative;height:0;}
+  /* the paws stand behind the top entry's title bar; as they open and close they dip down behind it */
+  .paw{position:absolute;top:-125px;width:146px;height:173px;pointer-events:none;z-index:0;}
+  .paw img{display:block;width:146px;height:173px;image-rendering:pixelated;}
+  .paw-left{right:calc(50% + 370px);transform:scaleX(-1);}
+  .paw-right{left:calc(50% + 370px);}
+  .paw-entries{position:relative;z-index:1;}
+  @media (max-width:1180px){.paw{display:none;}}
+  /* work view: the cat peeks in from the bottom-left corner of the screen, at 3x its 100px art */
+  .cat-peek{position:fixed;left:0;bottom:0;width:300px;height:300px;image-rendering:pixelated;pointer-events:none;z-index:30;}
+  @media (max-width:760px){.cat-peek{width:200px;height:200px;}}
+  /* week rows in the time log: square corners and a hard one-step jump on hover and select,
+     instead of the smooth slide the other buttons use */
+  .week-row{transition:none !important;}
+  .week-row:hover{transform:translate(-2px,-2px) !important;filter:none !important;
+    border-color:#E7418F !important;background:#FFF2F8 !important;
+    box-shadow:2px 2px 0 rgba(43,27,51,0.35) !important;}
+  .week-row:active{transform:translate(1px,1px) !important;box-shadow:none !important;}
+</style>
+</helmet>
+<div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+      <div style="position:relative;flex:1;min-height:0;background:#FFF2F8;overflow:hidden;display:flex;flex-direction:column;">
+        <sc-for list="{{ sparkles }}" as="s" hint-placeholder-count="0">
+          <div style="{{ s.style }}"></div>
+        </sc-for>
+
+        <nav style="position:relative;z-index:1;background:#FFE3F0;border-bottom:2px solid #2B1B33;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">* internship notebook *</span>
+          <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button onClick="{{ showIndex }}" style="{{ indexTabStyle }}">all entries</button>
+            <button onClick="{{ showJournal }}" style="{{ journalTabStyle }}">journal</button>
+            <button onClick="{{ showLog }}" style="{{ logTabStyle }}">time log</button>
+            <button onClick="{{ showAssignments }}" style="{{ assignmentsTabStyle }}">assignments</button>
+            <button onClick="{{ showWork }}" style="{{ workTabStyle }}">work</button>
+            <button id="soundtoggle" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="{{ soundTabStyle }}"><img src="assets/sprites/music-note.png" alt="" width="17" height="17" style="width:17px;height:17px;image-rendering:pixelated;display:block;"><span id="soundlabel">{{ soundLabel }}</span></button>
+          </span>
+        </nav>
+
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FFF2F8;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#E7418F;letter-spacing:2px;">loading {{ loadingLabel }}... <span style="display:inline-block;animation:loadblink 0.8s steps(1) infinite;">▌</span></div>
+            <div style="width:min(300px,70%);border:2px solid #2B1B33;background:#FFF7FB;padding:3px;">
+              <div style="height:16px;background:repeating-linear-gradient(90deg,#F999C2 0 12px,#E7418F 12px 24px);width:{{ loadPct }};transition:width 0.12s steps(3);"></div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;">{{ loadPct }} complete ♥</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px;">
+              <img src="assets/sprites/pinkwing-left.png" alt="" style="width:110px;flex:0 0 110px;image-rendering:pixelated;animation:wingflap 0.9s ease-in-out infinite;">
+              <span style="flex:0 0 120px;height:120px;display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ loadingIsAssignments }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/rolling-cat.gif" alt="" style="width:120px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsJournal }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/journal-book.gif" alt="" style="width:120px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsWork }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/retro-pc.gif" alt="" style="width:110px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsIndex }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sprites/beating-heart.gif" alt="" style="width:104px;image-rendering:pixelated;">
+              </sc-if>
+              <sc-if value="{{ loadingIsOther }}" hint-placeholder-val="{{ true }}">
+                <img src="assets/sprites/hourglass.gif" alt="" style="width:58px;image-rendering:pixelated;animation:hgflip 1.1s ease-in-out infinite;">
+              </sc-if>
+              </span>
+              <img src="assets/sprites/pinkwing-right.png" alt="" style="width:110px;flex:0 0 110px;image-rendering:pixelated;animation:wingflap 0.9s ease-in-out infinite;">
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
+        <div id="scroller" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:30px clamp(14px,3.5vw,44px) 46px;min-width:0;position:relative;background-image:{{ patternBg }};background-size:800px 800px;background-repeat:repeat;image-rendering:pixelated;">
+
+          <header style="text-align:center;margin-bottom:32px;position:relative;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.25);padding:16px 18px 18px;max-width:640px;margin-left:auto;margin-right:auto;">
+            
+            <h1 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(18px,3.2vw,30px);color:#E7418F;margin:0 0 8px;text-shadow:3px 3px 0 #C9B6F2;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;position:relative;z-index:21;"><span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-left.png') no-repeat center / contain;image-rendering:pixelated;"></span>{{ pageTitle }}<span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-right.png') no-repeat center / contain;image-rendering:pixelated;"></span></h1><sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9B7BD8;position:relative;">Fall 2026</div><div style="position:relative;margin:16px auto 0;max-width:560px;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);overflow:hidden;text-align:center;"><div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> about_this_notebook.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span></div><p style="font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;color:#2B1B33;margin:0;padding:12px 16px 14px;">This is my semester record for CISC 4900 at Brooklyn College. I&#8217;m starting a data center operations internship this fall, and I write journal entries as the work happens. The time log tracks my hours against the 15-hour weekly target, and the assignments tab shows where each deliverable stands. Because the placement involves production systems and customer data, entries describe the work in general terms rather than naming specific systems.</p></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:10px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;"><img src="assets/sprites/clock.png" alt="" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated;"><span>last updated {{ lastUpdated }}</span></div></sc-if><sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; left: 0px; top: -1px; height: 81px; width: 113px; image-rendering: pixelated; z-index: 20; pointer-events: none"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; top: 0px; height: 80px; width: 108px; image-rendering: pixelated; z-index: 20; pointer-events: none; transform: scaleX(-1); left: 568px"></sc-if>
+          </header>
+
+          <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
+            <div class="paw-stage">
+              <div class="paw paw-left"><img src="assets/sprites/paw-small.gif" alt="" width="146" height="173"></div>
+              <div class="paw paw-right"><img src="assets/sprites/paw-small.gif" alt="" width="146" height="173"></div>
+            </div>
+            <div class="paw-entries" style="display:flex;flex-direction:column;gap:26px;">
+              <sc-for list="{{ posts }}" as="post" hint-placeholder-count="1">
+                <article id="{{ post.anchor }}" style="scroll-margin-top:24px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);min-width:0;overflow:hidden;">
+                  <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> {{ post.anchor }}.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                    <span style="margin-left:auto;display:flex;gap:4px;">
+                      <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                      <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                    </span>
+                  </div>
+                  <div style="padding:26px 30px 30px;">
+                    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                      <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:17px;color:#E7418F;margin:0;">{{ post.range }}</h2>
+                      <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#2E7D54;background:#C9F2DC;border-radius:0;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.7), inset -1px -1px 0 rgba(43,27,51,0.2);padding:2px 10px;">♥ {{ post.hours }} logged</span>
+                    </div>
+                    <sc-for list="{{ post.sections }}" as="sec" hint-placeholder-count="3">
+                      <section style="margin-top:14px;min-width:0;">
+                        <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
+                        <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
+                          <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
+                            <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                          </sc-if>
+                          <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+                            <ul style="margin:0 0 9px;padding-left:20px;display:flex;flex-direction:column;gap:5px;">
+                              <sc-for list="{{ blk.items }}" as="b" hint-placeholder-count="2">
+                                <li style="font-size:17px;line-height:1.5;color:#5C4A55;">{{ b }}</li>
+                              </sc-for>
+                            </ul>
+                          </sc-if>
+                          <sc-if value="{{ blk.isCode }}" hint-placeholder-val="{{ false }}">
+                            <div style="margin:0 0 12px;border:2px solid #2B1B33;background:#241B2E;box-shadow:3px 3px 0 rgba(43,27,51,0.3);max-width:620px;overflow:hidden;">
+                              <div style="font-family:'Silkscreen',monospace;font-size:9px;color:#FFD9EA;background:linear-gradient(90deg,#8E6FB8,#C9739E);border-bottom:2px solid #2B1B33;padding:4px 10px;">{{ blk.lang }}</div>
+                              <pre style="margin:0;padding:12px 14px;overflow-x:auto;"><code style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;line-height:1.65;color:#F4D3E3;white-space:pre;">{{ blk.code }}</code></pre>
+                            </div>
+                          </sc-if>
+                          <sc-if value="{{ blk.isShot }}" hint-placeholder-val="{{ false }}">
+                            <figure style="margin:0 0 12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
+                              <img src="{{ blk.src }}" alt="{{ blk.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
+                              <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:9px;">{{ blk.caption }}</figcaption>
+                            </figure>
+                          </sc-if>
+                        </sc-for>
+                        <sc-if value="{{ sec.diagram }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin-top:12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:16px 14px;">
+                            <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2px solid #2B1B33;padding:4px 10px;margin:-16px -14px 14px;"><span style="display:inline-block;width:26px;height:25px;background:url('assets/sprites/lightbulb-sparkle.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-right:6px;"></span>homelab.dia<span style="display:inline-block;width:26px;height:25px;background:url('assets/sprites/lightbulb-sparkle.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-left:6px;"></span></div>
+                            <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:34px;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#E7418F;background:#FFE9F3;border:2px solid #2B1B33;padding:4px 8px;margin-right:12px;">public route</span>
+                              <div style="border:2px solid #2B1B33;background:#FFE9F3;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">👤 USER</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#D6F5F2;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">🌐 INTERNET</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#DCEBFF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">ROUTE 53</div>
+                              <div style="width:26px;height:3px;background:#2B1B33;"></div>
+                              <div style="position:relative;border:2px solid #2B1B33;background:#FFE9F3;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">CLOUDFRONT
+                                <div style="position:absolute;top:100%;left:50%;height:52px;border-left:3px dashed #2B1B33;"></div>
+                                <div style="position:absolute;top:100%;left:50%;margin:14px 0 0 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;white-space:nowrap;">origin ↓ lb</div>
+                              </div>
+                            </div>
+                            <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#7A5BC0;background:#F3E8FF;border:2px solid #2B1B33;padding:4px 8px;margin-right:12px;">management route</span>
+                              <div style="border:2px solid #2B1B33;background:#FFE6CF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">💻 MAC</div>
+                              <div style="width:30px;height:3px;background:#2B1B33;"></div>
+                              <div style="border:2px solid #2B1B33;background:#F3E8FF;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:8px 12px;font-family:'Silkscreen',monospace;font-size:10px;color:#5C4A55;text-align:center;">ROUTER<br><span style="color:#9B7BD8;">unifi</span></div>
+                              <div style="display:flex;flex-direction:column;align-items:center;">
+                                <span style="font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;">vpn</span>
+                                <div style="width:44px;height:0;border-top:3px dashed #2B1B33;"></div>
+                              </div>
+                              <div style="border:2px dashed #2B1B33;background:#FFF6D8;box-shadow:2px 2px 0 rgba(43,27,51,0.25);padding:10px 12px;text-align:center;">
+                                <div style="font-family:'Silkscreen',monospace;font-size:9px;color:#B8912E;margin-bottom:6px;">☁ AWS VPC</div>
+                                <div style="border:2px dotted #B8912E;background:rgba(255,255,255,0.5);padding:6px 8px;margin-bottom:0;">
+                                  <div style="font-family:'Silkscreen',monospace;font-size:8px;color:#B8912E;margin-bottom:4px;">subnet</div>
+                                  <div style="display:flex;gap:0;justify-content:center;align-items:center;flex-wrap:wrap;">
+                                    <div style="border:2px solid #2B1B33;background:#DCEBFF;padding:4px 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#5C4A55;">LOAD<br>BALANCER</div>
+                                    <div style="width:22px;height:3px;background:#2B1B33;"></div>
+                                    <div style="border:2px solid #2B1B33;background:#D6F5F2;padding:4px 8px;font-family:'Silkscreen',monospace;font-size:8px;color:#5C4A55;">ENI</div>
+                                  </div>
+                                </div>
+                                <div style="display:flex;justify-content:center;"><div style="height:16px;border-left:3px dashed #2B1B33;"></div></div>
+                                <div style="display:flex;gap:10px;align-items:stretch;justify-content:center;flex-wrap:wrap;">
+                                  <div style="border:2px solid #2B1B33;background:#E8FBF0;padding:6px 10px;font-family:'Silkscreen',monospace;font-size:9px;color:#5C4A55;">EC2<br><span style="color:#9B7BD8;">k8s cluster</span><br><span style="color:#C9739E;">1 node</span>
+                                    <div style="display:flex;gap:3px;justify-content:center;margin-top:5px;">
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;" title="pod"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                      <span style="width:11px;height:11px;background:#F999C2;border:2px solid #2B1B33;"></span>
+                                    </div>
+                                    <span style="color:#2E7D54;">5 pods · nginx</span>
+                                  </div>
+                                  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:8px;color:#C9739E;">iam role</span>
+                                    <div style="width:34px;height:0;border-top:3px dashed #2B1B33;"></div>
+                                  </div>
+                                  <div style="border:2px solid #2B1B33;background:#FFFFFF;padding:6px 10px;font-family:'Silkscreen',monospace;font-size:9px;color:#5C4A55;display:flex;flex-direction:column;justify-content:center;">🪣<br>S3<br><span style="color:#9B7BD8;">bucket</span></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </sc-if>
+                      </section>
+                    </sc-for>
+                  </div>
+                </article>
+              </sc-for>
+
+              <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> comments.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                  <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;">{{ commentCount }} comment{{ commentPlural }}</span>
+                </div>
+                <div style="padding:26px 30px 30px;">
+                  <sc-if value="{{ noComments }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:3px dashed #F4A9C9;padding:34px 20px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#C9739E;">no comments yet ~ be the first ♥</div>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
+                      <div style="border-bottom:1.5px dotted #F4D3E3;padding-bottom:12px;">
+                        <div style="display:flex;gap:12px;align-items:flex-start;">
+                          <span style="flex:0 0 34px;width:34px;height:40px;background-image:{{ c.avatar }};background-repeat:no-repeat;background-position:center;background-size:34px 40px;image-rendering:pixelated;"></span>
+                          <div style="flex:1 1 auto;min-width:0;">
+                            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+                              <span style="font-family:'Silkscreen',monospace;font-size:14px;color:#E7418F;">{{ c.name }}</span>
+                              <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#C9A9B9;">{{ c.when }}</span>
+                            </div>
+                            <p style="font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.6;color:#5C4A55;margin:7px 0 0;">{{ c.text }}</p>
+                            <sc-if value="{{ c.canReply }}" hint-placeholder-val="{{ true }}">
+                              <sc-if value="{{ c.notReplying }}" hint-placeholder-val="{{ true }}">
+                                <button onClick="{{ c.startReply }}" style="{{ replyBtnStyle }}">reply</button>
+                              </sc-if>
+                            </sc-if>
+                          </div>
+                        </div>
+
+                        <sc-if value="{{ c.hasReplies }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:12px 0 0 30px;border-left:3px solid #F4B4D4;padding-left:16px;display:flex;flex-direction:column;gap:12px;">
+                            <sc-for list="{{ c.replies }}" as="r" hint-placeholder-count="1">
+                              <div style="display:flex;gap:10px;align-items:flex-start;">
+                                <span style="flex:0 0 17px;width:17px;height:20px;background-image:{{ r.avatar }};background-repeat:no-repeat;background-position:center;background-size:17px 20px;image-rendering:pixelated;"></span>
+                                <div style="flex:1 1 auto;min-width:0;">
+                                  <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#B4487E;">{{ r.name }}</span>
+                                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9A9B9;">{{ r.when }}</span>
+                                  </div>
+                                  <p style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;line-height:1.6;color:#5C4A55;margin:5px 0 0;">{{ r.text }}</p>
+                                </div>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+
+                        <sc-if value="{{ c.isReplying }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:12px 0 0 30px;border-left:3px solid #F4B4D4;padding-left:16px;">
+                            <div style="background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF;padding:12px 14px;">
+                              <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#9B7BD8;margin-bottom:9px;">replying to {{ c.name }}</div>
+                              <input type="text" placeholder="your name" value="{{ replyName }}" onInput="{{ onReplyName }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#5C4A55;background:#FFFFFF;border:2px solid #2B1B33;padding:9px 11px;margin-bottom:9px;">
+                              <textarea rows="3" placeholder="say something back..." value="{{ replyText }}" onInput="{{ onReplyText }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.6;color:#5C4A55;background:#FFFFFF;border:2px solid #2B1B33;padding:10px 11px;resize:vertical;"></textarea>
+                              <div style="display:flex;gap:9px;margin-top:10px;">
+                                <button onClick="{{ sendReply }}" style="{{ replyBtnStyle }}">post reply</button>
+                                <button onClick="{{ cancelReply }}" style="{{ replyBtnStyle }}">cancel</button>
+                              </div>
+                            </div>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="margin-top:18px;background:#FFE9F3;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4;padding:14px 16px;">
+                    <div style="font-family:'Silkscreen',monospace;font-size:15px;color:#9B7BD8;margin-bottom:14px;"><span style="display:inline-block;width:34px;height:26px;background:url('assets/sprites/envelope-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-right:11px;"></span>leave a note<span style="display:inline-block;width:34px;height:26px;background:url('assets/sprites/envelope-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-8px;margin-left:11px;"></span></div>
+                    <input type="text" placeholder="your name" value="{{ draftName }}" onInput="{{ onName }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#5C4A55;background:#FFF7FB;border:3px solid #2B1B33;box-shadow:inset 3px 3px 0 #E4C9D6;padding:13px 15px;margin-bottom:12px;">
+                    <textarea rows="4" placeholder="say something nice..." value="{{ draftText }}" onInput="{{ onText }}" style="width:100%;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.6;color:#5C4A55;background:#FFF7FB;border:3px solid #2B1B33;box-shadow:inset 3px 3px 0 #E4C9D6;padding:14px 15px;resize:vertical;"></textarea>
+                    <div style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
+                      <button onClick="{{ postComment }}" style="{{ postBtnStyle }}"><span style="display:inline-block;width:36px;height:45px;background:url('assets/sprites/mailbox.gif') no-repeat center / contain;image-rendering:pixelated;margin-right:12px;flex:0 0 auto;"></span>post it</button>
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#C9739E;">{{ commentStatus }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isAssignments }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> assignments.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <div style="padding:22px;">
+                <p style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;text-align:center;">coursework and deliverables for the internship course ~ ♥</p>
+                <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span> deliverables <span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span></h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <sc-for list="{{ assignments }}" as="a" hint-placeholder-count="3">
+                    <div>
+                      <div style="display:flex;align-items:baseline;gap:10px;background:linear-gradient(90deg,#F999C2,#C9B6F2);border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);color:#fff;padding:4px 10px;flex-wrap:wrap;">
+                        <sc-if value="{{ a.isSuperseded }}" hint-placeholder-val="{{ false }}">
+                          <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span><span class="struck" style="font-family:'Silkscreen',monospace;font-size:11px;margin:0 7px;">{{ a.title }}</span><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span>
+                        </sc-if>
+                        <sc-if value="{{ a.notSuperseded }}" hint-placeholder-val="{{ true }}">
+                          <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span><span style="font-family:'Silkscreen',monospace;font-size:11px;margin:0 7px;">{{ a.title }}</span><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span>
+                        </sc-if>
+                        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;">{{ a.due }}</span>
+                      </div>
+                      <div style="padding:10px 12px 12px;border-bottom:2px dotted #F4A9C9;">
+                        <div style="font-size:13.5px;line-height:1.7;color:#5C4A55;">{{ a.note }}</div>
+                        <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+                          <sc-if value="{{ a.hasIcon }}" hint-placeholder-val="{{ true }}">
+                            <span style="width:{{ a.iconW }}px;height:{{ a.iconH }}px;background-image:{{ a.icon }};background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;flex:0 0 auto;"></span>
+                          </sc-if>
+                          <span style="font-family:'Silkscreen',monospace;font-size:9px;color:{{ a.statusInk }};background:{{ a.statusBg }};border:2px solid #2B1B33;box-shadow:2px 2px 0 rgba(43,27,51,0.25);display:inline-block;padding:3px 9px;">{{ a.status }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
+            <img class="cat-peek" src="assets/sprites/cat-peek.png" alt="" width="300" height="300">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              
+              <div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> work.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <sc-if value="{{ hasWork }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:22px 26px 26px;">
+                  <sc-for list="{{ workSections }}" as="sec" hint-placeholder-count="2">
+                    <section style="margin-top:14px;min-width:0;">
+                      <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:11.5px;margin:0 0 6px;color:#9B7BD8;">♪ {{ sec.title }}</h3>
+                      <sc-for list="{{ sec.blocks }}" as="blk" hint-placeholder-count="2">
+                        <sc-if value="{{ blk.isPara }}" hint-placeholder-val="{{ true }}">
+                          <p style="font-size:17px;line-height:1.5;margin:0 0 9px;color:#5C4A55;">{{ blk.text }}</p>
+                        </sc-if>
+                        <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+                          <ul style="margin:0 0 10px;padding-left:18px;">
+                            <sc-for list="{{ blk.items }}" as="item" hint-placeholder-count="2">
+                              <li style="font-size:17px;line-height:1.5;color:#5C4A55;margin-bottom:4px;">{{ item }}</li>
+                            </sc-for>
+                          </ul>
+                        </sc-if>
+                      </sc-for>
+                    </section>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noWork }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:40px 24px;text-align:center;">
+                <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;">
+                  <img src="assets/sprites/pinkwing-left.png" alt="" style="width:74px;image-rendering:pixelated;">
+                  <img src="assets/sprites/hourglass.gif" alt="" style="width:44px;image-rendering:pixelated;">
+                  <img src="assets/sprites/pinkwing-right.png" alt="" style="width:74px;image-rendering:pixelated;">
+                </div>
+                <div style="font-family:'Silkscreen',monospace;font-size:16px;color:#9B7BD8;margin-bottom:10px;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> coming soon <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.8;color:#C9739E;margin:0 auto;max-width:44ch;">onsite work begins monday, september 28. data center operations notes will land here ~ ♥</p>
+              </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);max-width:700px;margin:0 auto;">
+              <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> all_entries.exe <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                <span style="margin-left:auto;display:flex;gap:4px;">
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                  <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                </span>
+              </div>
+              <div style="padding:18px 22px;">
+                <p style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;text-align:center;">every journal entry this semester, newest first ~</p>
+                <sc-for list="{{ months }}" as="mo" hint-placeholder-count="2">
+                  <section style="margin-bottom:20px;">
+                    <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:12px;margin:0 0 6px;color:#fff;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-radius:0;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25), 3px 3px 0 rgba(43,27,51,0.3);padding:4px 12px;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> {{ mo.name }} <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></h2>
+                    <div style="display:flex;flex-direction:column;">
+                      <sc-for list="{{ mo.items }}" as="it" hint-placeholder-count="4">
+                        <button onClick="{{ it.open }}" style="display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1.5px dotted #F4D3E3;padding:7px 6px;cursor:pointer;font-size:17px;color:#5C4A55;border-radius:0;" style-hover="background:#FFE9F3;">
+                          <span style="color:#E7418F;font-size:17px;">♡ {{ it.week }}</span>
+                          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8A6E80;">{{ it.teaser }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </section>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding-top: 42px; position: relative">
+
+              <div data-b="w" style="position:relative;flex:1 1 250px;min-width:240px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> weeks.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></div>
+                <div style="padding:8px;">
+                  <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+                    <button class="week-row" onClick="{{ w.onSelect }}" style="{{ w.rowStyle }}">
+                      <span style="display:flex;align-items:baseline;gap:8px;width:100%;">
+                        <span style="font-weight:400;font-size:16px;min-width:52px;text-align:left;">{{ w.label }}</span>
+                        <sc-if value="{{ w.isStart }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;background:#C9F2DC;color:#2E7D54;padding:1px 6px;border-radius:0;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.7), inset -1px -1px 0 rgba(43,27,51,0.2);letter-spacing:0.5px;">ONSITE</span>
+                        </sc-if>
+                        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;">{{ w.hoursLabel }}</span>
+                      </span>
+                      <span style="display:block;position:relative;height:16px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(43,27,51,0.15);margin-top:5px;width:100%;box-sizing:border-box;">
+                        <span style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#E7418F 0 8px,transparent 8px 11px);width:{{ w.barWidth }};"></span>
+                        <span style="position:absolute;top:-4px;bottom:-4px;width:3px;background:#9B7BD8;border:1px solid #2B1B33;box-sizing:border-box;left:{{ targetPos }};"></span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div data-b="t" style="position:relative;flex:2 1 380px;min-width:300px;background:#FFF7FB;border:2.5px solid #2B1B33;border-radius:0;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);">
+                
+                <div style="position:relative;background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;display:flex;align-items:center;gap:10px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> timelog_{{ sel.week }}.log <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span>
+                  <span style="margin-left:auto;display:flex;gap:4px;">
+                    <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">−</span>
+                    <span style="width:17px;height:15px;background:#FFF7FB;border:2px solid #2B1B33;border-radius:0;box-sizing:border-box;box-shadow:inset 1px 1px 0 #FFD9EA, inset -1px -1px 0 #E45A9E;display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9739E;">×</span>
+                  </span>
+                </div>
+                <div style="padding:18px 22px;">
+                <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
+                  <div>
+                    <h2 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:15px;margin:0;color:#E7418F;">week of {{ sel.week }}</h2>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:3px;">{{ sel.range }}</div>
+                  </div>
+                  <div style="margin-left:auto;text-align:right;">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;line-height:1;color:#E7418F;">{{ sel.total }}</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B7BD8;margin-top:3px;">of 15:00 target</div>
+                  </div>
+                </div>
+
+                <sc-if value="{{ sel.shortfall }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;background:#FFE9F3;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 4px 4px 0 rgba(43,27,51,0.25);padding:12px 14px;text-align:center;">
+                    <img src="assets/sprites/caution.png" alt="" style="width:26px;flex:0 0 auto;image-rendering:pixelated;">
+                    <span style="font-family:'Silkscreen',monospace;font-size:10px;line-height:1.7;color:#C2185B;">{{ sel.shortfallNote }}</span>
+                    <img src="assets/sprites/caution.png" alt="" style="width:26px;flex:0 0 auto;image-rendering:pixelated;">
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ sel.met }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;background:#E9F6EE;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #A9CFBA, 4px 4px 0 rgba(43,27,51,0.25);padding:12px 14px;text-align:center;">
+                    <img src="assets/sprites/accepted.png" alt="" style="width:24px;flex:0 0 auto;image-rendering:pixelated;">
+                    <span style="font-family:'Silkscreen',monospace;font-size:10px;line-height:1.7;color:#2E7D55;">{{ sel.metNote }}</span>
+                    <img src="assets/sprites/accepted.png" alt="" style="width:24px;flex:0 0 auto;image-rendering:pixelated;">
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ sel.empty }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:24px;border:2px dashed #F4A9C9;border-radius:0;padding:24px 30px;text-align:center;color:#C9739E;font-family:'IBM Plex Mono',monospace;font-size:12px;"><img src="assets/sprites/sleepy-cat.png" alt="" style="width:130px;display:block;margin:0 auto 10px;image-rendering:pixelated;">nothing logged this week ~ ♥</div>
+                </sc-if>
+
+                <sc-if value="{{ sel.hasData }}" hint-placeholder-val="{{ true }}">
+                  <section style="margin-top:22px;">
+                    <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span> by task <span style="display:inline-block;width:20px;height:20px;background:url('assets/ui/pixel-star.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-4px;"></span></h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <sc-for list="{{ sel.projects }}" as="p" hint-placeholder-count="5">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                          <span style="flex:0 0 128px;font-size:16px;font-weight:400;color:#5C4A55;">{{ p.name }}</span>
+                          <span style="flex:1;position:relative;height:18px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(43,27,51,0.15);min-width:60px;box-sizing:border-box;">
+                            <span style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#9B7BD8 0 8px,transparent 8px 11px);width:{{ p.w }};"></span>
+                          </span>
+                          <span style="flex:0 0 44px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;">{{ p.hours }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </section>
+
+                  <section style="margin-top:24px;">
+                    <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 6px;color:#9B7BD8;"><span style="display:inline-block;width:24px;height:24px;background:url('assets/sprites/calendar.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-6px;"></span> by day <span style="display:inline-block;width:24px;height:24px;background:url('assets/sprites/calendar.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-6px;"></span></h3>
+                    <sc-for list="{{ sel.days }}" as="d" hint-placeholder-count="4">
+                      <div style="margin-top:14px;">
+                        <div style="display:flex;align-items:baseline;gap:10px;background:linear-gradient(90deg,#E7418F,#9B7BD8);color:#fff;padding:5px 10px;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(43,27,51,0.3), 3px 3px 0 rgba(43,27,51,0.25);">
+                          <span style="font-family:'Silkscreen',monospace;font-weight:700;font-size:11px;">{{ d.name }}</span>
+                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;opacity:0.9;">{{ d.date }}</span>
+                          <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;">{{ d.total }}</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;">
+                          <sc-for list="{{ d.entries }}" as="e" hint-placeholder-count="2">
+                            <div style="{{ e.rowStyle }}">
+                              <sc-if value="{{ e.special }}" hint-placeholder-val="{{ false }}">
+                                <span style="position:absolute;top:-10px;left:-8px;width:22px;height:22px;background:url('assets/sparkles/sparkle-yellow.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.1s steps(2) infinite;"></span>
+                                <span style="position:absolute;top:-12px;right:14%;width:18px;height:18px;background:url('assets/sparkles/sparkle-pink.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.4s steps(2) infinite 0.3s;"></span>
+                                <span style="position:absolute;bottom:-9px;right:-8px;width:22px;height:22px;background:url('assets/sparkles/sparkle-purple.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.2s steps(2) infinite 0.6s;"></span>
+                                <span style="position:absolute;bottom:-10px;left:22%;width:16px;height:16px;background:url('assets/sparkles/sparkle-yellow.png') no-repeat center / contain;image-rendering:pixelated;animation:twinkle 1.5s steps(2) infinite 0.9s;"></span>
+                              </sc-if>
+                              <span style="flex:0 0 44px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">{{ e.dur }}</span>
+                              <span style="flex:0 0 118px;font-size:16px;font-weight:400;color:#9B7BD8;">{{ e.project }}<sc-if value="{{ e.hasSprite }}" hint-placeholder-val="{{ false }}"><img src="{{ e.sprite }}" alt="" style="display:block;width:92px;height:80px;image-rendering:pixelated;margin-top:6px;"></sc-if></span>
+                              <span style="flex:1 1 220px;min-width:200px;">
+                                <span style="display:block;font-size:16.5px;font-weight:400;color:#5C4A55;">{{ e.task }}</span>
+                                <span style="display:block;font-size:16px;line-height:1.45;color:#8A6E80;margin-top:2px;">{{ e.notes }}</span>
+                                <span style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;">
+                                  <sc-for list="{{ e.tags }}" as="t" hint-placeholder-count="1">
+                                    <span style="font-family:'Silkscreen',monospace;font-size:9px;color:#2E7D54;background:#C9F2DC;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #E8FBF0, 2px 2px 0 rgba(43,27,51,0.25);padding:2px 8px;">♥ {{ t }} ♥</span>
+                                  </sc-for>
+                                </span>
+                              </span>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </section>
+                </sc-if>
+                </div>
+              </div>
+            <img src="assets/sprites/bongo-cat.gif" alt="" style="position: absolute; width: 138px; image-rendering: pixelated; margin-bottom: -74px; z-index: 20; pointer-events: none; left: 1131px; top: -54px"></div>
+          </sc-if>
+        
+            <div style="position:sticky;bottom:0;z-index:40;display:flex;justify-content:flex-end;align-items:center;gap:9px;pointer-events:none;margin-top:18px;height:0;">
+              <button id="scrollring" aria-label="Scroll" title="Scroll to top"
+                style="pointer-events:auto;opacity:0;transition:opacity .22s ease;transform:translateY(-52px);width:46px;height:46px;padding:0;cursor:pointer;background:none;border:0;display:block;">
+                <svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true" shape-rendering="crispEdges">
+                  <circle cx="23" cy="23" r="19" fill="#FFF3F8" stroke="#F4B4D4" stroke-width="4"/>
+                  <circle id="ringarc" cx="23" cy="23" r="19" fill="none" stroke="#E7418F" stroke-width="4"
+                          stroke-linecap="butt" transform="rotate(-90 23 23)" stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
+                  <g id="ringarrow" fill="#E7418F"><rect x="20.6" y="13.4" width="4.8" height="2.4"/><rect x="18.2" y="15.8" width="9.6" height="2.4"/><rect x="15.8" y="18.2" width="14.399999999999999" height="2.4"/><rect x="13.4" y="20.6" width="19.2" height="2.4"/><rect x="20.6" y="23.0" width="4.8" height="2.4"/><rect x="20.6" y="25.4" width="4.8" height="2.4"/><rect x="20.6" y="27.799999999999997" width="4.8" height="2.4"/><rect x="20.6" y="30.200000000000003" width="4.8" height="2.4"/></g>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200},&quot;weekTarget&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:15,&quot;min&quot;:5,&quot;max&quot;:40,&quot;unit&quot;:&quot;h&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { view: 'index', sel: 0, loading: false, loadPct: 0, loadingLabel: '', loadingView: '',
+    draftName: '', draftText: '',
+    comments: [], commentStatus: '', posting: false, loadedComments: false,
+    replyTo: null, replyParent: null, replyName: '', replyText: '' };
+
+  /* ---- comments, stored in Supabase ---- */
+  stamp(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase()
+      + ' \u00b7 ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  }
+  shape(rows) {
+    return (rows || []).map(r => ({
+      id: r.id,
+      parentId: r.parent_id || null,
+      name: r.name || 'anonymous',
+      when: this.stamp(r.created_at),
+      text: r.text
+    }));
+  }
+  /* Top-level comments newest first, each with its replies oldest first
+     underneath, so a conversation reads downward the way it happened. */
+  thread(list) {
+    const tops = list.filter(c => !c.parentId);
+    const kids = list.filter(c => c.parentId);
+    return tops.map((c, i) => {
+      // key by id when there is one, otherwise by position, so two comments
+      // can never both match the open reply form
+      const key = (c.id != null) ? 'c' + c.id : 'i' + i;
+      const open = this.state.replyTo != null && this.state.replyTo === key;
+      return Object.assign({}, c, {
+        avatar: this.avatarFor(),
+        isReplying: open,
+        notReplying: !open,
+        canReply: c.id != null,
+        startReply: () => this.setState({
+          replyTo: key, replyParent: c.id, replyName: '', replyText: ''
+        }),
+        replies: kids.filter(k => k.parentId === c.id)
+                     .sort((a, b) => (a.id || 0) - (b.id || 0))
+                     .map(k => Object.assign({}, k, { avatar: this.avatarFor() })),
+        hasReplies: kids.some(k => k.parentId === c.id)
+      });
+    });
+  }
+  avatarFor() {
+    return "url('assets/sprites/avatar.png')";
+  }
+  sendComment(text, name, parentId) {
+    const table = window.sb.from('comments');
+    const withParent = () => window.sb.from('comments')
+      .insert({ name, text, parent_id: parentId })
+      .select('id,name,text,created_at,parent_id').single();
+    const plain = () => window.sb.from('comments')
+      .insert({ name, text })
+      .select('id,name,text,created_at').single();
+    // A reply needs the column. A top-level comment does not, so if the
+    // database has not had parent_id added yet, post it without.
+    if (parentId != null) return withParent();
+    return withParent().then(res => {
+      const msg = res.error && (res.error.message || '');
+      return /parent_id|column/i.test(msg) ? plain() : res;
+    }).catch(() => plain());
+  }
+  loadComments() {
+    if (this.state.loadedComments) return;
+    this.setState({ loadedComments: true });
+    if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+    const load = (cols) => window.sb.from('comments').select(cols)
+      .order('created_at', { ascending: false }).limit(400);
+    load('id,name,text,created_at,parent_id')
+      .then(res => {
+        const msg = res.error && (res.error.message || '');
+        // no parent_id column yet? read without it, still keeping the id
+        return /parent_id|column/i.test(msg) ? load('id,name,text,created_at') : res;
+      })
+      .then(({ data, error }) => {
+        if (error) { this.setState({ commentStatus: 'could not load comments' }); return; }
+        this.setState({ comments: this.shape(data), commentStatus: '' });
+      })
+      .catch(() => this.setState({ commentStatus: 'could not load comments' }));
+  }
+  /* ---- URL routing: every view and every entry gets its own link ---- */
+  _views = ['index', 'journal', 'log', 'assignments', 'work'];
+  setHash(view) {
+    const url = (view === 'index') ? location.pathname + location.search : '#' + view;
+    history.replaceState(null, '', url);
+  }
+  scrollToAnchor(id, smooth) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }, 90);
+  }
+  applyHash(initial) {
+    const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+    if (!raw) { if (!initial && this.state.view !== 'index') this.setState({ view: 'index', loading: false }); return; }
+    if (this._views.indexOf(raw) >= 0) {
+      if (this.state.view !== raw) this.setState({ view: raw, loading: false });
+      return;
+    }
+    /* anything else is treated as an entry anchor, e.g. #september-13 */
+    if (this.state.view !== 'journal') {
+      this.setState({ view: 'journal', loading: false });
+      this.scrollToAnchor(raw, !initial);
+    } else {
+      this.scrollToAnchor(raw, !initial);
+    }
+  }
+  goView(view, after) {
+    if (this.state.view === view) return;
+    const labels = { index: 'all_entries.exe', journal: 'journal.txt', log: 'timelog.log' };
+    clearInterval(this._loadTimer);
+    this.setState({ loading: true, loadPct: 0, loadingLabel: labels[view] || view, loadingView: view });
+    let pct = 0;
+    this._loadTimer = setInterval(() => {
+      pct += 5 + Math.floor(Math.random() * 8);
+      if (pct >= 100) {
+        clearInterval(this._loadTimer);
+        this.setState({ loading: false, loadPct: 100, view });
+        if (after) { after(); } else { this.setHash(view); }
+      } else {
+        this.setState({ loadPct: pct });
+      }
+    }, 170);
+  }
+  /* The ring shows how far down the pane you are. It appears while you scroll
+     and fades out once you stop, so it is not sitting on the page permanently. */
+  /* ---- sound: square-wave blips, synthesised, no audio files ----
+     The context can only start after a real click, so it is created lazily.
+     Muted state is remembered per visitor. */
+  audio() {
+    if (this._ac === undefined) {
+      try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { this._ac = null; }
+    }
+    if (this._ac && this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  muted() {
+    if (this._muted === undefined) {
+      try { this._muted = localStorage.getItem('nb-muted') === '1'; }
+      catch (e) { this._muted = false; }
+    }
+    return this._muted;
+  }
+  setMuted(v) {
+    this._muted = v;
+    try { localStorage.setItem('nb-muted', v ? '1' : '0'); } catch (e) {}
+    const b = document.getElementById('soundtoggle');
+    const lbl = b && b.querySelector('#soundlabel');
+    if (lbl) lbl.textContent = v ? 'off' : 'on';
+  }
+  /* one short square-wave tone */
+  tone(from, to, ms, vol, delay) {
+    const ac = this.audio();
+    if (!ac || this.muted()) return;
+    const t0 = ac.currentTime + (delay || 0);
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(from, t0);
+    osc.frequency.linearRampToValueAtTime(to, t0 + ms / 1000);
+    // a quick attack and decay keeps it clicky rather than beepy
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t0);
+    osc.stop(t0 + ms / 1000 + 0.02);
+  }
+  sfx(kind) {
+    if (kind === 'clunk')      this.tone(190, 95, 90, 0.07);           // heavy button
+    else if (kind === 'blip')  this.tone(540, 800, 55, 0.05);          // tab / nav
+    else if (kind === 'tick')  this.tone(880, 880, 28, 0.035);         // small control
+    else if (kind === 'post') { this.tone(440, 460, 70, 0.06);
+                                this.tone(660, 700, 110, 0.06, 0.07); } // two-note confirm
+    else if (kind === 'thunk') this.tone(150, 70, 120, 0.06);          // heavy / negative
+  }
+  wireSound() {
+    if (this._soundWired) return;
+    this._soundWired = true;
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('button, a, [role="tab"]');
+      if (!el || el.id === 'soundtoggle') return;
+      const label = (el.textContent || '').toLowerCase();
+      if (el.id === 'scrollring')            this.sfx('tick');
+      else if (/post it|post reply/.test(label)) this.sfx('post');
+      else if (/cancel/.test(label))         this.sfx('thunk');
+      else if (/reply/.test(label))          this.sfx('blip');
+      else if (el.tagName === 'BUTTON')      this.sfx('clunk');
+      else                                   this.sfx('blip');
+    }, true);
+  }
+  wireScrollRing() {
+    this.wireSound();
+    setTimeout(() => {
+      const pane = document.getElementById('scroller');
+      const ring = document.getElementById('scrollring');
+      if (!pane || !ring || pane.dataset.ringWired) return;
+      pane.dataset.ringWired = '1';
+
+      const arc = ring.querySelector('#ringarc');
+      const arrow = ring.querySelector('#ringarrow');
+      const LEN = 2 * Math.PI * 19;
+      let hideTimer;
+
+      const paint = (reveal) => {
+        const max = pane.scrollHeight - pane.clientHeight;
+        if (max < 60) { ring.style.opacity = '0'; return; }
+        const pct = Math.min(Math.max(pane.scrollTop / max, 0), 1);
+        arc.style.strokeDashoffset = String(LEN * (1 - pct));
+        // past halfway the useful move is upward, before that it is downward
+        const up = pct > 0.5;
+        arrow.setAttribute('transform', up ? '' : 'rotate(180 23 23)');
+        ring.dataset.dir = up ? 'up' : 'down';
+        ring.title = up ? 'Scroll to top' : 'Scroll to bottom';
+        if (reveal) {
+          ring.style.opacity = '1';
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { ring.style.opacity = '0'; }, 1500);
+        }
+      };
+
+      pane.addEventListener('scroll', () => paint(true), { passive: true });
+      ring.addEventListener('mouseenter', () => { clearTimeout(hideTimer); ring.style.opacity = '1'; });
+      ring.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => { ring.style.opacity = '0'; }, 900); });
+      ring.addEventListener('focus', () => { ring.style.opacity = '1'; });
+      ring.addEventListener('click', () => this.scrollPane(ring.dataset.dir === 'up' ? 0 : 1));
+
+      this.setMuted(this.muted());                   // paint the saved state
+      paint(false);
+    }, 80);
+  }
+  scrollPane(toEnd) {
+    const el = document.getElementById('scroller');
+    if (!el) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ top: toEnd ? el.scrollHeight : 0, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  componentWillUnmount() {
+    clearInterval(this._loadTimer);
+    document.removeEventListener('click', this._burst, true);
+    window.removeEventListener('hashchange', this._onHash);
+  }
+  componentDidMount() {
+    this._onHash = () => this.applyHash(false);
+    window.addEventListener('hashchange', this._onHash);
+    this.applyHash(true);
+    this._burst = (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const img = document.createElement('div');
+      const s = img.style;
+      const picks = ['click-sparkles'];
+      this._bowIdx = ((this._bowIdx ?? -1) + 1) % picks.length;
+      const pick = picks[this._bowIdx];
+      s.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:60px;height:60px;image-rendering:pixelated;background:url(assets/sprites/' + pick + '.png) no-repeat center / contain;animation:clickburst 0.45s steps(4) forwards;';
+      s.left = (e.clientX - 30) + 'px'; s.top = (e.clientY - 30) + 'px';
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 500);
+    };
+    document.addEventListener('click', this._burst, true);
+
+  }
+  getSparkles() {
+    if (this._sparkles) return this._sparkles;
+    const srcs = ['assets/sparkles/sparkle-pink.png','assets/sparkles/sparkle-purple.png','assets/sparkles/sparkle-yellow.png'];
+    const rnd = (a,b) => a + Math.random() * (b - a);
+    const out = [];
+    const slotsPerSide = 8, slotH = 100 / slotsPerSide;
+    for (let i = 0; i < 0; i++) {
+      const onLeft = i % 2 === 0;
+      const isSprite = i % 2 === 1;
+      const slot = Math.floor(i / 2);
+      const w = Math.round(isSprite ? rnd(46, 54) : rnd(22, 32));
+      const style = {
+        position: 'absolute', zIndex: 0, pointerEvents: 'none', imageRendering: 'pixelated',
+        width: w + 'px', height: Math.round(w * 33 / 39) + 'px',
+        backgroundImage: "url('" + (isSprite ? ['assets/sprites/twin-hearts.png','assets/sprites/pink-bow.png','assets/sprites/purple-bow.png','assets/sprites/teacup.png','assets/sprites/big-pink-bow.png','assets/sprites/cake.png','assets/sprites/pusheen.png'][i % 7] : srcs[i % 3]) + "')",
+        backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center',
+        top: Math.min(slot * slotH + rnd(1, slotH - 9), 88).toFixed(1) + '%',
+        transform: 'rotate(' + Math.round(rnd(-20, 20)) + 'deg)',
+        animation: 'twinkle ' + rnd(1.8, 3.8).toFixed(2) + 's ease-in-out ' + rnd(0, 2.5).toFixed(2) + 's infinite'
+      };
+      style[onLeft ? 'left' : 'right'] = (isSprite ? rnd(0.2, 1.2) : rnd(1, 4)).toFixed(1) + '%';
+      if (isSprite) style.animation = 'twinkle ' + rnd(3.5, 6).toFixed(2) + 's ease-in-out ' + rnd(0, 3).toFixed(2) + 's infinite';
+      out.push({ style });
+    }
+    this._sparkles = out;
+    return out;
+  }
+  buildMonths() {
+    const mk = (week, anchor, teaser, hours) => ({ week, teaser, hours, open: () => {
+      this.goView('journal', () => setTimeout(() => { if (location.hash === '#' + anchor) location.hash = ''; location.hash = anchor; }, 60));
+    }});
+    return /*__MONTHS__*/;
+  }
+  renderVals() {
+    const target = this.props.weekTarget ?? 15;
+    const scaleH = 20;
+    const tabOn = { fontSize: 11, fontWeight: 700, padding: '7px 16px', cursor: 'pointer', color: '#7A3B5C', border: '2px solid #2B1B33', borderRadius: 0, fontFamily: "'Silkscreen',monospace", background: '#FFE3F0', backgroundImage: 'repeating-conic-gradient(#FFD9EA 0% 25%, #FFE3F0 0% 50%)', backgroundSize: '4px 4px', boxShadow: 'inset 2px 2px 0 #B4487E, inset -2px -2px 0 #FFF7FB' };
+    const tabOff = { fontSize: 11, fontWeight: 700, padding: '7px 16px', cursor: 'pointer', background: '#F999C2', color: '#7A3B5C', border: '2px solid #2B1B33', borderRadius: 0, fontFamily: "'Silkscreen',monospace", boxShadow: 'inset 2px 2px 0 #FFD9EA, inset 4px 4px 0 rgba(255,255,255,0.35), inset -2px -2px 0 #B4487E, inset -4px -4px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.4)' };
+
+    const labels = ['Aug 31','Sep 7','Sep 14','Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14'];
+    const ranges = ['August 31 to September 6, 2026','September 7 to 13, 2026','September 14 to 20, 2026','September 21 to 27, 2026','September 28 to October 4, 2026','October 5 to 11, 2026','October 12 to 18, 2026','October 19 to 25, 2026','October 26 to November 1, 2026','November 2 to 8, 2026','November 9 to 15, 2026','November 16 to 22, 2026','November 23 to 29, 2026','November 30 to December 6, 2026','December 7 to 13, 2026','December 14 to 20, 2026'];
+    const workSections = /*__WORK__*/;
+    /*__HOURS__*/
+    const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
+
+    const weeks = labels.map((label, i) => {
+      const h = hoursByWeek[i];
+      const has = h != null;
+      const seld = this.state.sel === i;
+      return {
+        label, isStart: i === 4,
+        hoursLabel: has ? fmt(h) : '—',
+        barWidth: has ? Math.min(h/scaleH*100,100).toFixed(1)+'%' : '0%',
+        onSelect: () => this.setState({ sel: i }),
+        rowStyle: {
+          display:'block', width:'100%', textAlign:'left', cursor:'pointer',
+          padding:'6px 9px', borderRadius:0,
+          border: seld ? '2px solid #2B1B33' : '2px solid transparent',
+          background: seld ? '#FFE9F3' : 'transparent',
+          boxShadow: seld ? 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 3px 3px 0 rgba(43,27,51,0.35)' : 'none',
+          color: has ? '#5C4A55' : '#C9A9B9', opacity: has || seld ? 1 : 0.75
+        }
+      };
+    });
+
+    
+    /*__WEEKS__*/
+    
+    
+    const selIdx = this.state.sel;
+    const h = hoursByWeek[selIdx];
+    const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : selIdx === 2 ? week2 : {
+      week: labels[selIdx], range: ranges[selIdx],
+      total: h != null ? fmt(h) : '0:00',
+      hasData: false, empty: true,
+      shortfall: h != null && h < target,
+      shortfallNote: h != null ? (target - h).toFixed(1).replace('.5',':30').replace('.0',':00') + ' short of the ' + target + ':00 target this week.' : '',
+      projects: [], days: []
+    };
+    sel.days = (sel.days || []).map(d => ({ ...d, entries: d.entries.map((e, i) => ({ ...e,
+      rowStyle: Object.assign({
+        display:'flex', gap:12, flexWrap:'wrap', padding:'9px 10px', borderBottom:'1.5px dotted #F4D3E3',
+        background: i % 2 === 0 ? '#FFFFFF' : '#FDF7FB', borderRadius:6
+      }, e.special ? {
+        background:'linear-gradient(90deg,#FFF6D8,#FFE9F3,#F3E8FF)', border:'2px solid #2B1B33', borderRadius:0,
+        boxShadow:'inset 2px 2px 0 #FFFDF2, inset -2px -2px 0 rgba(43,27,51,0.2), 3px 3px 0 rgba(43,27,51,0.25)',
+        animation:'offerglow 1.6s ease-in-out infinite', margin:'6px 0', position:'relative'
+      } : {}) })) }));
+
+    const scrollBtnStyle = { width: 34, height: 34, padding: 0, cursor: 'pointer',
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 11, lineHeight: 1, pointerEvents: 'auto',
+      color: '#7A3B5C', background: '#FBB1D4', border: '2.5px solid #2B1B33', borderRadius: 0,
+      boxShadow: 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #E45A9E, 3px 3px 0 rgba(43,27,51,0.35)' };
+
+    const postBtnStyle = { fontFamily: "'Silkscreen',monospace", fontSize: 15, padding: '14px 30px', cursor: 'pointer', color: '#7A3B5C', background: '#FBB1D4', border: '3px solid #2B1B33', borderRadius: 0, display: 'inline-flex', alignItems: 'center', boxShadow: 'inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #E45A9E, 4px 4px 0 rgba(43,27,51,0.35)' };
+
+    this.loadComments();
+    this.wireScrollRing();
+    return {
+      weeks, sel,
+      comments: this.thread(this.state.comments),
+      commentCount: this.state.comments.length,
+      noComments: this.state.comments.length === 0,
+      commentPlural: this.state.comments.length === 1 ? '' : 's',
+      anyReplying: this.state.replyTo !== null,
+      draftName: this.state.draftName,
+      draftText: this.state.draftText,
+      onName: (e) => this.setState({ draftName: e.target.value }),
+      onText: (e) => this.setState({ draftText: e.target.value }),
+      postBtnStyle,
+      scrollBtnStyle,
+      scrollUp: () => this.scrollPane(0),
+      scrollDown: () => this.scrollPane(1),
+      commentStatus: this.state.commentStatus,
+      postComment: () => {
+        if (this.state.posting) return;
+        const name = this.state.draftName.trim().slice(0, 40) || 'anonymous';
+        const text = this.state.draftText.trim().slice(0, 1000);
+        if (!text) return;
+        if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+        this.setState({ posting: true, commentStatus: 'posting...' });
+        this.sendComment(text, name, null)
+          .then(({ data, error }) => {
+            if (error) { this.setState({ posting: false, commentStatus: 'could not post, try again' }); return; }
+            this.setState({
+              comments: [...this.shape([data]), ...this.state.comments],
+              draftName: '', draftText: '', posting: false, commentStatus: ''
+            });
+          })
+          .catch(() => this.setState({ posting: false, commentStatus: 'could not post, try again' }));
+      },
+      replyName: this.state.replyName,
+      replyText: this.state.replyText,
+      onReplyName: (e) => this.setState({ replyName: e.target.value }),
+      onReplyText: (e) => this.setState({ replyText: e.target.value }),
+      cancelReply: () => this.setState({ replyTo: null, replyParent: null, replyName: '', replyText: '' }),
+      sendReply: () => {
+        if (this.state.posting) return;
+        const parentId = this.state.replyParent;
+        const name = this.state.replyName.trim().slice(0, 40) || 'anonymous';
+        const text = this.state.replyText.trim().slice(0, 1000);
+        if (!text || parentId == null) return;
+        if (!window.sb) { this.setState({ commentStatus: 'comments are not configured yet' }); return; }
+        this.setState({ posting: true, commentStatus: 'posting...' });
+        this.sendComment(text, name, parentId)
+          .then(({ data, error }) => {
+            if (error) { this.setState({ posting: false, commentStatus: 'could not reply, try again' }); return; }
+            this.setState({
+              comments: [...this.state.comments, ...this.shape([data])],
+              replyTo: null, replyParent: null, replyName: '', replyText: '', posting: false, commentStatus: ''
+            });
+          })
+          .catch(() => this.setState({ posting: false, commentStatus: 'could not reply, try again' }));
+      },
+      replyBtnStyle: { fontFamily: "'Silkscreen',monospace", fontSize: 9, padding: '5px 11px',
+        cursor: 'pointer', color: '#7A3B5C', background: '#FFE3F0', border: '2px solid #2B1B33',
+        borderRadius: 0, boxShadow: '2px 2px 0 rgba(43,27,51,0.3)' },
+      targetPos: (target/scaleH*100).toFixed(1) + '%',
+      isJournal: this.state.view === 'journal',
+      isLog: this.state.view === 'log',
+      isIndex: this.state.view === 'index',
+      lastUpdated: /*__UPDATED__*/,
+      isAssignments: this.state.view === 'assignments',
+      isWork: this.state.view === 'work',
+      workSections: workSections,
+      hasWork: workSections.length > 0,
+      noWork: workSections.length === 0,
+      showAssignments: () => this.goView('assignments'),
+      showWork: () => this.goView('work'),
+      assignments: /*__ASSIGNMENTS__*/,
+      showJournal: () => this.goView('journal'),
+      showLog: () => this.goView('log'),
+      showIndex: () => this.goView('index'),
+      sparkles: this.getSparkles(),
+      loading: this.state.loading,
+      notLoading: !this.state.loading,
+      loadPct: Math.min(this.state.loadPct, 100) + '%',
+      loadingLabel: this.state.loadingLabel,
+      loadingIsAssignments: this.state.loadingView === 'assignments',
+      loadingIsJournal: this.state.loadingView === 'journal',
+      loadingIsWork: this.state.loadingView === 'work',
+      loadingIsIndex: this.state.loadingView === 'index',
+      pageTitle: { journal: 'journal', log: 'time log', assignments: 'assignments', work: 'work log' }[this.state.view] || 'internship notebook',
+      loadingIsOther: !['assignments','journal','work','index'].includes(this.state.loadingView),
+      journalTabStyle: this.state.view === 'journal' ? tabOn : tabOff,
+      logTabStyle: this.state.view === 'log' ? tabOn : tabOff,
+      soundTabStyle: { ...(this.muted() ? tabOff : tabOn), padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '6px' },
+      soundLabel: this.muted() ? 'off' : 'on',
+      toggleSound: () => {
+        const next = !this.muted();
+        this.setMuted(next);
+        if (!next) this.sfx('blip');
+        this.setState({ soundTick: (this.state.soundTick || 0) + 1 });
+      },
+      indexTabStyle: this.state.view === 'index' ? tabOn : tabOff,
+      assignmentsTabStyle: this.state.view === 'assignments' ? tabOn : tabOff,
+      workTabStyle: this.state.view === 'work' ? tabOn : tabOff,
+      patternBg: "url('assets/patterns/pattern-" + (this.state.view === 'journal' || this.state.view === 'work' ? 'journal' : this.state.view === 'log' || this.state.view === 'assignments' ? 'log' : 'index') + ".png')",
+      months: this.buildMonths(),
+      posts: /*__POSTS__*/
+    };
+  }
+}
+</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#F676B8"/><rect x="30" y="34" width="40" height="30" fill="#FFF2F8" stroke="#2B1B33" stroke-width="3"/><rect x="30" y="34" width="40" height="8" fill="#E7418F"/><path d="M50 74 l-4-4 h8 z" fill="#2B1B33"/></svg></template>
+</body>
+</html>
