@@ -167,6 +167,9 @@ def read_work():
         if blocks and blocks[0]["isPara"] and "|" in blocks[0]["text"]:
             sec["meta"] = [f.strip() for f in blocks.pop(0)["text"].split("|") if f.strip()]
             sec["hasMeta"] = True
+    sections.reverse()                         # newest day first
+    for i, sec in enumerate(sections):
+        sec["open"] = i == 0                   # only the newest starts open
     return sections
 
 

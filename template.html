@@ -85,6 +85,13 @@
     border-color:#E7418F !important;background:#FFF2F8 !important;
     box-shadow:2px 2px 0 rgba(43,27,51,0.35) !important;}
   .week-row:active{transform:translate(1px,1px) !important;box-shadow:none !important;}
+  /* work log: one day per collapsible block, newest open */
+  .work-day > summary::-webkit-details-marker{display:none;}
+  .work-day > summary{padding:2px 0;}
+  .work-day[open] > summary .work-caret::after{content:"";}
+  .work-day[open] > summary .work-caret{visibility:hidden;position:relative;}
+  .work-day[open] > summary .work-caret::before{content:"−";visibility:visible;position:absolute;left:0;}
+  .work-day > summary:hover span{color:#C2185B;}
 </style>
 </helmet>
 <div style="position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;">
@@ -388,8 +395,11 @@
               <sc-if value="{{ hasWork }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:22px 26px 26px;">
                   <sc-for list="{{ workSections }}" as="sec" hint-placeholder-count="2">
-                    <section style="margin-top:18px;padding-top:16px;border-top:2px dashed #F4B4D4;min-width:0;">
-                      <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;margin:0 0 8px;color:#E7418F;">{{ sec.title }}</h3>
+                    <details class="work-day" open="{{ sec.open }}" style="margin-top:14px;padding-top:14px;border-top:2px dashed #F4B4D4;min-width:0;">
+                      <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
+                        <span class="work-caret" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E7418F;">+</span>
+                        <span style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;color:#E7418F;">{{ sec.title }}</span>
+                      </summary>
                       <sc-if value="{{ sec.hasMeta }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;">
                           <sc-for list="{{ sec.meta }}" as="field" hint-placeholder-count="3">
@@ -409,7 +419,7 @@
                           </ul>
                         </sc-if>
                       </sc-for>
-                    </section>
+                    </details>
                   </sc-for>
                 </div>
               </sc-if>
