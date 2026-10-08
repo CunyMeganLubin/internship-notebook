@@ -1,0 +1,78 @@
+{
+ "hours": 36.0,
+ "total": "36:00",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Onsite",
+   36.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Oct 5",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Came in early to catch the overnight shift before handover. Shadowed a vendor on a heat sink replacement, went through network topologies with a senior colleague, and stayed for turnover to the afternoon shift."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Oct 6",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Hardware tickets. Installed three DIMMs with supervision and shadowed a NIC replacement."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Oct 7",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Busy on the floor, so onboarding slides and internal software documentation. Followed a multi-team negotiation over a maintenance window and the procedure for bringing a machine down."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Oct 8",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Onsite, continuing onboarding material and floor work."
+    }
+   ]
+  }
+ ]
+}

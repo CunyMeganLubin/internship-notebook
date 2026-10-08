@@ -77,3 +77,34 @@ Today's desk puts me between two very senior people, and the arrangement is expl
 - He also said I am learning at a good pace for where I am. Useful to hear from someone who has watched plenty of people come through, since two weeks in I have no reliable sense of that myself.
 - Taking the week's lesson as: keep my notes organised, get the onboarding slides done, and do not hyperfixate on them.
 - The slides are a floor, not a ceiling. What has actually taught me the most so far is talking to people on other shifts and watching people doing tasks I have not been assigned yet.
+
+## october 6
+
+Tue Oct 6 | Piscataway | hardware tickets
+
+Shadowed hardware again, and this time I had my hands on the parts rather than watching over someone's shoulder.
+
+- Installed three DIMMs myself. First time physically handling the hardware instead of following along while someone else did it.
+- I did not do the DIMM shuffle part. That stayed with the person I was shadowing.
+- Everything around the install was the same sequence as always: identifiers matched against the ticket, confirmation the device was out of production, guided steps, then verification afterwards.
+- Shadowed a NIC replacement too, so two different components in one day.
+- Learned that tickets are not always written clearly. If the request is ambiguous, the ticket goes back to whoever raised it until there is enough detail to act on safely.
+- Sending it back is the correct move, not a delay. Guessing at what a vague ticket meant is how the wrong device gets touched.
+
+## october 7
+
+Wed Oct 7 | Piscataway | slides and documentation
+
+A hectic day on the floor, so not much shadowing. Spent it on the onboarding slides and reading the internal software documentation instead.
+
+- Quiet days are the ones to spend on the required material. The floor decides when shadowing is possible; the slides are always available.
+- Reading the documentation for the software that drives the procedures fills in the why behind steps I have only watched so far.
+- The hectic part was coordination rather than hands-on work: a back and forth between several teams trying to agree a maintenance window on a machine whose primary users are in Germany.
+- Time zones are part of change planning. A window that is quiet here is the middle of someone else's working day, so the schedule has to satisfy everyone who depends on the machine.
+- Part of the back and forth was another team moving the agreed window abruptly, which undoes the planning everyone else did around it and pushes the renegotiation back to the start.
+- The lesson for me: the window is a commitment to every team that depends on the machine, not a slot one team owns. Changing it unilaterally costs more than the change itself.
+- There was also a disagreement about the correct procedure for bringing the machine down in the first place, so the window was not the only thing unsettled.
+- Up to now the procedure has looked like a fixed thing you follow. Watching two teams disagree about which protocol applies showed me it is agreed on first, then followed.
+- Discrepancies like that are serious. Until everyone agrees on concrete next steps, nothing should move, because if the wrong call is made there is real exposure and someone has to answer for it.
+- That is why the process looks slow from outside. The caution is not bureaucracy, it is the cost of being wrong on a production machine other people depend on.
+- The stakes are commercial as well as technical. Downtime on a client's machine costs money and costs trust, and the client relationship is harder to repair than the hardware.
