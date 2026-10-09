@@ -108,3 +108,17 @@ A hectic day on the floor, so not much shadowing. Spent it on the onboarding sli
 - Discrepancies like that are serious. Until everyone agrees on concrete next steps, nothing should move, because if the wrong call is made there is real exposure and someone has to answer for it.
 - That is why the process looks slow from outside. The caution is not bureaucracy, it is the cost of being wrong on a production machine other people depend on.
 - The stakes are commercial as well as technical. Downtime on a client's machine costs money and costs trust, and the client relationship is harder to repair than the hardware.
+
+## october 8
+
+Thu Oct 8 | Piscataway | hardware tickets
+
+My second ticket of my own: a power drain, which comes down to unplugging the power cables from the device.
+
+- The physical action is trivial. Everything around it is not, and that is the point.
+- Same sequence as every other ticket. Identifiers checked against the request, confirmation the device is out of production, the guided steps, then verification.
+- A simple task on a production machine is still a production change. The risk lives in touching the wrong device, not in the difficulty of the work.
+- What the task actually asks of me is precision, not skill: follow the ticket, do exactly what it asks, and nothing it does not ask for.
+- That includes location before anything else: confirming the cabinet and the rack unit match the ticket. The right work in the wrong U is still the wrong device.
+- Spent the rest of the day going back over the power material. Standing in front of the equipment is a different thing from reading the slides, so I keep asking questions while I am in front of it.
+- The redundancy side is a lot to hold at once, and repetition is the only way it sticks. Easier to ask ten small questions on the floor than to re-read the deck.
