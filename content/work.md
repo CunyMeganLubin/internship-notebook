@@ -122,3 +122,12 @@ My second ticket of my own: a power drain, which comes down to unplugging the po
 - That includes location before anything else: confirming the cabinet and the rack unit match the ticket. The right work in the wrong U is still the wrong device.
 - Spent the rest of the day going back over the power material. Standing in front of the equipment is a different thing from reading the slides, so I keep asking questions while I am in front of it.
 - The redundancy side is a lot to hold at once, and repetition is the only way it sticks. Easier to ask ten small questions on the floor than to re-read the deck.
+
+## october 9
+
+Fri Oct 9 | Piscataway | hardware tickets
+
+Checked a power connection and traced it to a faulty PSU: the power cord would not seat properly and kept flapping loose.
+
+- Simple ticket, but it is the first one where the fault was not what the ticket described. The report was about the connection; the cause was the unit behind it.
+- A cord that will not stay seated is a symptom. The question is whether the problem is the cable, the socket or the PSU, and here it was the PSU.
