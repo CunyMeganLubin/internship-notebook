@@ -131,3 +131,14 @@ Checked a power connection and traced it to a faulty PSU: the power cord would n
 
 - Simple ticket, but it is the first one where the fault was not what the ticket described. The report was about the connection; the cause was the unit behind it.
 - A cord that will not stay seated is a symptom. The question is whether the problem is the cable, the socket or the PSU, and here it was the PSU.
+
+## october 11
+
+Sun Oct 11 | Ridge Road | 3:30 – 12:30 | shift 2
+
+First shift on the new rotation and at a different site. The hours take adjusting to, but less than I expected.
+
+- Offered to do turnover. That is normally picked up around six weeks in and I am at about nine days, so I asked rather than waited to be handed it.
+- Turnover is the part I understood earliest, from watching it from both sides in one day during onboarding. Volunteering for it was the obvious place to ask for more.
+- Steadily asking for more responsibility rather than waiting to be assigned it. So far the answer has been yes every time.
+- Everyone here has been generous with their time, which makes asking easy.

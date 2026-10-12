@@ -1,12 +1,12 @@
 {
- "hours": 36.0,
- "total": "36:00",
+ "hours": 51.0,
+ "total": "51:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
   [
    "Onsite",
-   36.0
+   51.0
   ]
  ],
  "days": [
@@ -71,6 +71,38 @@
       "Onsite"
      ],
      "notes": "Second ticket of my own, a power drain. Same procedure as any other change: identifiers checked, device confirmed out of production, guided steps, then verification."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Oct 9",
+   "total": "6:00",
+   "entries": [
+    {
+     "dur": "6:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Piscataway",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Checked a power connection and traced the fault to a faulty PSU. Left early with approval."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Oct 11",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Ridge Road",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "First shift on the new rotation, 3:30pm to 12:30am at a different site. Offered to take on turnover."
     }
    ]
   }
