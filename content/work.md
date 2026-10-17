@@ -142,3 +142,27 @@ First shift on the new rotation and at a different site. The hours take adjustin
 - Turnover is the part I understood earliest, from watching it from both sides in one day during onboarding. Volunteering for it was the obvious place to ask for more.
 - Steadily asking for more responsibility rather than waiting to be assigned it. So far the answer has been yes every time.
 - Everyone here has been generous with their time, which makes asking easy.
+
+## october 12
+
+Mon Oct 12 | Ridge Road | 3:30 – 12:30 | shift 2
+
+Learned how to do vendor follow-ups in Jira. Straightforward, and much less intimidating than I had built it up to be.
+
+- The whole skill is being concise: what was done, and what the next person needs to pick up.
+- It is written for two audiences at once, whoever works the ticket next and whoever takes turnover. Both need the same thing, which is the current state without having to reconstruct it.
+- Same principle as a ticket that gets sent back for being unclear, just from the other side. Now I am the one whose writing either saves someone time or costs them it.
+
+## october 13
+
+Tue Oct 13 | Ridge Road | 3:30 – 12:30 | shift 2
+
+A quiet shift with little coming through the queue. Started feeling unwell partway through.
+
+- Wednesday and Thursday were already days off, so the timing worked out.
+
+## october 16
+
+Fri Oct 16 | Ridge Road | 5 hours | shift 2
+
+Short shift. Worked five hours while still unwell.

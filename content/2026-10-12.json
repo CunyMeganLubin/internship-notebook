@@ -1,0 +1,62 @@
+{
+ "hours": 23.0,
+ "total": "23:00",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Onsite",
+   23.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Oct 12",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Ridge Road",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Afternoon shift. Learned vendor follow-ups in Jira: recording what was done and what the next person needs to pick up."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Oct 13",
+   "total": "9:00",
+   "entries": [
+    {
+     "dur": "9:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Ridge Road",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Quiet afternoon shift with little coming through the queue."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Oct 16",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "5:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Ridge Road",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Short shift, worked while unwell."
+    }
+   ]
+  }
+ ]
+}
