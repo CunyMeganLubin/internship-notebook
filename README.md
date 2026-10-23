@@ -196,19 +196,3 @@ git commit -m "Week of October 5"
 git push
 ```
 
-**Commit weekly, not in batches.** The dates in `git log` are what show the work
-happened across the semester rather than the week before grades are due. That
-evidence is only as good as the habit.
-
-## Publishing
-
-The site is live. Pushing to `main` redeploys it within about a minute, via
-`.github/workflows/publish.yml`.
-
-The repository is private; the published site is not. Anyone with the URL can read
-every entry. Two things follow from that:
-
-- Entries about the internship stay generalized: no hostnames, no customer names,
-  no internal tooling, no ticket numbers. See `REDACTION.md`.
-- `CREDITS.md` lists sprites whose licensing is unresolved. They are on a public
-  page now, so that list is worth working through.
