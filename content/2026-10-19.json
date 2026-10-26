@@ -1,19 +1,23 @@
 {
- "hours": 9.0,
- "total": "9:00",
- "shortfall": true,
- "shortfallNote": "6:00 short of the 15:00 target this week.",
+ "hours": 15.0,
+ "total": "15:00",
+ "shortfall": false,
+ "shortfallNote": "",
  "projects": [
   [
    "Coursework",
    9.0
+  ],
+  [
+   "Interview prep",
+   6.0
   ]
  ],
  "days": [
   {
    "name": "Monday",
    "date": "Oct 19",
-   "total": "4:00",
+   "total": "7:00",
    "entries": [
     {
      "dur": "4:00",
@@ -23,6 +27,15 @@
       "Coursework"
      ],
      "notes": "Wrote up journal entries and worked on the site."
+    },
+    {
+     "dur": "3:00",
+     "project": "NYPL",
+     "task": "Offer call and resignation",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Call with the recruiter to receive the offer, then notifying the agency and the site of my last day."
     }
    ]
   },
@@ -39,6 +52,22 @@
       "Coursework"
      ],
      "notes": "Course project work and a peer evaluation session with Rivka."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Oct 20",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "NYPL",
+     "task": "Onboarding paperwork",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Background check and employment verification paperwork for the new role."
     }
    ]
   }

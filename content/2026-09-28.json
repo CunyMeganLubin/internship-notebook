@@ -1,6 +1,6 @@
 {
- "hours": 45.0,
- "total": "45:00",
+ "hours": 51.0,
+ "total": "51:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
@@ -11,6 +11,10 @@
   [
    "Coursework",
    8.0
+  ],
+  [
+   "Interview prep",
+   6.0
   ],
   [
    "Interview",
@@ -37,7 +41,7 @@
   {
    "name": "Tuesday",
    "date": "Sep 29",
-   "total": "9:00",
+   "total": "11:00",
    "entries": [
     {
      "dur": "9:00",
@@ -47,13 +51,22 @@
       "Onsite"
      ],
      "notes": "Onboarding, day two."
+    },
+    {
+     "dur": "2:00",
+     "project": "NYPL",
+     "task": "Interview preparation",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Final preparation for the hiring manager interview: role research and questions to ask."
     }
    ]
   },
   {
    "name": "Wednesday",
    "date": "Sep 30",
-   "total": "4:00",
+   "total": "6:00",
    "entries": [
     {
      "dur": "1:00",
@@ -72,6 +85,15 @@
       "Coursework"
      ],
      "notes": "Wrote up the week's journal entries and worked on the site between the interview and the rest of the day."
+    },
+    {
+     "dur": "2:00",
+     "project": "NYPL",
+     "task": "Travel and follow-up",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Travel into Manhattan for the interview, and the follow-up note afterwards."
     }
    ]
   },
@@ -94,7 +116,7 @@
   {
    "name": "Friday",
    "date": "Oct 2",
-   "total": "9:00",
+   "total": "11:00",
    "entries": [
     {
      "dur": "9:00",
@@ -104,6 +126,15 @@
       "Onsite"
      ],
      "notes": "Onboarding, day four."
+    },
+    {
+     "dur": "2:00",
+     "project": "NYPL",
+     "task": "Networking fundamentals review",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Went back over routing, switching and subnetting off the back of the interview questions."
     }
    ]
   },

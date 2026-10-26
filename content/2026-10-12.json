@@ -1,6 +1,6 @@
 {
- "hours": 32.0,
- "total": "32:00",
+ "hours": 38.0,
+ "total": "38:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
@@ -11,6 +11,10 @@
   [
    "Coursework",
    9.0
+  ],
+  [
+   "Interview prep",
+   6.0
   ]
  ],
  "days": [
@@ -91,6 +95,38 @@
       "Coursework"
      ],
      "notes": "Peer evaluation session with Rivka, plus site adjustments."
+    }
+   ]
+  },
+  {
+   "name": "Saturday",
+   "date": "Oct 17",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "NYPL",
+     "task": "Offer research",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Offer email came through. Reviewed the posted salary range and role requirements, and researched the market rate."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Oct 18",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "NYPL",
+     "task": "Preparing for the offer call",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Prepared for the call: salary position, questions to ask, and how notice would work."
     }
    ]
   }

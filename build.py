@@ -30,6 +30,10 @@ FIRST_MONDAY = dt.date(2026, 8, 31)
 WEEK_COUNT = 16
 TARGET_HOURS = 15      # weekly requirement for the course
 
+# The 15-hour target covers the coursework and job search side of the semester.
+# Hours worked on the placement itself are logged but do not count toward it.
+UNCOUNTED_TAGS = {"Onsite"}
+
 SITE = "https://cunymeganlubin.github.io/internship-notebook/"
 FEED_TITLE = "Internship Notebook"
 FEED_DESC = "A journal and time log for a data center operations internship, fall 2026."
@@ -39,6 +43,19 @@ def fmt_hours(h):
     """2.5 -> 2:30, for notes that sit next to H:MM totals."""
     total = int(round(h * 60))
     return f"{total // 60}:{total % 60:02d}"
+
+
+def mins(duration):
+    """"2:30" -> 150."""
+    h, m = duration.split(":")
+    return int(h) * 60 + int(m)
+
+
+def target_hours(week):
+    """Hours that count toward the weekly target: everything except the placement."""
+    total = sum(mins(e["dur"]) for d in week["days"] for e in d["entries"]
+                if not (set(e.get("tags", [])) & UNCOUNTED_TAGS))
+    return total / 60
 
 
 def updated_stamp():
@@ -203,7 +220,7 @@ def build_months(posts):
 
 
 def collect_weeks():
-    weeks, hours = {}, {}
+    weeks, hours, counted = {}, {}, {}
     for path in sorted((ROOT / "content").glob("20*.json")):
         monday = dt.date.fromisoformat(path.stem)
         idx = (monday - FIRST_MONDAY).days // 7
@@ -219,7 +236,9 @@ def collect_weeks():
                 entry["sprite"] = entry.get("sprite", "")
                 entry["hasSprite"] = bool(entry["sprite"])
         hours[idx] = weeks[idx]["hours"]
-    return weeks, hours
+        weeks[idx]["targetHours"] = target_hours(weeks[idx])
+        counted[idx] = weeks[idx]["targetHours"]
+    return weeks, hours, counted
 
 
 def render_weeks(weeks):
@@ -232,12 +251,13 @@ def render_weeks(weeks):
                     "w: (h2/" + str(max(h for _, h in w["projects"])) +
                     "*100).toFixed(1)+'%' }))") if w["projects"] else "[]"
         # a week that reaches the target says so, the same way a short one does
-        met = w["hours"] >= TARGET_HOURS
-        over = w["hours"] - TARGET_HOURS
+        counted = w.get("targetHours", w["hours"])
+        met = counted >= TARGET_HOURS
+        over = counted - TARGET_HOURS
         if "metNote" in w:
             met_note = w["metNote"]
         elif over > 0:
-            met_note = f"{fmt_hours(w['hours'])} logged \u2014 {fmt_hours(over)} over the 15:00 target"
+            met_note = f"{fmt_hours(counted)} toward the target \u2014 {fmt_hours(over)} over 15:00"
         else:
             met_note = "15:00 target met"
         out.append(
@@ -304,7 +324,7 @@ def build_feed(posts):
 def main():
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     posts = collect_posts()
-    weeks, hours = collect_weeks()
+    weeks, hours, counted = collect_weeks()
     assignments = json.loads((ROOT / "content" / "assignments.json").read_text(encoding="utf-8"))
     # done / in progress / not started, so the list is scannable at a glance
     for a in assignments:
@@ -333,7 +353,8 @@ def main():
     page = page.replace("/*__ASSIGNMENTS__*/", js(assignments))
     page = page.replace("/*__MONTHS__*/", build_months(posts))
     page = page.replace("/*__HOURS__*/",
-                        "const hoursByWeek = " + js({str(k): v for k, v in sorted(hours.items())}) + ";")
+                        "const hoursByWeek = " + js({str(k): v for k, v in sorted(hours.items())}) + ";\n"
+                        "    const targetByWeek = " + js({str(k): v for k, v in sorted(counted.items())}) + ";")
     page = page.replace("/*__WEEKS__*/", render_weeks(weeks))
     page = page.replace("/*__UPDATED__*/", js(updated_stamp()))
     work = read_work()

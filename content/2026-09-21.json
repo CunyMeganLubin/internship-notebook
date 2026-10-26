@@ -1,12 +1,16 @@
 {
- "hours": 12.0,
- "total": "12:00",
- "shortfall": true,
- "shortfallNote": "3:00 short of the 15:00 target this week.",
+ "hours": 15.0,
+ "total": "15:00",
+ "shortfall": false,
+ "shortfallNote": "",
  "projects": [
   [
    "Coursework",
    11.0
+  ],
+  [
+   "Interview prep",
+   3.0
   ],
   [
    "Interview",
@@ -75,6 +79,22 @@
       "Coursework"
      ],
      "notes": "Met with Rivka for peer evaluations. Wrote journal entries and tidied the site."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Sep 27",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "NYPL",
+     "task": "Preparing for the hiring manager round",
+     "tags": [
+      "Interview prep"
+     ],
+     "notes": "Reviewed networking fundamentals and prepared STAR answers ahead of the NYPL interview."
     }
    ]
   }

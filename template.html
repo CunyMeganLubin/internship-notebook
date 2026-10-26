@@ -920,12 +920,15 @@ class Component extends DCLogic {
 
     const weeks = labels.map((label, i) => {
       const h = hoursByWeek[i];
+      // the bar tracks the 15:00 target, so it shows coursework and job search,
+      // not the placement hours that are logged alongside them
+      const t = targetByWeek[i];
       const has = h != null;
       const seld = this.state.sel === i;
       return {
         label, isStart: i === 4,
-        hoursLabel: has ? fmt(h) : '—',
-        barWidth: has ? Math.min(h/scaleH*100,100).toFixed(1)+'%' : '0%',
+        hoursLabel: has ? fmt(t ?? 0) : '—',
+        barWidth: has ? Math.min((t ?? 0)/scaleH*100,100).toFixed(1)+'%' : '0%',
         onSelect: () => this.setState({ sel: i }),
         rowStyle: {
           display:'block', width:'100%', textAlign:'left', cursor:'pointer',
