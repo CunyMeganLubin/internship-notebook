@@ -51,22 +51,6 @@
    ]
   },
   {
-   "name": "Friday",
-   "date": "Oct 16",
-   "total": "5:00",
-   "entries": [
-    {
-     "dur": "5:00",
-     "project": "Bloomberg",
-     "task": "Onsite, Ridge Road",
-     "tags": [
-      "Onsite"
-     ],
-     "notes": "Short shift, worked while unwell."
-    }
-   ]
-  },
-  {
    "name": "Wednesday",
    "date": "Oct 14",
    "total": "5:00",
@@ -95,6 +79,22 @@
       "Coursework"
      ],
      "notes": "Peer evaluation session with Rivka, plus site adjustments."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Oct 16",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "5:00",
+     "project": "Bloomberg",
+     "task": "Onsite, Ridge Road",
+     "tags": [
+      "Onsite"
+     ],
+     "notes": "Short shift, worked while unwell."
     }
    ]
   },

@@ -40,22 +40,6 @@
    ]
   },
   {
-   "name": "Wednesday",
-   "date": "Oct 21",
-   "total": "5:00",
-   "entries": [
-    {
-     "dur": "5:00",
-     "project": "4900 Assignment",
-     "task": "Project work and peer evaluation",
-     "tags": [
-      "Coursework"
-     ],
-     "notes": "Course project work and a peer evaluation session with Rivka."
-    }
-   ]
-  },
-  {
    "name": "Tuesday",
    "date": "Oct 20",
    "total": "3:00",
@@ -68,6 +52,22 @@
       "Interview prep"
      ],
      "notes": "Background check and employment verification paperwork for the new role."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Oct 21",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "5:00",
+     "project": "4900 Assignment",
+     "task": "Project work and peer evaluation",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Course project work and a peer evaluation session with Rivka."
     }
    ]
   }

@@ -117,6 +117,22 @@
    ]
   },
   {
+   "name": "Saturday",
+   "date": "Oct 10",
+   "total": "6:00",
+   "entries": [
+    {
+     "dur": "6:00",
+     "project": "4900 Assignment",
+     "task": "Project work and site build",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Course project work, plus building the work log into the site and writing the week's entries."
+    }
+   ]
+  },
+  {
    "name": "Sunday",
    "date": "Oct 11",
    "total": "13:00",
@@ -138,22 +154,6 @@
       "Coursework"
      ],
      "notes": "Peer evaluations with Rivka, then journal entries and site tweaks."
-    }
-   ]
-  },
-  {
-   "name": "Saturday",
-   "date": "Oct 10",
-   "total": "6:00",
-   "entries": [
-    {
-     "dur": "6:00",
-     "project": "4900 Assignment",
-     "task": "Project work and site build",
-     "tags": [
-      "Coursework"
-     ],
-     "notes": "Course project work, plus building the work log into the site and writing the week's entries."
     }
    ]
   }

@@ -34,6 +34,9 @@ TARGET_HOURS = 15      # weekly requirement for the course
 # Hours worked on the placement itself are logged but do not count toward it.
 UNCOUNTED_TAGS = {"Onsite"}
 
+DAY_ORDER = {"Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3,
+             "Friday": 4, "Saturday": 5, "Sunday": 6}
+
 SITE = "https://cunymeganlubin.github.io/internship-notebook/"
 FEED_TITLE = "Internship Notebook"
 FEED_DESC = "A journal and time log for a data center operations internship, fall 2026."
@@ -230,6 +233,8 @@ def collect_weeks():
             raise SystemExit(f"{path.name}: {monday} is a "
                              f"{monday.strftime('%A')}, not a Monday")
         weeks[idx] = json.loads(path.read_text(encoding="utf-8"))
+        # days render in week order however they were written into the file
+        weeks[idx]["days"].sort(key=lambda d: DAY_ORDER.get(d["name"], 9))
         # an entry may name a sprite to sit under its project name
         for day in weeks[idx]["days"]:
             for entry in day["entries"]:
