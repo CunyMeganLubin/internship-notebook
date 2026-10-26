@@ -1,9 +1,13 @@
 {
- "hours": 1.0,
- "total": "1:00",
+ "hours": 12.0,
+ "total": "12:00",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 14:00 to go to reach the 15:00 target.",
+ "shortfallNote": "3:00 short of the 15:00 target this week.",
  "projects": [
+  [
+   "Coursework",
+   11.0
+  ],
   [
    "Interview",
    1.0
@@ -23,6 +27,54 @@
       "Interview"
      ],
      "notes": "Google Meet screening with HR at the New York Public Library for the junior network engineer role."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Sep 22",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site build and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Worked on the notebook site: new pixel art, credits for sourced assets, and the about section. Wrote up journal entries."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Sep 24",
+   "total": "4:00",
+   "entries": [
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Project work and site build",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Project work for the course, plus restyling the time log and work views on the site."
+    }
+   ]
+  },
+  {
+   "name": "Saturday",
+   "date": "Sep 26",
+   "total": "4:00",
+   "entries": [
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Peer evaluation and journal upkeep",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Met with Rivka for peer evaluations. Wrote journal entries and tidied the site."
     }
    ]
   }

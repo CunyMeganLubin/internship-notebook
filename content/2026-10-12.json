@@ -1,12 +1,16 @@
 {
- "hours": 23.0,
- "total": "23:00",
+ "hours": 32.0,
+ "total": "32:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
   [
    "Onsite",
    23.0
+  ],
+  [
+   "Coursework",
+   9.0
   ]
  ],
  "days": [
@@ -55,6 +59,38 @@
       "Onsite"
      ],
      "notes": "Short shift, worked while unwell."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Oct 14",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "5:00",
+     "project": "4900 Assignment",
+     "task": "Project work and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Course project work and writing up journal entries for the week."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Oct 15",
+   "total": "4:00",
+   "entries": [
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Peer evaluation and site tweaks",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Peer evaluation session with Rivka, plus site adjustments."
     }
    ]
   }

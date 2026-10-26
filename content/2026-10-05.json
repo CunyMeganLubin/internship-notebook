@@ -1,12 +1,16 @@
 {
- "hours": 51.0,
- "total": "51:00",
+ "hours": 61.0,
+ "total": "61:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
   [
    "Onsite",
    51.0
+  ],
+  [
+   "Coursework",
+   10.0
   ]
  ],
  "days": [
@@ -93,7 +97,7 @@
   {
    "name": "Sunday",
    "date": "Oct 11",
-   "total": "9:00",
+   "total": "13:00",
    "entries": [
     {
      "dur": "9:00",
@@ -103,6 +107,31 @@
       "Onsite"
      ],
      "notes": "First shift on the new rotation, 3:30pm to 12:30am at a different site. Offered to take on turnover."
+    },
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Peer evaluation and journal upkeep",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Peer evaluations with Rivka, then journal entries and site tweaks."
+    }
+   ]
+  },
+  {
+   "name": "Saturday",
+   "date": "Oct 10",
+   "total": "6:00",
+   "entries": [
+    {
+     "dur": "6:00",
+     "project": "4900 Assignment",
+     "task": "Project work and site build",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Course project work, plus building the work log into the site and writing the week's entries."
     }
    ]
   }

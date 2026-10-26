@@ -1,0 +1,46 @@
+{
+ "hours": 9.0,
+ "total": "9:00",
+ "shortfall": true,
+ "shortfallNote": "6:00 short of the 15:00 target this week.",
+ "projects": [
+  [
+   "Coursework",
+   9.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Oct 19",
+   "total": "4:00",
+   "entries": [
+    {
+     "dur": "4:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and site work",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote up journal entries and worked on the site."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Oct 21",
+   "total": "5:00",
+   "entries": [
+    {
+     "dur": "5:00",
+     "project": "4900 Assignment",
+     "task": "Project work and peer evaluation",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Course project work and a peer evaluation session with Rivka."
+    }
+   ]
+  }
+ ]
+}
