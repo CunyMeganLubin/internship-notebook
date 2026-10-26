@@ -166,3 +166,31 @@ A quiet shift with little coming through the queue. Started feeling unwell partw
 Fri Oct 16 | Ridge Road | 5 hours | shift 2
 
 Short shift. Worked five hours while still unwell.
+
+## october 19
+
+Mon Oct 19 | last day | contingent worker
+
+Final day as a CW on the data center operations contract. Resigned after accepting a permanent role.
+
+- Called the agency first, then my manager at the site, so the handover would not land on anyone cold.
+- Three weeks on the floor: hardware tickets, vendor shadowing, turnover, and enough of the power infrastructure to know what I still do not know.
+- Signed the offer the same day.
+
+## october 20
+
+Tue Oct 20 | NYPL | onboarding
+
+Background check and employment verification for the new role.
+
+- Employment verification flagged two differences against an earlier role: the official title in their payroll system was not the title I used day to day, and my start date was an estimate from the academic calendar rather than the payroll date.
+- Supplied W-2s, which match the employer's record. The lesson is to use the dates on the tax documents rather than the term dates when filling these in.
+
+## november 16
+
+Mon Nov 16 | Andrew Heiskell Library | 9:00 – 5:00 | starting
+
+Start date for the Junior Network Engineer role at the New York Public Library, IT Infrastructure and Operations.
+
+- Supporting LAN, WAN, wireless and internet across NYPL locations, working alongside senior engineers and service providers.
+- Notes from here on will be about network infrastructure rather than data center operations.

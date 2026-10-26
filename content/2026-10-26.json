@@ -1,0 +1,30 @@
+{
+ "hours": 2.0,
+ "total": "2:00",
+ "shortfall": true,
+ "shortfallNote": "Week in progress \u2014 13:00 to go to reach the 15:00 target.",
+ "projects": [
+  [
+   "Coursework",
+   2.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Oct 26",
+   "total": "2:00",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Site updates and report planning",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the notebook site with the change of placement, and planned the rework of the project report deck now that the role has changed from data center operations to network engineering."
+    }
+   ]
+  }
+ ]
+}
