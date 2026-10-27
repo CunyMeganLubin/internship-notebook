@@ -40,7 +40,8 @@
       "Offer \u2665 got the job!!"
      ],
      "notes": "Call with the recruiter, then accepted and signed the same day. Junior Network Engineer at the New York Public Library. I GOT THE JOB!! \u2b52\u2665\u2b52",
-     "sprite": "assets/sprites/money-hand.png"
+     "sprite": "assets/sprites/money-hand.png",
+     "special": true
     }
    ]
   },
