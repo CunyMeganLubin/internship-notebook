@@ -9,8 +9,12 @@
    9.0
   ],
   [
+   "Offer \u2665 got the job!!",
+   3.0
+  ],
+  [
    "Interview prep",
-   6.0
+   3.0
   ]
  ],
  "days": [
@@ -31,11 +35,11 @@
     {
      "dur": "3:00",
      "project": "NYPL",
-     "task": "\u2b50 Offer accepted \u2b50",
+     "task": "\u2b52 Accepted the NYPL offer \u2b52",
      "tags": [
-      "Interview prep"
+      "Offer \u2665 got the job!!"
      ],
-     "notes": "Call with the recruiter: offer for the Junior Network Engineer role at the New York Public Library. Accepted and signed the same day, then notified the agency and the site of my last day.",
+     "notes": "Call with the recruiter, then accepted and signed the same day. Junior Network Engineer at the New York Public Library. I GOT THE JOB!! \u2b52\u2665\u2b52",
      "sprite": "assets/sprites/money-hand.png"
     }
    ]
