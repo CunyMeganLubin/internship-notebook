@@ -31,11 +31,12 @@
     {
      "dur": "3:00",
      "project": "NYPL",
-     "task": "Offer call and resignation",
+     "task": "\u2b50 Offer accepted \u2b50",
      "tags": [
       "Interview prep"
      ],
-     "notes": "Call with the recruiter to receive the offer, then notifying the agency and the site of my last day."
+     "notes": "Call with the recruiter: offer for the Junior Network Engineer role at the New York Public Library. Accepted and signed the same day, then notified the agency and the site of my last day.",
+     "sprite": "assets/sprites/money-hand.png"
     }
    ]
   },
