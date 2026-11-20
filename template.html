@@ -63,7 +63,11 @@
   ::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'><path d='M0 0 h9 v1 h-9 z M1 1 h7 v1 h-7 z M2 2 h5 v1 h-5 z M3 3 h3 v1 h-3 z M4 4 h1 v1 h-1 z' fill='%232B1B33'/></svg>");}
   ::-webkit-scrollbar-corner{background:#FFE3F0;border-left:2px solid #2B1B33;}
   body{cursor:url("assets/cursors/cursor-arrow-pink.png") 0 0, auto;}
-  button, a, [role="button"], [style*="cursor:pointer"], button *, a *{cursor:url("assets/cursors/cursor-hand-pink.png") 12 2, pointer !important;}
+  /* the hand covers anything clickable. summary is listed by tag because the work-day
+     rows are rendered client-side, and a style set through the CSSOM serialises as
+     "cursor: pointer" with a space, which the attribute selector alone would miss. */
+  button, a, summary, [role="button"], [style*="cursor:pointer"], [style*="cursor: pointer"],
+  button *, a *, summary *, [style*="cursor:pointer"] *, [style*="cursor: pointer"] *{cursor:url("assets/cursors/cursor-hand-pink.png") 12 2, pointer !important;}
   /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
      The stage has no height, so it sits exactly on that window's top edge; the window is
      layered above the paws, so their arms tuck behind it. */
