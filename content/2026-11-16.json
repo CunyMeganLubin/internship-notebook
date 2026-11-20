@@ -1,0 +1,94 @@
+{
+ "hours": 15.0,
+ "total": "15:00",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Coursework",
+   15.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Nov 16",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and markdown updates",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Nov 17",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and markdown updates",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Nov 18",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and markdown updates",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Nov 19",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and markdown updates",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Nov 20",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries and markdown updates",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    }
+   ]
+  }
+ ]
+}
