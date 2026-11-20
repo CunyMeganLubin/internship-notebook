@@ -188,9 +188,52 @@ Background check and employment verification for the new role.
 
 ## november 16
 
-Mon Nov 16 | Andrew Heiskell Library | 9:00 – 5:00 | starting
+Mon Nov 16 | Schwarzman Building | group orientation
 
-Start date for the Junior Network Engineer role at the New York Public Library, IT Infrastructure and Operations.
+Start date for the Junior Network Engineer role at the New York Public Library, IT Infrastructure and Operations. Welcome day for the week's intake, held at the Schwarzman Building rather than at my assigned site.
 
-- Supporting LAN, WAN, wireless and internet across NYPL locations, working alongside senior engineers and service providers.
+- Cohort of roughly fifteen: outside hires alongside part-time staff moving into full-time salaried roles, spanning IT, facilities and library services.
+- Building tour, then benefits enrolment and role paperwork.
+- The role covers LAN, WAN, wireless and internet across NYPL locations, working alongside senior engineers and service providers.
 - Notes from here on will be about network infrastructure rather than data center operations.
+
+## november 17
+
+Tue Nov 17 | Andrew Heiskell | onboarding
+
+First day with the network engineering team.
+
+- Met my manager and the team, and people from the other IT departments, devops and cybersecurity among them.
+- Workstation setup: accounts, access and equipment handled as the plan for the day rather than as an obstacle to it. Worth contrasting with the first day of the last placement, where access was unresolved and had to be worked around.
+- No technical work yet.
+
+## november 18
+
+Wed Nov 18 | Andrew Heiskell | shadowing
+
+Began shadowing the team. Most of the day in calls and planning rather than at a terminal.
+
+- Containment technique: move a host onto its own VLAN and its own subnet, then control the routed boundary with firewall policy. The VLAN removes the layer 2 path to its former neighbours; the separate subnet forces anything leaving through a boundary where policy can be applied; default deny at that boundary.
+- Isolation rather than disconnection. The host stays reachable for investigation and remediation while being denied everything else.
+- Standing constraint on all planning: patron-facing services stay available.
+- Departments each hold one part of a plan; the coordination exists because the parts have to line up.
+
+## november 19
+
+Thu Nov 19 | Andrew Heiskell | exercises
+
+Two role-play exercises alongside the day's meetings.
+
+- Managers' scenario: a recurring issue at a branch where every individual ticket had been answered and closed correctly. Takeaway is that a ticket system measures closure rather than resolution, so root-cause work has to be deliberately scheduled against the incoming queue or it never happens.
+- Cross-departmental tabletop on a ransomware scenario, run with the IT-adjacent departments. The composition of the room is the point: the response reaches communications and branch operations, not only IT.
+- Running theme of the week: learning what each department does and where the handoffs sit.
+
+## november 20
+
+Fri Nov 20 | remote | documentation
+
+Remote day. Meetings, then first access to Jira and the documentation on the shared drive.
+
+- Spent the day reading the documentation and working back through past tickets to learn the environment.
+- A ticket archive records what has actually gone wrong and how often, which is not something a walkthrough conveys.
+- Reading someone else's turnover notes six weeks after writing my own for strangers is a fair argument for writing them properly.
