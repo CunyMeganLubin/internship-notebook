@@ -1,0 +1,107 @@
+{
+ "hours": 10.0,
+ "total": "10:00",
+ "shortfall": true,
+ "shortfallNote": "Week in progress \u2014 5:00 to go to reach the 15:00 target.",
+ "projects": [
+  [
+   "Coursework",
+   10.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Nov 30",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Site upkeep and markdown files",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Worked through the markdown content files and checked the entries against the conventions in the README."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote up the week so far, including the shift from learning the topology to testing the third-party tool."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Dec 1",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Research: platform architecture",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Read up on how the third-party tool is put together and how MCP servers expose a system's operations to a model."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote the entry on contributing through testing, and the one on raising the idea with my manager."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Dec 2",
+   "total": "4:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Site search",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Built a search across the journal, the work log and the assignments: a site-wide index, highlighted matches, keyboard control, and a pixel search icon drawn for it."
+    },
+    {
+     "dur": "1:00",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote the entries for Nov 23, Nov 24, Nov 30 and the two December days."
+    },
+    {
+     "dur": "0:30",
+     "project": "4900 Assignment",
+     "task": "Assignments board",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Rebuilt the assignments tab against the actual course list: marked the full draft and the demo recording submitted, added the peer evaluations, and set the Dec 11 deadlines."
+    },
+    {
+     "dur": "1:00",
+     "project": "4900 Assignment",
+     "task": "Accessibility and metadata",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Heading hierarchy, a lang attribute, per-view browser titles, lazy-loaded screenshots, and an Open Graph card so the link previews properly when shared."
+    }
+   ]
+  }
+ ]
+}

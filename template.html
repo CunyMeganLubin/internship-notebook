@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -419,7 +419,7 @@
               </div>
               <div style="padding:22px;">
                 <p style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C9739E;text-align:center;">coursework and deliverables for the internship course ~ ♥</p>
-                <h3 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span> deliverables <span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span></h3>
+                <h2 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:16px;margin:0 0 12px;color:#9B7BD8;"><span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span> deliverables <span style="display:inline-block;width:19px;height:26px;background:url('assets/sprites/clipboard.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-7px;"></span></h2>
                 <div style="display:flex;flex-direction:column;gap:12px;">
                   <sc-for list="{{ assignments }}" as="a" hint-placeholder-count="3">
                     <div>
@@ -465,7 +465,7 @@
                     <details class="work-day" id="{{ sec.anchor }}" open="{{ sec.open }}" style="margin-top:14px;padding-top:14px;border-top:2px dashed #F4B4D4;min-width:0;">
                       <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
                         <span class="work-caret" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E7418F;">+</span>
-                        <span style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;color:#E7418F;">{{ sec.title }}</span>
+                        <h2 style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;color:#E7418F;margin:0;">{{ sec.title }}</h2>
                       </summary>
                       <sc-if value="{{ sec.hasMeta }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;">
@@ -1096,6 +1096,13 @@ class Component extends DCLogic {
     const assignmentsList = /*__ASSIGNMENTS__*/;
     const postsList = /*__POSTS__*/;
     /*__HOURS__*/
+    const viewName = { journal: 'journal', log: 'time log', assignments: 'assignments', work: 'work log' }[this.state.view] || 'internship notebook';
+    /* keep the browser tab in step with the view, so history and bookmarks mean something */
+    try {
+      document.title = this.state.view === 'index' || this.state.view === undefined
+        ? 'Internship Notebook'
+        : viewName + ' \u00b7 Internship Notebook';
+    } catch (e) {}
     const searchHits = this.searchResults(postsList, workSections, assignmentsList);
     this._hits = searchHits;
     const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
@@ -1251,7 +1258,7 @@ class Component extends DCLogic {
       loadingIsJournal: this.state.loadingView === 'journal',
       loadingIsWork: this.state.loadingView === 'work',
       loadingIsIndex: this.state.loadingView === 'index',
-      pageTitle: { journal: 'journal', log: 'time log', assignments: 'assignments', work: 'work log' }[this.state.view] || 'internship notebook',
+      pageTitle: viewName,
       loadingIsOther: !['assignments','journal','work','index'].includes(this.state.loadingView),
       journalTabStyle: this.state.view === 'journal' ? tabOn : tabOff,
       logTabStyle: this.state.view === 'log' ? tabOn : tabOff,
