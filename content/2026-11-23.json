@@ -1,0 +1,62 @@
+{
+ "hours": 9.0,
+ "total": "9:00",
+ "shortfall": true,
+ "shortfallNote": "6:00 short of the 15:00 target \u2014 a short week over the Thanksgiving break.",
+ "projects": [
+  [
+   "Coursework",
+   9.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Nov 23",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site, documentation and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the notebook site, fixed up the documentation, and wrote journal entries."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Nov 24",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site, documentation and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the notebook site, fixed up the documentation, and wrote journal entries."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Nov 25",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site, documentation and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the notebook site, fixed up the documentation, and wrote journal entries."
+    }
+   ]
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 {
- "hours": 15.0,
- "total": "15:00",
+ "hours": 20.0,
+ "total": "20:00",
  "shortfall": false,
  "shortfallNote": "",
  "projects": [
   [
    "Coursework",
-   15.0
+   20.0
   ]
  ],
  "days": [
@@ -77,7 +77,7 @@
   {
    "name": "Friday",
    "date": "Nov 20",
-   "total": "3:00",
+   "total": "5:00",
    "entries": [
     {
      "dur": "3:00",
@@ -87,6 +87,31 @@
       "Coursework"
      ],
      "notes": "Updated the markdown content files, wrote and submitted the day's journal entry, and checked the work against the conventions in the README."
+    },
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Peer evaluation",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Met with Rivka for the peer evaluation assignment."
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "date": "Nov 22",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site, documentation and journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Updated the notebook site, fixed up the documentation, and wrote journal entries."
     }
    ]
   }
