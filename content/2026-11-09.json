@@ -1,0 +1,30 @@
+{
+ "hours": 2.0,
+ "total": "2:00",
+ "shortfall": true,
+ "shortfallNote": "2:00 against the 15:00 target \u2014 between placements, with coursework the only work in flight.",
+ "projects": [
+  [
+   "Coursework",
+   2.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Nov 9",
+   "total": "2:00",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Demo recording",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Recorded and submitted the walkthrough of the notebook. Scored 5 out of 5."
+    }
+   ]
+  }
+ ]
+}
