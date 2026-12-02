@@ -68,6 +68,19 @@
      "cursor: pointer" with a space, which the attribute selector alone would miss. */
   button, a, summary, [role="button"], [style*="cursor:pointer"], [style*="cursor: pointer"],
   button *, a *, summary *, [style*="cursor:pointer"] *, [style*="cursor: pointer"] *{cursor:url("assets/cursors/cursor-hand-pink.png") 12 2, pointer !important;}
+  /* search: the field presses in the way the tabs do, the matched word is
+     highlighted, and the keyboard selection reuses the same chrome. */
+  /* the wrapper sets background and box-shadow inline, so the focus state has
+     to be marked important or the inline values win. */
+  .nb-search:focus-within{background:#FFE9F3 !important;box-shadow:inset 2px 2px 0 #B4487E, inset -2px -2px 0 #FFF7FB !important;}
+  .nb-hit{background:#FFE07A;color:#2B1B33;box-shadow:0 0 0 1px #2B1B33;padding:0 1px;}
+  .nb-result[data-sel="1"]{background:#FFE9F3;outline:2px solid #2B1B33;outline-offset:-2px;}
+  /* on a phone the nav already wraps, so let the field take its whole row:
+     at 168px the placeholder is clipped and the rest of the row is dead space. */
+  @media (max-width:620px){
+    .nb-search{flex:1 1 100%;}
+    .nb-search input{width:100% !important;max-width:none !important;}
+  }
   /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
      The stage has no height, so it sits exactly on that window's top edge; the window is
      layered above the paws, so their arms tuck behind it. */
@@ -111,9 +124,9 @@
 
         <nav style="position:relative;z-index:50;background:#FFE3F0;border-bottom:2px solid #2B1B33;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">* internship notebook *</span>
-          <span style="display:flex;align-items:center;gap:7px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:3px 7px;min-width:0;">
+          <span class="nb-search" style="display:flex;align-items:center;gap:7px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:3px 7px;min-width:0;">
             <img src="assets/sprites/search.png" alt="" width="16" height="16" style="width:16px;height:16px;image-rendering:pixelated;display:block;flex:none;">
-            <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:168px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:#5C4A55;padding:1px 0;">
+            <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:250px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:#5C4A55;padding:1px 0;">
             <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ clearSearch }}" aria-label="Clear search" style="flex:none;font-family:'VT323',monospace;font-size:15px;line-height:1;color:#7A3B5C;background:#FFE3F0;border:2px solid #2B1B33;padding:0 5px 1px;border-radius:0;box-shadow:inset 1px 1px 0 #FFFFFF;">x</button>
             </sc-if>
@@ -129,14 +142,20 @@
           <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;top:100%;left:14px;right:14px;z-index:40;margin-top:6px;max-height:62vh;overflow-y:auto;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.3);padding:10px 13px 12px;">
               <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#E7418F;margin:0 0 8px;">{{ resultCount }}</div>
+              <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:13px;padding:4px 4px 6px;">
+                  <img src="assets/sprites/sleepy-cat.png" alt="" style="max-width:76px;height:auto;image-rendering:pixelated;flex:none;">
+                  <span style="font-family:'VT323',monospace;font-size:17px;color:#C9739E;">nothing in the notebook matches that.</span>
+                </div>
+              </sc-if>
               <sc-for list="{{ results }}" as="r" hint-placeholder-count="2">
-                <button onClick="{{ r.go }}" style="display:block;width:100%;text-align:left;background:none;border:none;border-top:1.5px dotted #F4D3E3;padding:8px 5px;cursor:pointer;border-radius:0;" style-hover="background:#FFE9F3;">
+                <button class="nb-result" data-sel="{{ r.sel }}" onClick="{{ r.go }}" style="display:block;width:100%;text-align:left;background:none;border:none;border-top:1.5px dotted #F4D3E3;padding:8px 5px;cursor:pointer;border-radius:0;" style-hover="background:#FFE9F3;">
                   <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5C4A55;background:#FFE3F0;border:2px solid #2B1B33;padding:1px 5px;">{{ r.where }}</span>
                     <span style="font-family:'Silkscreen',monospace;font-size:11px;color:#E7418F;">{{ r.title }}</span>
                     <span style="font-family:'VT323',monospace;font-size:15px;color:#C9739E;">{{ r.sub }}</span>
                   </span>
-                  <span style="display:block;font-family:'VT323',monospace;font-size:17px;line-height:1.35;color:#5C4A55;margin-top:4px;">{{ r.snippet }}</span>
+                  <span style="display:block;font-family:'VT323',monospace;font-size:17px;line-height:1.35;color:#5C4A55;margin-top:4px;">{{ r.before }}<span class="nb-hit">{{ r.hit }}</span>{{ r.after }}</span>
                 </button>
               </sc-for>
             </div>
@@ -898,6 +917,27 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this._burst, true);
 
+    /* keyboard for the search: "/" from anywhere, Escape to clear, arrows to
+       move through the hits and Enter to open the one that is selected. */
+    const box = () => document.querySelector('input[aria-label="Search the notebook"]');
+    this._keys = (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
+      if (e.key === '/' && !typing) { e.preventDefault(); const b = box(); if (b) b.focus(); return; }
+      if (e.key === 'Escape' && (this.state.q || '')) {
+        e.preventDefault(); this.setState({ q: '', qSel: 0 });
+        const b = box(); if (b) b.blur();
+        return;
+      }
+      const hits = this._hits || [];
+      if (!hits.length) return;
+      const at = this.state.qSel || 0;
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ qSel: Math.min(at + 1, hits.length - 1) }); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ qSel: Math.max(at - 1, 0) }); }
+      else if (e.key === 'Enter' && typing && hits[at]) { e.preventDefault(); hits[at].go(); }
+    };
+    document.addEventListener('keydown', this._keys);
+
   }
   getSparkles() {
     if (this._sparkles) return this._sparkles;
@@ -972,8 +1012,14 @@ class Component extends DCLogic {
       let snip = rec.body.slice(from, to).trim();
       if (from > 0) snip = '...' + snip.replace(/^\S*\s/, '');
       if (to < rec.body.length) snip = snip.replace(/\s\S*$/, '') + '...';
+      /* split the snippet so the matched word can be marked in the markup */
+      const lowSnip = snip.toLowerCase(), hitAt = lowSnip.indexOf(q);
+      const before = hitAt >= 0 ? snip.slice(0, hitAt) : snip;
+      const hit    = hitAt >= 0 ? snip.slice(hitAt, hitAt + q.length) : '';
+      const after  = hitAt >= 0 ? snip.slice(hitAt + q.length) : '';
       out.push({
         where: rec.where, title: rec.title, sub: rec.sub, snippet: snip,
+        before: before, hit: hit, after: after,
         rank: rec.title.toLowerCase().indexOf(q) >= 0 ? 0 : 1,
         go: () => {
           this.setState({ q: '' });
@@ -1004,6 +1050,7 @@ class Component extends DCLogic {
     const postsList = /*__POSTS__*/;
     /*__HOURS__*/
     const searchHits = this.searchResults(postsList, workSections, assignmentsList);
+    this._hits = searchHits;
     const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
 
     const weeks = labels.map((label, i) => {
@@ -1125,11 +1172,13 @@ class Component extends DCLogic {
       targetPos: (target/scaleH*100).toFixed(1) + '%',
       q: this.state.q || '',
       hasQuery: !!(this.state.q || '').trim(),
-      results: searchHits,
-      resultCount: searchHits.length === 0 ? 'nothing found'
-        : searchHits.length === 1 ? '1 match' : searchHits.length + ' matches',
-      onSearch: (e) => this.setState({ q: e.target.value }),
-      clearSearch: () => this.setState({ q: '' }),
+      results: searchHits.map((r, i) => ({ ...r, sel: i === (this.state.qSel || 0) ? '1' : '0' })),
+      noResults: searchHits.length === 0,
+      resultCount: searchHits.length === 0 ? ''
+        : searchHits.length === 1 ? '1 match  \u00b7  \u2191\u2193 to move, \u21b5 to open'
+        : searchHits.length + ' matches  \u00b7  \u2191\u2193 to move, \u21b5 to open',
+      onSearch: (e) => this.setState({ q: e.target.value, qSel: 0 }),
+      clearSearch: () => this.setState({ q: '', qSel: 0 }),
       isJournal: this.state.view === 'journal',
       isLog: this.state.view === 'log',
       isIndex: this.state.view === 'index',
