@@ -113,9 +113,9 @@
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">* internship notebook *</span>
           <span style="display:flex;align-items:center;gap:7px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:3px 7px;min-width:0;">
             <img src="assets/sprites/search.png" alt="" width="16" height="16" style="width:16px;height:16px;image-rendering:pixelated;display:block;flex:none;">
-            <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:168px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C4A55;padding:2px 0;">
+            <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:168px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:#5C4A55;padding:1px 0;">
             <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ clearSearch }}" aria-label="Clear search" style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1;color:#7A3B5C;background:#FFE3F0;border:2px solid #2B1B33;padding:1px 5px;border-radius:0;box-shadow:inset 1px 1px 0 #FFFFFF;">x</button>
+              <button onClick="{{ clearSearch }}" aria-label="Clear search" style="flex:none;font-family:'VT323',monospace;font-size:15px;line-height:1;color:#7A3B5C;background:#FFE3F0;border:2px solid #2B1B33;padding:0 5px 1px;border-radius:0;box-shadow:inset 1px 1px 0 #FFFFFF;">x</button>
             </sc-if>
           </span>
           <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -134,9 +134,9 @@
                   <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5C4A55;background:#FFE3F0;border:2px solid #2B1B33;padding:1px 5px;">{{ r.where }}</span>
                     <span style="font-family:'Silkscreen',monospace;font-size:11px;color:#E7418F;">{{ r.title }}</span>
-                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#C9739E;">{{ r.sub }}</span>
+                    <span style="font-family:'VT323',monospace;font-size:15px;color:#C9739E;">{{ r.sub }}</span>
                   </span>
-                  <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.45;color:#5C4A55;margin-top:4px;">{{ r.snippet }}</span>
+                  <span style="display:block;font-family:'VT323',monospace;font-size:17px;line-height:1.35;color:#5C4A55;margin-top:4px;">{{ r.snippet }}</span>
                 </button>
               </sc-for>
             </div>
