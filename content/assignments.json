@@ -1,9 +1,21 @@
 [
  {
+  "title": "Resume",
+  "due": "due Sep 8",
+  "status": "submitted",
+  "note": "Submitted at the start of the semester, before the placement search."
+ },
+ {
   "title": "Learning agreement",
   "due": "due Sep 11",
   "status": "submitted",
   "note": "Signed agreement covering hours, supervision, and the weekly log arrangement with Professor Chuang."
+ },
+ {
+  "title": "Slides \u2014 first draft",
+  "due": "due Sep 14",
+  "status": "submitted",
+  "note": "11 slides: stakeholders, abstract, tooling, three technical sketches, scenarios, outcomes, schedule. Manager name, supervisor email and assigned site were marked FILL IN pending onboarding."
  },
  {
   "title": "Project proposal",
@@ -12,28 +24,52 @@
   "note": "The homelab build was the fallback if employment did not come through. It did, so the project track was replaced by this notebook and the Bloomberg placement."
  },
  {
-  "title": "Project report \u2014 first draft",
-  "due": "submitted Sep 11",
-  "status": "submitted, gaps marked",
-  "note": "11 slides: stakeholders, abstract, tooling, three technical sketches, scenarios, outcomes, schedule. Manager name, supervisor email and assigned site are marked FILL IN until onboarding."
+  "title": "Peer evaluations",
+  "due": "Sep 28, Nov 9, Nov 23",
+  "status": "submitted",
+  "note": "Four rounds with Rivka: Product Thinking, Responsible Design, Front End & Accessibility, and Testing & Quality Assurance. Scored 3.75 out of 5 on each of the three that are marked."
  },
  {
-  "title": "Project report \u2014 full draft",
-  "due": "15-20 slides, date TBC",
-  "status": "not started",
-  "note": "Expands the first draft once onsite. Needs the site assignment filled in, real scenarios in place of representative ones, and the log-parse script underway."
+  "title": "Live presentation",
+  "due": "autumn, date on file",
+  "status": "submitted",
+  "note": "Delivered in class. Recorded here from the course list; grade not shown."
  },
  {
-  "title": "Project report \u2014 final draft",
-  "due": "30-35 slides, date TBC",
-  "status": "not started",
-  "note": "Final version with measured outcomes: actual durations against the estimates, the system architecture diagram, and the completed scripting work."
+  "title": "Slides \u2014 full draft",
+  "due": "submitted Nov 2, 7:10 pm",
+  "status": "submitted",
+  "note": "20 slides covering the operations month: stakeholders, abstract, tooling with versions, four technical sketches, three scenarios, the toughest bug, a workplace negotiation, and the four CS learning outcomes mapped slide by slide. 110 on-site hours across three weeks. Two placeholder slides remain, which the brief allows for this draft but not the final."
+ },
+ {
+  "title": "Time logs \u2014 midterm",
+  "due": "submitted Nov 2, 9:34 am",
+  "status": "submitted",
+  "note": "The semester log to that point, handed in alongside the full draft."
+ },
+ {
+  "title": "Demo recording",
+  "due": "submitted Nov 9",
+  "status": "submitted",
+  "note": "Walkthrough of the notebook: the build pipeline, the journal, the time log and the work log. Scored 5 out of 5."
  },
  {
   "title": "Midterm reflection",
-  "due": "due Oct 23",
+  "due": "not on the course list",
+  "status": "superseded",
+  "note": "Carried over from an earlier plan for the semester. It does not appear among the assignments actually set, so it is recorded here as dropped rather than outstanding."
+ },
+ {
+  "title": "Time logs and exit survey",
+  "due": "due Dec 11, 9:00 am",
   "status": "not started",
-  "note": "Short write-up on what the first half of the placement taught me and what I want to fix in the second."
+  "note": "The complete semester log plus the exit survey. The log accumulates as the weeks are written, so this is assembly rather than new work."
+ },
+ {
+  "title": "Final deliverable \u2014 slides",
+  "due": "due Dec 11, 10:59 pm",
+  "status": "in progress",
+  "note": "30 to 35 slides. Expands the full draft rather than replacing it: the operations month stays as chapter one and the network engineering role becomes chapter two. Still to add \u2014 a screenshot of this site, the UI and palette reasoning, value delivered stated as effect rather than output, what it would take for someone else to repeat the project, and how AI hallucinations were caught."
  },
  {
   "title": "Final portfolio",
