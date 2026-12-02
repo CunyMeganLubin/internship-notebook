@@ -109,8 +109,15 @@
           <div style="{{ s.style }}"></div>
         </sc-for>
 
-        <nav style="position:relative;z-index:1;background:#FFE3F0;border-bottom:2px solid #2B1B33;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <nav style="position:relative;z-index:50;background:#FFE3F0;border-bottom:2px solid #2B1B33;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#E7418F;">* internship notebook *</span>
+          <span style="display:flex;align-items:center;gap:7px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:3px 7px;min-width:0;">
+            <img src="assets/sprites/search.png" alt="" width="16" height="16" style="width:16px;height:16px;image-rendering:pixelated;display:block;flex:none;">
+            <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:168px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C4A55;padding:2px 0;">
+            <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ clearSearch }}" aria-label="Clear search" style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1;color:#7A3B5C;background:#FFE3F0;border:2px solid #2B1B33;padding:1px 5px;border-radius:0;box-shadow:inset 1px 1px 0 #FFFFFF;">x</button>
+            </sc-if>
+          </span>
           <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button onClick="{{ showIndex }}" style="{{ indexTabStyle }}">all entries</button>
             <button onClick="{{ showJournal }}" style="{{ journalTabStyle }}">journal</button>
@@ -119,6 +126,21 @@
             <button onClick="{{ showWork }}" style="{{ workTabStyle }}">work</button>
             <button id="soundtoggle" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="{{ soundTabStyle }}"><img src="assets/sprites/music-note.png" alt="" width="17" height="17" style="width:17px;height:17px;image-rendering:pixelated;display:block;"><span id="soundlabel">{{ soundLabel }}</span></button>
           </span>
+          <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:100%;left:14px;right:14px;z-index:40;margin-top:6px;max-height:62vh;overflow-y:auto;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.3);padding:10px 13px 12px;">
+              <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#E7418F;margin:0 0 8px;">{{ resultCount }}</div>
+              <sc-for list="{{ results }}" as="r" hint-placeholder-count="2">
+                <button onClick="{{ r.go }}" style="display:block;width:100%;text-align:left;background:none;border:none;border-top:1.5px dotted #F4D3E3;padding:8px 5px;cursor:pointer;border-radius:0;" style-hover="background:#FFE9F3;">
+                  <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5C4A55;background:#FFE3F0;border:2px solid #2B1B33;padding:1px 5px;">{{ r.where }}</span>
+                    <span style="font-family:'Silkscreen',monospace;font-size:11px;color:#E7418F;">{{ r.title }}</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#C9739E;">{{ r.sub }}</span>
+                  </span>
+                  <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.45;color:#5C4A55;margin-top:4px;">{{ r.snippet }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
         </nav>
 
         <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
@@ -910,6 +932,65 @@ class Component extends DCLogic {
     }});
     return /*__MONTHS__*/;
   }
+  /* ---- search ----
+     One flat index over the journal, the work log and the assignments. It is
+     built once and kept, because the content is fixed after the page loads.
+     Matching is a case-insensitive substring: for 16 entries, 20 work days and
+     7 assignments that is the whole job, and anything cleverer would be weight
+     the page has to carry for no gain. */
+  buildSearchIndex(postsList, workSections, assignmentsList) {
+    if (this._searchIndex) return this._searchIndex;
+    const flat = (blocks) => (blocks || [])
+      .map(b => b.isList ? (b.items || []).join(' ') : (b.text || ''))
+      .join(' ');
+    const ix = [];
+    (postsList || []).forEach(p => {
+      const secs = p.sections || [];
+      ix.push({ where: 'journal', title: p.week, sub: p.range, view: 'journal', anchor: p.anchor,
+        body: [p.week, p.range].concat(secs.map(s => s.title + ' \u2014 ' + flat(s.blocks))).join(' \u2014 ') });
+    });
+    (workSections || []).forEach(sec => {
+      ix.push({ where: 'work log', title: sec.title, sub: (sec.meta || []).join(' / '), view: 'work', anchor: null,
+        body: [sec.title, (sec.meta || []).join(' '), flat(sec.blocks)].join(' \u2014 ') });
+    });
+    (assignmentsList || []).forEach(a => {
+      ix.push({ where: 'assignment', title: a.title, sub: a.due, view: 'assignments', anchor: null,
+        body: [a.title, a.due, a.status, a.note].join(' \u2014 ') });
+    });
+    this._searchIndex = ix;
+    return ix;
+  }
+  searchResults(postsList, workSections, assignmentsList) {
+    const q = (this.state.q || '').trim().toLowerCase();
+    if (!q) return [];
+    const out = [];
+    this.buildSearchIndex(postsList, workSections, assignmentsList).forEach(rec => {
+      const at = rec.body.toLowerCase().indexOf(q);
+      if (at < 0) return;
+      /* a window of context either side of the hit, cut back to whole words */
+      const from = Math.max(0, at - 45), to = Math.min(rec.body.length, at + q.length + 80);
+      let snip = rec.body.slice(from, to).trim();
+      if (from > 0) snip = '...' + snip.replace(/^\S*\s/, '');
+      if (to < rec.body.length) snip = snip.replace(/\s\S*$/, '') + '...';
+      out.push({
+        where: rec.where, title: rec.title, sub: rec.sub, snippet: snip,
+        rank: rec.title.toLowerCase().indexOf(q) >= 0 ? 0 : 1,
+        go: () => {
+          this.setState({ q: '' });
+          if (this.state.view === rec.view) {
+            if (rec.anchor) this.scrollToAnchor(rec.anchor, true);
+          } else {
+            this.goView(rec.view, () => {
+              this.setHash(rec.anchor || rec.view);
+              if (rec.anchor) this.scrollToAnchor(rec.anchor, false);
+            });
+          }
+        }
+      });
+    });
+    out.sort((a, b) => a.rank - b.rank);
+    return out.slice(0, 25);
+  }
   renderVals() {
     const target = this.props.weekTarget ?? 15;
     const scaleH = 20;
@@ -919,7 +1000,10 @@ class Component extends DCLogic {
     const labels = ['Aug 31','Sep 7','Sep 14','Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14'];
     const ranges = ['August 31 to September 6, 2026','September 7 to 13, 2026','September 14 to 20, 2026','September 21 to 27, 2026','September 28 to October 4, 2026','October 5 to 11, 2026','October 12 to 18, 2026','October 19 to 25, 2026','October 26 to November 1, 2026','November 2 to 8, 2026','November 9 to 15, 2026','November 16 to 22, 2026','November 23 to 29, 2026','November 30 to December 6, 2026','December 7 to 13, 2026','December 14 to 20, 2026'];
     const workSections = /*__WORK__*/;
+    const assignmentsList = /*__ASSIGNMENTS__*/;
+    const postsList = /*__POSTS__*/;
     /*__HOURS__*/
+    const searchHits = this.searchResults(postsList, workSections, assignmentsList);
     const fmt = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
 
     const weeks = labels.map((label, i) => {
@@ -1039,6 +1123,13 @@ class Component extends DCLogic {
         cursor: 'pointer', color: '#7A3B5C', background: '#FFE3F0', border: '2px solid #2B1B33',
         borderRadius: 0, boxShadow: '2px 2px 0 rgba(43,27,51,0.3)' },
       targetPos: (target/scaleH*100).toFixed(1) + '%',
+      q: this.state.q || '',
+      hasQuery: !!(this.state.q || '').trim(),
+      results: searchHits,
+      resultCount: searchHits.length === 0 ? 'nothing found'
+        : searchHits.length === 1 ? '1 match' : searchHits.length + ' matches',
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      clearSearch: () => this.setState({ q: '' }),
       isJournal: this.state.view === 'journal',
       isLog: this.state.view === 'log',
       isIndex: this.state.view === 'index',
@@ -1050,7 +1141,7 @@ class Component extends DCLogic {
       noWork: workSections.length === 0,
       showAssignments: () => this.goView('assignments'),
       showWork: () => this.goView('work'),
-      assignments: /*__ASSIGNMENTS__*/,
+      assignments: assignmentsList,
       showJournal: () => this.goView('journal'),
       showLog: () => this.goView('log'),
       showIndex: () => this.goView('index'),
@@ -1080,7 +1171,7 @@ class Component extends DCLogic {
       workTabStyle: this.state.view === 'work' ? tabOn : tabOff,
       patternBg: "url('assets/patterns/pattern-" + (this.state.view === 'journal' || this.state.view === 'work' ? 'journal' : this.state.view === 'log' || this.state.view === 'assignments' ? 'log' : 'index') + ".png')",
       months: this.buildMonths(),
-      posts: /*__POSTS__*/
+      posts: postsList
     };
   }
 }
