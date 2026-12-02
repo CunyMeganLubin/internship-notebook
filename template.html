@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internship Notebook</title>
+<meta name="description" content="A semester record for CISC 4900 at Brooklyn College: journal entries written as the work happens, a time log against the 15-hour weekly target, and where each deliverable stands.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Internship Notebook">
+<meta property="og:title" content="Internship Notebook">
+<meta property="og:description" content="A semester record for CISC 4900 at Brooklyn College: journal entries written as the work happens, a time log against the 15-hour weekly target, and where each deliverable stands.">
+<meta property="og:url" content="https://cunymeganlubin.github.io/internship-notebook/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Internship Notebook">
+<meta name="twitter:description" content="A semester record for CISC 4900 at Brooklyn College: journal entries written as the work happens, a time log against the 15-hour weekly target, and where each deliverable stands.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -81,6 +90,9 @@
     .nb-search{flex:1 1 100%;}
     .nb-search input{width:100% !important;max-width:none !important;}
   }
+  /* the browser's focus ring is pink on a pink nav, so keyboard users cannot
+     tell where they are. Dark ink, and only for keyboard focus. */
+  :focus-visible{outline:3px solid #2B1B33 !important;outline-offset:2px !important;}
   /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
      The stage has no height, so it sits exactly on that window's top edge; the window is
      layered above the paws, so their arms tuck behind it. */
@@ -127,11 +139,14 @@
           <span class="nb-search" style="display:flex;align-items:center;gap:7px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #F4B4D4;padding:3px 7px;min-width:0;">
             <img src="assets/sprites/search.png" alt="" width="16" height="16" style="width:16px;height:16px;image-rendering:pixelated;display:block;flex:none;">
             <input type="text" placeholder="search the notebook..." value="{{ q }}" onInput="{{ onSearch }}" aria-label="Search the notebook" style="width:250px;max-width:40vw;min-width:0;border:none;outline:none;background:none;font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:#5C4A55;padding:1px 0;">
+            <sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+              <span aria-hidden="true" style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;line-height:1;color:#D79CBB;border:1.5px solid #E8BBD2;padding:2px 4px;">/</span>
+            </sc-if>
             <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ clearSearch }}" aria-label="Clear search" style="flex:none;font-family:'VT323',monospace;font-size:15px;line-height:1;color:#7A3B5C;background:#FFE3F0;border:2px solid #2B1B33;padding:0 5px 1px;border-radius:0;box-shadow:inset 1px 1px 0 #FFFFFF;">x</button>
             </sc-if>
           </span>
-          <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="nb-tabs" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button onClick="{{ showIndex }}" style="{{ indexTabStyle }}">all entries</button>
             <button onClick="{{ showJournal }}" style="{{ journalTabStyle }}">journal</button>
             <button onClick="{{ showLog }}" style="{{ logTabStyle }}">time log</button>
@@ -140,7 +155,8 @@
             <button id="soundtoggle" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="{{ soundTabStyle }}"><img src="assets/sprites/music-note.png" alt="" width="17" height="17" style="width:17px;height:17px;image-rendering:pixelated;display:block;"><span id="soundlabel">{{ soundLabel }}</span></button>
           </span>
           <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;top:100%;left:14px;right:14px;z-index:40;margin-top:6px;max-height:62vh;overflow-y:auto;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.3);padding:10px 13px 12px;">
+            <div class="nb-panel" style="position:absolute;top:100%;left:14px;right:14px;z-index:40;margin-top:6px;max-height:62vh;overflow-y:auto;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.3);padding:10px 13px 12px;">
+              <div role="status" aria-live="polite">
               <div style="font-family:'Silkscreen',monospace;font-size:10px;color:#E7418F;margin:0 0 8px;">{{ resultCount }}</div>
               <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;align-items:center;gap:13px;padding:4px 4px 6px;">
@@ -148,6 +164,7 @@
                   <span style="font-family:'VT323',monospace;font-size:17px;color:#C9739E;">nothing in the notebook matches that.</span>
                 </div>
               </sc-if>
+              </div>
               <sc-for list="{{ results }}" as="r" hint-placeholder-count="2">
                 <button class="nb-result" data-sel="{{ r.sel }}" onClick="{{ r.go }}" style="display:block;width:100%;text-align:left;background:none;border:none;border-top:1.5px dotted #F4D3E3;padding:8px 5px;cursor:pointer;border-radius:0;" style-hover="background:#FFE9F3;">
                   <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
@@ -242,7 +259,7 @@
                           </sc-if>
                           <sc-if value="{{ blk.isShot }}" hint-placeholder-val="{{ false }}">
                             <figure style="margin:0 0 12px;border:2px solid #2B1B33;background:#FDF7FB;box-shadow:inset 2px 2px 0 #FFFFFF, 3px 3px 0 rgba(43,27,51,0.25);padding:12px 10px 10px;max-width:470px;">
-                              <img src="{{ blk.src }}" alt="{{ blk.caption }}" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
+                              <img src="{{ blk.src }}" alt="{{ blk.caption }}" loading="lazy" decoding="async" style="display:block;max-width:440px;width:100%;height:auto;border:2px solid #2B1B33;background:#fff;">
                               <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:9px;">{{ blk.caption }}</figcaption>
                             </figure>
                           </sc-if>
@@ -440,7 +457,7 @@
               <sc-if value="{{ hasWork }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:22px 26px 26px;">
                   <sc-for list="{{ workSections }}" as="sec" hint-placeholder-count="2">
-                    <details class="work-day" open="{{ sec.open }}" style="margin-top:14px;padding-top:14px;border-top:2px dashed #F4B4D4;min-width:0;">
+                    <details class="work-day" id="{{ sec.anchor }}" open="{{ sec.open }}" style="margin-top:14px;padding-top:14px;border-top:2px dashed #F4B4D4;min-width:0;">
                       <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
                         <span class="work-caret" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E7418F;">+</span>
                         <span style="font-family:'Silkscreen',monospace;font-weight:400;font-size:13px;color:#E7418F;">{{ sec.title }}</span>
@@ -745,6 +762,9 @@ class Component extends DCLogic {
   scrollToAnchor(id, smooth) {
     setTimeout(() => {
       const el = document.getElementById(id);
+      /* a work-log day is a <details>; linking to it should open it, not just
+         park the viewport on a closed summary */
+      if (el && el.tagName === 'DETAILS') el.open = true;
       if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }, 90);
   }
@@ -929,6 +949,19 @@ class Component extends DCLogic {
         const b = box(); if (b) b.blur();
         return;
       }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') {
+        const tabs = Array.prototype.slice.call(document.querySelectorAll('.nb-tabs button'));
+        const at = tabs.indexOf(document.activeElement);
+        if (at >= 0) {
+          e.preventDefault();
+          const to = e.key === 'Home'  ? 0
+                   : e.key === 'End'   ? tabs.length - 1
+                   : e.key === 'ArrowRight' ? (at + 1) % tabs.length
+                   : (at - 1 + tabs.length) % tabs.length;
+          tabs[to].focus();
+          return;
+        }
+      }
       const hits = this._hits || [];
       if (!hits.length) return;
       const at = this.state.qSel || 0;
@@ -937,6 +970,15 @@ class Component extends DCLogic {
       else if (e.key === 'Enter' && typing && hits[at]) { e.preventDefault(); hits[at].go(); }
     };
     document.addEventListener('keydown', this._keys);
+
+    /* clicking away closes the results. A click on a result is inside the panel,
+       so its own handler still runs. */
+    this._away = (e) => {
+      if (!(this.state.q || '').trim()) return;
+      if (e.target.closest && e.target.closest('.nb-search, .nb-panel')) return;
+      this.setState({ q: '', qSel: 0 });
+    };
+    document.addEventListener('click', this._away);
 
   }
   getSparkles() {
@@ -990,7 +1032,7 @@ class Component extends DCLogic {
         body: [p.week, p.range].concat(secs.map(s => s.title + ' \u2014 ' + flat(s.blocks))).join(' \u2014 ') });
     });
     (workSections || []).forEach(sec => {
-      ix.push({ where: 'work log', title: sec.title, sub: (sec.meta || []).join(' / '), view: 'work', anchor: null,
+      ix.push({ where: 'work log', title: sec.title, sub: (sec.meta || []).join(' / '), view: 'work', anchor: sec.anchor || null,
         body: [sec.title, (sec.meta || []).join(' '), flat(sec.blocks)].join(' \u2014 ') });
     });
     (assignmentsList || []).forEach(a => {
@@ -1172,6 +1214,7 @@ class Component extends DCLogic {
       targetPos: (target/scaleH*100).toFixed(1) + '%',
       q: this.state.q || '',
       hasQuery: !!(this.state.q || '').trim(),
+      noQuery: !(this.state.q || '').trim(),
       results: searchHits.map((r, i) => ({ ...r, sel: i === (this.state.qSel || 0) ? '1' : '0' })),
       noResults: searchHits.length === 0,
       resultCount: searchHits.length === 0 ? ''

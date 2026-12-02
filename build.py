@@ -184,6 +184,7 @@ def read_work():
     for sec in sections:
         sec["meta"], sec["hasMeta"] = [], False
         blocks = sec["blocks"]
+        sec["anchor"] = "work-" + re.sub(r"[^a-z0-9]+", "-", sec["title"].lower()).strip("-")
         if blocks and blocks[0]["isPara"] and "|" in blocks[0]["text"]:
             sec["meta"] = [f.strip() for f in blocks.pop(0)["text"].split("|") if f.strip()]
             sec["hasMeta"] = True
