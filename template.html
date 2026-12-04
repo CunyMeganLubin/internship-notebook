@@ -579,8 +579,11 @@
                     <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:3px;">{{ sel.range }}</div>
                   </div>
                   <div style="margin-left:auto;text-align:right;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;line-height:1;color:#E7418F;">{{ sel.total }}</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;line-height:1;color:#E7418F;">{{ sel.targetTotal }}</div>
                     <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B7BD8;margin-top:3px;">of 15:00 target</div>
+                    <sc-if value="{{ sel.hasUncounted }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#C9739E;margin-top:4px;">{{ sel.loggedTotal }} logged incl. placement</div>
+                    </sc-if>
                   </div>
                 </div>
 
@@ -1147,6 +1150,7 @@ class Component extends DCLogic {
     const sel = selIdx === 0 ? week0 : selIdx === 1 ? week1 : selIdx === 2 ? week2 : {
       week: labels[selIdx], range: ranges[selIdx],
       total: h != null ? fmt(h) : '0:00',
+      targetTotal: h != null ? fmt(h) : '0:00', loggedTotal: h != null ? fmt(h) : '0:00', hasUncounted: false,
       hasData: false, empty: true,
       shortfall: h != null && h < target,
       shortfallNote: h != null ? (target - h).toFixed(1).replace('.5',':30').replace('.0',':00') + ' short of the ' + target + ':00 target this week.' : '',

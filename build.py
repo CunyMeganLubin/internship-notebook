@@ -268,7 +268,13 @@ def render_weeks(weeks):
             met_note = "15:00 target met"
         out.append(
             f"const week{idx} = {{ week: labels[{idx}], range: ranges[{idx}], "
-            f"total: {js(w['total'])}, hasData: true, empty: false, "
+            f"total: {js(w['total'])}, "
+            # the headline number is what counts toward the target; the full
+            # logged total is shown beside it only when the two differ
+            f"targetTotal: {js(fmt_hours(counted))}, "
+            f"loggedTotal: {js(w['total'])}, "
+            f"hasUncounted: {js(abs(counted - w['hours']) > 0.001).lower()}, "
+            f"hasData: true, empty: false, "
             f"shortfall: {js(w['shortfall'] and not met).lower()}, "
             f"shortfallNote: {js(w['shortfallNote'])}, "
             f"met: {js(met).lower()}, metNote: {js(met_note)}, "

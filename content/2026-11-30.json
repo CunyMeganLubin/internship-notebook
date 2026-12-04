@@ -1,12 +1,12 @@
 {
- "hours": 10.0,
- "total": "10:00",
+ "hours": 13.0,
+ "total": "13:00",
  "shortfall": true,
- "shortfallNote": "Week in progress \u2014 5:00 to go to reach the 15:00 target.",
+ "shortfallNote": "Week in progress \u2014 2:00 to go to reach the 15:00 target.",
  "projects": [
   [
    "Coursework",
-   10.0
+   13.0
   ]
  ],
  "days": [
@@ -100,6 +100,22 @@
       "Coursework"
      ],
      "notes": "Heading hierarchy, a lang attribute, per-view browser titles, lazy-loaded screenshots, and an Open Graph card so the link previews properly when shared."
+    }
+   ]
+  },
+  {
+   "name": "Friday",
+   "date": "Dec 4",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "3:00",
+     "project": "4900 Assignment",
+     "task": "Site animations and work log",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Added the bar-growth animation to the time log and a blinking terminal cursor to the header, then brought the work log up to date through this week."
     }
    ]
   }
