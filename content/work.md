@@ -237,3 +237,67 @@ Remote day. Meetings, then first access to Jira and the documentation on the sha
 - Spent the day reading the documentation and working back through past tickets to learn the environment.
 - A ticket archive records what has actually gone wrong and how often, which is not something a walkthrough conveys.
 - Reading someone else's turnover notes six weeks after writing my own for strangers is a fair argument for writing them properly.
+
+## november 23
+
+Mon Nov 23 | learning the environment
+
+Working through the topology and the tools: where things sit, what connects to what, and which system reports on each.
+
+- Different shape of estate from a data center. Concentrated equipment in a few rooms versus many locations all needing to reach the same services, which puts the interesting problems at the edges.
+- Noted how much of the routine work is carried out by hand.
+- Holding off on conclusions about that. Two kinds of manual step look identical from outside: one is a gap nobody has got to, the other is a safeguard where the human check is load-bearing. Recording which processes look repetitive and coming back to the list once I understand the environment.
+
+## november 24
+
+Tue Nov 24 | vendor product | short week
+
+Short week, with Wednesday a half day ahead of the holiday.
+
+- Introduced to the network consultancy the library works with, including access to a product they are building for the clients they advise.
+- Shape of it: an agent over the network. Troubleshooting, configuration changes gated on approval, and a dashboard of device health, with a chat interface over the top.
+- Architecture underneath is existing tooling exposed to a model through MCP, so integrations are standard rather than bespoke per vendor.
+- Worth recording: "run configurations, with approval" is the two-person check with a model in one of the seats. It automates the diagnosis and keeps the approval.
+- Onboarding here has been arranged rather than improvised. No chasing people for introductions.
+
+## november 30
+
+Mon Nov 30 | testing and research
+
+Testing the third-party tool extensively and documenting where it stops.
+
+- Being new is an advantage for this: no established habit of routing around the gaps, and time to write each one down.
+- Researched how the parts communicate. An MCP server exposes a system's operations in a standard shape; the model discovers what is available and calls it, so the hard part moves from plumbing to deciding what the model may do with it.
+- Raised the in-house question with my manager. He had been working towards the same conclusion, and frames it as control rather than cost: over where data goes, what a tool may touch, and what gets built next.
+- The gap was never the idea. It was that nobody had the time to document what the current tool does not reach.
+
+## december 1
+
+Tue Dec 1 | proposal
+
+Saying more in meetings about how we use the tool, where it helps and where we work around it.
+
+- Someone from another department responded by asking why we do not build our own. Third person to reach that conclusion independently.
+- The forum for this is the monthly Thursday IT staff meeting: ongoing issues, ideas, and role-play scenarios of the kind run in November.
+- Started writing the proposal. Scoped to one first phase rather than the whole platform: what the current tool reaches and where it stops, what the pieces would be, what we would control that we do not today, and what it would cost in time.
+
+## december 2
+
+Wed Dec 2 | proposal review
+
+Worked on the proposal deck, then took it to my manager and asked him to find what was wrong with it.
+
+- The review was for accuracy rather than polish. The deck makes factual claims about a 92-branch estate at three weeks in, and some were wrong.
+- Corrections applied. Being wrong in private costs an afternoon; being wrong in the room costs the argument, because a wrong detail puts everything else back under review.
+- Going in wanting the security people to argue with it. The proposal touches credentials, data flow, what a model is permitted to do and who can see which branch, and the objections I have thought of are only the ones I was able to think of.
+
+## december 3
+
+Thu Dec 3 | proposal presented | IT staff meeting
+
+Presented the proposal at the monthly IT staff meeting. It went well; my manager reports one person, anonymously, did not like it.
+
+- What I had not accounted for: documenting where the current tool stops reads, to the people who chose it and work with it daily, as a critique of what they already do. The evidence that made the case is the same evidence that stings.
+- A pitch is also not the same as being transparent. Everything in the deck was accurate, but making a case means choosing what to put in front of a room and in what order, which is a different exercise from laying everything out.
+- In a room where people are not used to automation or to change, those choices carry as much weight as the facts do. Worth knowing before the next one rather than working it out afterwards.
+- My manager gave me a heads-up to be careful with it, which is the useful half of the outcome. The idea was heard. The framing is the part that needs work, and that is a fixable thing.
