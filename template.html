@@ -98,6 +98,16 @@
   /* the browser's focus ring is pink on a pink nav, so keyboard users cannot
      tell where they are. Dark ink, and only for keyboard focus. */
   :focus-visible{outline:3px solid #2B1B33 !important;outline-offset:2px !important;}
+  /* the weekly bars sweep up when the log opens. scaleX animates whatever the
+     width happens to be, which keyframes on width cannot. */
+  @keyframes bargrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .bar-fill{transform-origin:left center;animation:bargrow .45s cubic-bezier(.2,.7,.3,1) both;}
+  /* the cat leans in when you reach the bottom of the work page */
+  .cat-peek{transition:transform .4s cubic-bezier(.2,.7,.3,1);}
+  .cat-peek.peeking{transform:translateY(-34px);}
+  /* a terminal cursor after the timestamp */
+  @keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .cur{display:inline-block;width:8px;height:15px;background:#C9B6F2;margin-left:5px;vertical-align:-2px;animation:blinkcur 1.06s steps(1) infinite;}
   /* journal paws: one sprite, mirrored, standing on the first entry window either side of the title box.
      The stage has no height, so it sits exactly on that window's top edge; the window is
      layered above the paws, so their arms tuck behind it. */
@@ -219,7 +229,7 @@
 
           <header style="text-align:center;margin-bottom:32px;position:relative;background:#FFF2F8;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.25);padding:16px 18px 18px;max-width:640px;margin-left:auto;margin-right:auto;">
             
-            <h1 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(18px,3.2vw,30px);color:#E7418F;margin:0 0 8px;text-shadow:3px 3px 0 #C9B6F2;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;position:relative;z-index:21;"><span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-left.png') no-repeat center / contain;image-rendering:pixelated;"></span>{{ pageTitle }}<span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-right.png') no-repeat center / contain;image-rendering:pixelated;"></span></h1><sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9B7BD8;position:relative;">Fall 2026</div><div style="position:relative;margin:16px auto 0;max-width:560px;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);overflow:hidden;text-align:center;"><div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> about_this_notebook.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span></div><p style="font-size:17px;line-height:1.45;color:#2B1B33;margin:0;padding:12px 18px 16px;">This is my semester record for CISC 4900 at Brooklyn College. I&#8217;m starting a data center operations internship this fall, and I write journal entries as the work happens. The time log tracks my hours against the 15-hour weekly target, and the assignments tab shows where each deliverable stands. Because the placement involves production systems and customer data, entries describe the work in general terms rather than naming specific systems.</p></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:10px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;"><img src="assets/sprites/clock.png" alt="" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated;"><span>last updated {{ lastUpdated }}</span></div></sc-if><sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; left: 0px; top: -1px; height: 81px; width: 113px; image-rendering: pixelated; z-index: 20; pointer-events: none"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; top: 0px; height: 80px; width: 108px; image-rendering: pixelated; z-index: 20; pointer-events: none; transform: scaleX(-1); left: 568px"></sc-if>
+            <h1 style="font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(18px,3.2vw,30px);color:#E7418F;margin:0 0 8px;text-shadow:3px 3px 0 #C9B6F2;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;position:relative;z-index:21;"><span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-left.png') no-repeat center / contain;image-rendering:pixelated;"></span>{{ pageTitle }}<span style="flex:0 0 auto;display:inline-block;width:34px;height:34px;background:url('assets/sprites/wing-right.png') no-repeat center / contain;image-rendering:pixelated;"></span></h1><sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9B7BD8;position:relative;">Fall 2026</div><div style="position:relative;margin:16px auto 0;max-width:560px;background:#FFF7FB;border:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 #FFFFFF, inset 4px 4px 0 #FFD9EA, inset -2px -2px 0 #E4C9D6, inset -4px -4px 0 #F4B4D4, 6px 6px 0 rgba(43,27,51,0.4);overflow:hidden;text-align:center;"><div style="background:linear-gradient(90deg,#F999C2,#C9B6F2);border-bottom:2.5px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(43,27,51,0.25);padding:5px 12px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;"><span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span> about_this_notebook.txt <span style="display:inline-block;width:13px;height:13px;background:url('assets/ui/pixel-heart.png') no-repeat center / contain;image-rendering:pixelated;vertical-align:-2px;"></span></span></div><p style="font-size:17px;line-height:1.45;color:#2B1B33;margin:0;padding:12px 18px 16px;">This is my semester record for CISC 4900 at Brooklyn College. I&#8217;m starting a data center operations internship this fall, and I write journal entries as the work happens. The time log tracks my hours against the 15-hour weekly target, and the assignments tab shows where each deliverable stands. Because the placement involves production systems and customer data, entries describe the work in general terms rather than naming specific systems.</p></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B7BD8;margin-top:10px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;"><img src="assets/sprites/clock.png" alt="" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated;"><span>last updated {{ lastUpdated }}<span class="cur" aria-hidden="true"></span></span></div></sc-if><sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; left: 0px; top: -1px; height: 81px; width: 113px; image-rendering: pixelated; z-index: 20; pointer-events: none"><img src="assets/sprites/usagi-hearts.gif" alt="" style="position: absolute; top: 0px; height: 80px; width: 108px; image-rendering: pixelated; z-index: 20; pointer-events: none; transform: scaleX(-1); left: 568px"></sc-if>
           </header>
 
           <sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
@@ -548,7 +558,7 @@
                         <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;">{{ w.hoursLabel }}</span>
                       </span>
                       <span style="display:block;position:relative;height:16px;background:#FFF7FB;border:2px solid #2B1B33;box-shadow:inset 2px 2px 0 rgba(43,27,51,0.15);margin-top:5px;width:100%;box-sizing:border-box;">
-                        <span style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#E7418F 0 8px,transparent 8px 11px);width:{{ w.barWidth }};"></span>
+                        <span class="bar-fill" style="position:absolute;left:1px;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#E7418F 0 8px,transparent 8px 11px);width:{{ w.barWidth }};animation-delay:{{ w.barDelay }};"></span>
                         <span style="position:absolute;top:-4px;bottom:-4px;width:3px;background:#9B7BD8;border:1px solid #2B1B33;box-sizing:border-box;left:{{ targetPos }};"></span>
                       </span>
                     </button>
@@ -985,6 +995,20 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this._away);
 
+    /* the cat at the bottom-left of the work page leans in once you reach the
+       end of it. The scroller is always there; the cat is not, so check. */
+    const sc = document.getElementById('scroller');
+    if (sc) {
+      this._peek = () => {
+        const cat = document.querySelector('.cat-peek');
+        if (!cat) return;
+        const atEnd = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 90;
+        cat.classList.toggle('peeking', atEnd);
+      };
+      sc.addEventListener('scroll', this._peek, { passive: true });
+      this._peek();
+    }
+
   }
   getSparkles() {
     if (this._sparkles) return this._sparkles;
@@ -1116,6 +1140,7 @@ class Component extends DCLogic {
       const seld = this.state.sel === i;
       return {
         label, isStart: i === 4,
+        barDelay: (i * 0.035).toFixed(3) + 's',
         hoursLabel: has ? fmt(t ?? 0) : '—',
         barWidth: has ? Math.min((t ?? 0)/scaleH*100,100).toFixed(1)+'%' : '0%',
         onSelect: () => this.setState({ sel: i }),
