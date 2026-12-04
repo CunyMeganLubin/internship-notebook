@@ -102,9 +102,6 @@
      width happens to be, which keyframes on width cannot. */
   @keyframes bargrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .bar-fill{transform-origin:left center;animation:bargrow .45s cubic-bezier(.2,.7,.3,1) both;}
-  /* the cat leans in when you reach the bottom of the work page */
-  .cat-peek{transition:transform .4s cubic-bezier(.2,.7,.3,1);}
-  .cat-peek.peeking{transform:translateY(-34px);}
   /* a terminal cursor after the timestamp */
   @keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
   .cur{display:inline-block;width:8px;height:15px;background:#C9B6F2;margin-left:5px;vertical-align:-2px;animation:blinkcur 1.06s steps(1) infinite;}
@@ -994,20 +991,6 @@ class Component extends DCLogic {
       this.setState({ q: '', qSel: 0 });
     };
     document.addEventListener('click', this._away);
-
-    /* the cat at the bottom-left of the work page leans in once you reach the
-       end of it. The scroller is always there; the cat is not, so check. */
-    const sc = document.getElementById('scroller');
-    if (sc) {
-      this._peek = () => {
-        const cat = document.querySelector('.cat-peek');
-        if (!cat) return;
-        const atEnd = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 90;
-        cat.classList.toggle('peeking', atEnd);
-      };
-      sc.addEventListener('scroll', this._peek, { passive: true });
-      this._peek();
-    }
 
   }
   getSparkles() {
