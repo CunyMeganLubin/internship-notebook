@@ -293,7 +293,7 @@ Worked on the proposal deck, then took it to my manager and asked him to find wh
 
 ## december 3
 
-Thu Dec 3 | proposal presented | IT staff meeting
+Thu Dec 3 | proposal presented | first ticket closed
 
 Presented the proposal at the monthly IT staff meeting. It went well; my manager reports one person, anonymously, did not like it.
 
@@ -301,3 +301,18 @@ Presented the proposal at the monthly IT staff meeting. It went well; my manager
 - A pitch is also not the same as being transparent. Everything in the deck was accurate, but making a case means choosing what to put in front of a room and in what order, which is a different exercise from laying everything out.
 - In a room where people are not used to automation or to change, those choices carry as much weight as the facts do. Worth knowing before the next one rather than working it out afterwards.
 - My manager gave me a heads-up to be careful with it, which is the useful half of the outcome. The idea was heard. The framing is the part that needs work, and that is a fixable thing.
+
+Also closed a ticket the same day: added a new SSID template.
+
+- Working in the Meraki and Extreme dashboards. Both are more straightforward than expected; the concepts underneath are the CCNA ones with a management interface over the top, so the learning is where things live rather than what they are.
+- First ticket of my own here, six weeks after the last one I closed at the other place.
+- Worth recording why a template is the right unit: it is how one change reaches many sites at once, instead of configuring each location by hand. The same problem the proposal is about, already solved for wireless.
+
+## december 4
+
+Fri Dec 4 | documentation
+
+Writing up the SSID template procedure, for the team and so I can follow it again myself.
+
+- A thing done once and not written down has to be worked out from scratch the next time, by me or by whoever picks it up.
+- Six weeks ago I was the one reading someone else's notes to learn an environment. This is the other side of that.
