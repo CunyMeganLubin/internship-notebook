@@ -316,3 +316,61 @@ Writing up the SSID template procedure, for the team and so I can follow it agai
 
 - A thing done once and not written down has to be worked out from scratch the next time, by me or by whoever picks it up.
 - Six weeks ago I was the one reading someone else's notes to learn an environment. This is the other side of that.
+
+## december 7
+
+Mon Dec 7 | meraki guide finished | proposal approvals
+
+Finished the Meraki guide and handed it to the team: how the vendor portal is laid out and how to get from a request to a change without hunting for it.
+
+- Small, but it is the first thing I have produced here that other people use rather than read for context.
+
+Continued the approval conversations for the network platform proposal with the other departments.
+
+- Those conversations turned up housekeeping the network engineering team needs to do before any of it can work.
+- We poll several sources for inventory and analytics, and they disagree: duplicate records for the same device, equipment still listed after it is gone, and alerting that is steady in volume without being informative.
+- Consequence for the plan: a registry built over records that are wrong returns wrong answers with more confidence than the scattered sources do. The cleanup is the first phase of the work, not a prerequisite to be assumed away.
+
+## december 8
+
+Tue Dec 8 | documentation | scope
+
+More work on the guide, which is turning into a survey of the tooling: what we have, what each one covers, and where one stops and the next begins.
+
+- Writing a procedure down means learning it well enough to explain it to someone who cannot ask a follow-up question, which is a higher bar than using it once.
+- That survey is the same information the housekeeping needs. You cannot resolve two sources that disagree without knowing what each is supposed to hold and which should be believed. The documentation and the cleanup are one piece of work, not two.
+
+On scope, from the approval conversations.
+
+- A proposal that depends on other teams only moves if those teams can tell what is being asked of them. Vague scope gets no yes and no no, so it sits.
+- Same lesson 4900 taught first, through the learning agreement and the project proposal: a scope specific enough to disagree with is what makes the conversation useful.
+
+## december 9
+
+Wed Dec 9 | documentation | standing invitation to meetings
+
+Continued finishing the guide, past the point where it was already useful to me.
+
+- The probation period here is six months. My own read is that I have been proactive with it: the guide, the testing that mapped where the third-party tool stops, and the proposal that came out of that were all work I went and found rather than work handed to me.
+
+My manager offered that I can sit in on meetings as a pair of eyes and ears, contributing or asking questions only if I want to.
+
+- The obligation-free part is what makes it work. No position to prepare, no contribution to manufacture to justify the chair.
+- Directly useful after the third: what went wrong there was reading the room, not the technical content. Time spent watching how things get raised and what gets pushback is the way to close that, and this is the no-stakes version of it.
+
+## december 10
+
+Thu Dec 10 | firewall HA flapping | IT christmas party
+
+Took one of the noisy alerts and worked it properly: a firewall pair flapping between primary and secondary instead of settling.
+
+- First time on firewalls. The concept carried over from HSRP: two devices negotiating which one is live, and something making them disagree.
+- Worked up the OSI layers to narrow it to the link between the firewalls and the switch they connect through, rather than anything internal to either firewall. Logs, plus looking up diagnostic commands for an unfamiliar platform as I went.
+- Not resolved. It needs a packet capture taken while it is flapping, because logs record that a failover happened and not why the pair stopped agreeing. The open question is physical — cable, optic, port — versus OS level, and those are different fixes with nothing in common but the symptom.
+- Correction to Monday's note: this category of alert is not uninformative, it is unsorted. Opening one turned up a real recurring fault. Different problem, different fix, and it belongs in the housekeeping.
+
+Department Christmas party, with games and awards given out across IT.
+
+- First setting here that was not transactional. Meetings, tickets and approval conversations all teach you what a department does; none of them teach you much about the people in it.
+- My department won one of the awards and I was invited to stand with it alongside my manager, under a month in and with no part in the work being recognised.
+- Welcome day was November 16th, a group tour with fifteen strangers. Worth recording the distance between those two days while the contrast is still sharp.
