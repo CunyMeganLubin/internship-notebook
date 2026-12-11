@@ -1,0 +1,123 @@
+{
+ "hours": 15.0,
+ "total": "15:00",
+ "shortfall": false,
+ "shortfallNote": "",
+ "projects": [
+  [
+   "Coursework",
+   15.0
+  ]
+ ],
+ "days": [
+  {
+   "name": "Monday",
+   "date": "Dec 7",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote up the finished Meraki guide and the housekeeping the approval conversations turned up: duplicate records, equipment still listed after removal, and alerting that is loud without being informative."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Site cleanup",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Content files checked against the conventions in the README, and the work log brought forward."
+    }
+   ]
+  },
+  {
+   "name": "Tuesday",
+   "date": "Dec 8",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "The entry on documentation doubling as a survey of the tooling, and the scope lesson carried over from the learning agreement and the project proposal."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Site cleanup",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Tidied the markdown content and checked the entries render correctly across the journal, the work log and the month index."
+    }
+   ]
+  },
+  {
+   "name": "Wednesday",
+   "date": "Dec 9",
+   "total": "3:00",
+   "entries": [
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Demo recording prep",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Planned the walkthrough for the final deliverable recording: what to show, in what order, and how long to spend on each part of the site."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Demo recording",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "First pass at the recording, covering the build pipeline and the journal."
+    }
+   ]
+  },
+  {
+   "name": "Thursday",
+   "date": "Dec 10",
+   "total": "6:00",
+   "entries": [
+    {
+     "dur": "2:00",
+     "project": "4900 Assignment",
+     "task": "Demo recording",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Finished the walkthrough: the time log, the work log, the assignments board and the search."
+    },
+    {
+     "dur": "2:30",
+     "project": "4900 Assignment",
+     "task": "Journal entries",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Wrote the entries for Dec 3 and the week of Dec 7, including the firewall pair flapping between primary and secondary, and brought the work log up to date through today."
+    },
+    {
+     "dur": "1:30",
+     "project": "4900 Assignment",
+     "task": "Portfolio assembly",
+     "tags": [
+      "Coursework"
+     ],
+     "notes": "Checked the semester log for gaps, updated the assignments board, and put the journal and time log together as one package for the final deliverable."
+    }
+   ]
+  }
+ ]
+}
